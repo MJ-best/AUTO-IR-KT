@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.json.secret
+serviceAccountKey.json
+*.p8
+*.p12
+*.key
+*.csr
+*.cer
+*.pem
+*.mobileprovision
+
+# PoC downloaded raw data / cache
+pipeline/data/raw/
+pipeline/data/cache/
+
+# Firebase local cache
+.firebase/
+
+# macOS / Xcode
+.DS_Store
+*.xcuserdata/
+DerivedData/

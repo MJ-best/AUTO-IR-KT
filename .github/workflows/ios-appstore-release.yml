@@ -1,0 +1,101 @@
+name: iOS App Store Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_number:
+        description: "CFBundleVersion (leave blank to use GitHub run number)"
+        required: false
+        default: ""
+
+jobs:
+  build-and-upload:
+    name: Build & Upload AutoIR to App Store Connect
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Select latest Xcode
+        run: |
+          XCODE_APP=$(ls -d /Applications/Xcode*.app | sort -V | tail -n 1)
+          echo "Using $XCODE_APP"
+          sudo xcode-select -s "$XCODE_APP/Contents/Developer"
+          xcodebuild -version
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Prepare App Store Connect API Key & Distribution Certificate
+        env:
+          ASC_KEY_P8_BASE64: ${{ secrets.ASC_KEY_P8_BASE64 }}
+          APPLE_DIST_CERT_P12_BASE64: ${{ secrets.APPLE_DIST_CERT_P12_BASE64 }}
+          APPLE_DIST_CERT_PASSWORD: ${{ secrets.APPLE_DIST_CERT_PASSWORD }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/apple"
+          echo "$ASC_KEY_P8_BASE64" | base64 --decode > "$RUNNER_TEMP/apple/AuthKey.p8"
+
+          # Create temporary keychain and import Apple Distribution certificate (.p12)
+          KEYCHAIN_PATH="$RUNNER_TEMP/apple/app-signing.keychain-db"
+          KEYCHAIN_PW="temp-ci-keychain-pw"
+          security create-keychain -p "$KEYCHAIN_PW" "$KEYCHAIN_PATH"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN_PATH"
+          security unlock-keychain -p "$KEYCHAIN_PW" "$KEYCHAIN_PATH"
+
+          echo "$APPLE_DIST_CERT_P12_BASE64" | base64 --decode > "$RUNNER_TEMP/apple/dist.p12"
+          security import "$RUNNER_TEMP/apple/dist.p12" \
+            -P "$APPLE_DIST_CERT_PASSWORD" \
+            -A -t cert -f pkcs12 -k "$KEYCHAIN_PATH"
+          security list-keychain -d user -s "$KEYCHAIN_PATH"
+          security set-key-partition-list -S apple-tool:,apple: -k "$KEYCHAIN_PW" "$KEYCHAIN_PATH"
+
+      - name: Generate Xcode project & set build number
+        working-directory: ios/AutoIR
+        run: |
+          BUILD_NUM="${{ github.event.inputs.build_number }}"
+          if [ -z "$BUILD_NUM" ]; then
+            BUILD_NUM="${{ github.run_number }}"
+          fi
+          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $BUILD_NUM" Info.plist
+          xcodegen generate
+
+      - name: Archive iOS / iPadOS app
+        working-directory: ios/AutoIR
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          xcodebuild archive \
+            -project AutoIR.xcodeproj \
+            -scheme AutoIR \
+            -configuration Release \
+            -destination "generic/platform=iOS" \
+            -archivePath build/AutoIR.xcarchive \
+            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
+            -authenticationKeyPath "$RUNNER_TEMP/apple/AuthKey.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            -allowProvisioningUpdates
+
+      - name: Export & Upload to App Store Connect
+        working-directory: ios/AutoIR
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          sed "s/YOUR_APPLE_TEAM_ID/$APPLE_TEAM_ID/g" ExportOptions.plist > build/ExportOptions.resolved.plist
+          xcodebuild -exportArchive \
+            -archivePath build/AutoIR.xcarchive \
+            -exportOptionsPlist build/ExportOptions.resolved.plist \
+            -exportPath build/export \
+            -authenticationKeyPath "$RUNNER_TEMP/apple/AuthKey.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            -allowProvisioningUpdates
+
+      - name: Clean up sensitive temporary files
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/apple"

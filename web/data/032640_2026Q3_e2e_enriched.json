@@ -1,0 +1,268 @@
+{
+  "schema_version": "1.1-multicompany",
+  "generated_at": "2026-12-22T15:42:11",
+  "company": {
+    "corp_code": "00231363",
+    "stock_code": "032640",
+    "name": "LG유플러스"
+  },
+  "period": "2026Q3",
+  "rcept_no": "20261116000347",
+  "report_nm": "분기보고서 (2026.09)",
+  "rcept_dt": "20261116",
+  "L1_financials": {
+    "unit": "KRW_MILLION",
+    "income_statement": {
+      "revenue_3m": 3981299,
+      "revenue_ytd": 11479961,
+      "operating_cost_3m": 3683666,
+      "operating_cost_ytd": 10565583,
+      "operating_income_3m": 297633,
+      "operating_income_ytd": 914378,
+      "net_income_3m": 183086,
+      "net_income_ytd": 576815,
+      "tax_expense_3m": 75301,
+      "finance_cost_3m": 76559,
+      "operating_margin_3m_pct": 7.48,
+      "operating_margin_ytd_pct": 7.96,
+      "cost_breakdown_3m": [
+        {
+          "name": "지급수수료",
+          "amount": 415886
+        },
+        {
+          "name": "감가상각비",
+          "amount": 693972
+        },
+        {
+          "name": "종업원급여",
+          "amount": 401530
+        },
+        {
+          "name": "기타영업비용",
+          "amount": 672513
+        }
+      ]
+    },
+    "balance_sheet": {
+      "total_assets": 20639220,
+      "total_liabilities": 11370991,
+      "total_equity": 9268229,
+      "controlling_equity": 9068149,
+      "non_controlling_equity": 200080,
+      "cash_and_equivalents": 1338694,
+      "total_debt": 6030691,
+      "net_debt": 4691997,
+      "operating_liabilities": 5340300,
+      "operating_business_assets": 19300526,
+      "ppe": 10410458,
+      "intangible_assets": 1350421,
+      "investment_property": 45788,
+      "right_of_use_assets": 0,
+      "current_assets": 6711495,
+      "non_current_assets": 13927725,
+      "current_liabilities": 5988191,
+      "non_current_liabilities": 5382800,
+      "capital_stock": 2573969,
+      "retained_earnings": 5682291
+    },
+    "working_capital": {
+      "prior_label": "전기말 (2025.12)",
+      "current_label": "당기말 (2026.09)",
+      "prior": {
+        "receivables": 1681221,
+        "inventory": 209832,
+        "payables": 219675,
+        "nwc": 1671378
+      },
+      "current": {
+        "receivables": 1749758,
+        "inventory": 502850,
+        "payables": 713894,
+        "nwc": 1538714
+      },
+      "nwc_delta": -132664
+    },
+    "cash_flow_ytd": {
+      "operating_income_ytd": 914378,
+      "non_cash_and_wc_adj": 1683849,
+      "operating_cf": 2598227,
+      "investing_cf": -1640425,
+      "free_cf_est": 957802,
+      "financing_cf": -412734,
+      "net_cash_change": 545068,
+      "dividends_paid": 288610,
+      "capex_ppe": 1278968,
+      "capex_intangible": 337050
+    },
+    "ccc_metrics": {
+      "dio_days": 12.9,
+      "dso_days": 41.2,
+      "dpo_days": 18.2,
+      "ccc_days": 35.9,
+      "prior_ccc_days": 39.3,
+      "ccc_delta_days": -3.4
+    },
+    "dupont_roe": {
+      "net_margin_pct": 5.02,
+      "asset_turnover": 0.74,
+      "equity_multiplier": 2.23,
+      "roe_annualized_pct": 8.28,
+      "roa_annualized_pct": 3.71
+    }
+  },
+  "L2_segments": {
+    "unit": "KRW_MILLION",
+    "source_section": "4. 부문별 정보 (연결)",
+    "reconciled_with_l1": false,
+    "segments": [
+      {
+        "segment_id": "lguplus",
+        "name": "㈜LG유플러스",
+        "description": "통신 및 기타매출, 단말기 판매 등",
+        "revenue_3m": 10854070,
+        "revenue_ytd": 10854070,
+        "operating_income_3m": 911923,
+        "operating_income_ytd": 911923,
+        "operating_margin_3m_pct": 8.4,
+        "extraction_mode": "gemini_fallback"
+      },
+      {
+        "segment_id": "lghellovision",
+        "name": "엘지헬로비전",
+        "description": "통신 및 기타매출, 단말기 판매 등",
+        "revenue_3m": 726937,
+        "revenue_ytd": 726937,
+        "operating_income_3m": 1128,
+        "operating_income_ytd": 1128,
+        "operating_margin_3m_pct": 0.16,
+        "extraction_mode": "gemini_fallback"
+      }
+    ],
+    "reconciliation": {}
+  },
+  "L25_subsidiaries": [],
+  "L3_org_units": [],
+  "L3_sales_orgs": [],
+  "L3_rd_expense": {},
+  "L4_order_projects": [],
+  "L4_rd_projects": [],
+  "AI_insights": {
+    "executive_brief": [
+      "2026년 3분기 LG유플러스 전사 실적은 매출액 39,813.0억원, 영업이익 2,976.3억원을 기록하며 영업이익률 7.48%를 나타냈습니다.",
+      "핵심 성장 부문으로 ㈜LG유플러스가 매출액 108,540.7억원 및 영업이익 9,119.2억원을 시현하며 견조한 실적을 견인했습니다.",
+      "수익성 점검 부문인 엘지헬로비전은 매출액 7,269.4억원, 영업이익 11.3억원으로 낮은 영업이익률(0.16%)을 기록하여 효율성 개선이 요구됩니다.",
+      "미래 성장동력과 관련하여 제공된 데이터 내 상세 AI/AX 및 R&D 프로젝트 항목이 부재하여 추가적인 정량 모니터링이 필요합니다."
+    ],
+    "segment_drivers": [
+      {
+        "segment": "㈜LG유플러스",
+        "signal": "positive",
+        "headline": "대규모 매출 및 안정적 영업이익 창출",
+        "linked_evidence": [
+          "㈜LG유플러스"
+        ]
+      },
+      {
+        "segment": "엘지헬로비전",
+        "signal": "caution",
+        "headline": "매출 대비 저조한 영업이익률 기록",
+        "linked_evidence": [
+          "엘지헬로비전"
+        ]
+      }
+    ],
+    "strategic_themes": [
+      {
+        "theme": "통신 및 케이블 방송 서비스",
+        "financial_impact": "revenue_driver",
+        "project_count_estimate": 2,
+        "summary": "핵심 통신 사업과 케이블 방송 서비스를 통한 안정적인 현금 창출원 확보",
+        "key_projects": [
+          "㈜LG유플러스",
+          "엘지헬로비전"
+        ]
+      }
+    ],
+    "mode": "gemini_llm (gemini-2.5-flash)"
+  },
+  "L1_timeseries": [
+    {
+      "period": "2025Q1",
+      "revenue": 3748090,
+      "operating_income": 255427,
+      "operating_margin_pct": 6.81,
+      "net_income": 162472,
+      "operating_cf": 635388,
+      "total_assets": 19651012,
+      "total_equity": 8753685,
+      "total_debt": 6274675
+    },
+    {
+      "period": "2025Q2",
+      "revenue": 3844385,
+      "operating_income": 304506,
+      "operating_margin_pct": 7.92,
+      "net_income": null,
+      "operating_cf": 1073613,
+      "total_assets": 19466843,
+      "total_equity": 9014048,
+      "total_debt": 5871059
+    },
+    {
+      "period": "2025Q3",
+      "revenue": 4010838,
+      "operating_income": 161670,
+      "operating_margin_pct": 4.03,
+      "net_income": 49107,
+      "operating_cf": 352722,
+      "total_assets": 19589200,
+      "total_equity": 8946407,
+      "total_debt": 5861711
+    },
+    {
+      "period": "2025Q4",
+      "revenue": 3848432,
+      "operating_income": 170528,
+      "operating_margin_pct": 4.43,
+      "net_income": 80568,
+      "operating_cf": 902034,
+      "total_assets": 19681792,
+      "total_equity": 9067527,
+      "total_debt": 5870431
+    },
+    {
+      "period": "2026Q1",
+      "revenue": 3803749,
+      "operating_income": 272273,
+      "operating_margin_pct": 7.16,
+      "net_income": 176046,
+      "operating_cf": 863904,
+      "total_assets": 19686043,
+      "total_equity": 9050708,
+      "total_debt": 5787159
+    },
+    {
+      "period": "2026Q2",
+      "revenue": 3694913,
+      "operating_income": 344472,
+      "operating_margin_pct": 9.32,
+      "net_income": null,
+      "operating_cf": 998598,
+      "total_assets": 19841830,
+      "total_equity": 9268511,
+      "total_debt": 5766774
+    },
+    {
+      "period": "2026Q3",
+      "revenue": 3981299,
+      "operating_income": 297633,
+      "operating_margin_pct": 7.48,
+      "net_income": 183086,
+      "operating_cf": 735725,
+      "total_assets": 20639220,
+      "total_equity": 9268229,
+      "total_debt": 6030691
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model (AUTO-IR Multi-Company Public IR Research)
+// ===============================================================
+//
+// All documents below contain 100% public Korean DART regulatory
+// filings and AI-generated IR research summaries (zero PII).
+// Data is written exclusively by the trusted backend Python
+// pipeline / Cloud Functions using Admin SDK / service account
+// credentials (which bypass client-side Security Rules).
+//
+// Collection: companies
+// Document ID: {stockCode} (e.g., "030200", "017670")
+// Fields:
+//   - stock_code: string (required) - 6-digit KRX stock code
+//   - corp_code: string (required) - 8-digit DART corporate code
+//   - name: string (required) - Company name
+//   - latest_period: string (required) - Latest reporting period (e.g., "2026Q3")
+//   - latest_rcept_no: string (required) - Latest DART filing receipt number
+//   - updated_at: string (required) - ISO 8601 generation/update timestamp
+//
+// Collection: companies/{stockCode}/periods
+// Document ID: {periodId} (e.g., "2026Q3")
+// Fields:
+//   - period: string (required) - Reporting period identifier
+//   - rcept_no: string (required) - DART filing receipt number
+//   - report_nm: string (optional) - Filing report title
+//   - rcept_dt: string (optional) - Filing receipt date (YYYYMMDD)
+//   - reconciled_with_l1: bool (required) - L2-to-L1 reconciliation flag
+//   - L1_financials: map (required) - Consolidated income statement & balance sheet
+//   - L2_reconciliation: map (optional) - Segment reconciliation totals
+//   - L3_org_units: list (optional) - Organizational units summary
+//   - L3_sales_orgs: list (optional) - Sales organizations summary
+//   - L3_rd_expense: map (optional) - R&D expense breakdown
+//   - AI_insights: map (optional) - Executive brief, segment drivers, strategic themes
+//
+// Collection: companies/{stockCode}/periods/{periodId}/segments
+// Document ID: {segmentId} (e.g., "seg_01")
+// Fields:
+//   - segment_id: string (required) - Segment identifier
+//   - L2 segment financial metrics (revenue, operating income, margins, etc.)
+//
+// Collection: companies/{stockCode}/periods/{periodId}/subsidiaries
+// Document ID: {subId} (e.g., "sub_01")
+// Fields:
+//   - parent_segment: string (optional, indexed) - Parent business segment
+//   - revenue_2026_ytd: number (optional, indexed) - Subsidiary YTD revenue
+//   - L2.5 subsidiary revenue breakdown fields
+//
+// Collection: companies/{stockCode}/periods/{periodId}/projects
+// Document ID: {projectId}
+// Fields:
+//   - project_id: string (required) - Project identifier
+//   - parent_segment: string (optional, indexed) - Parent business segment
+//   - project_type: string (optional, indexed) - Order backlog or R&D project type
+//   - L4 order backlog & R&D project details with DART citations
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Explicitly marks collections that serve 100% public DART/IR research data.
+    function isPublicResearchData() {
+      return true;
+    }
+
+    // All client-side writes are unconditionally denied; only trusted
+    // backend pipelines / Cloud Functions (Admin SDK) may write data.
+    function isBackendOnlyWrite() {
+      return false;
+    }
+
+    // ===============================================================
+    // Default Deny Rule
+    // ===============================================================
+    // Deny all reads and writes to any path not explicitly matched below,
+    // including any future or unknown subcollections under companies/.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ===============================================================
+    // Public Investor Research Collections (Read-Only for Clients)
+    // ===============================================================
+
+    // Company root profile: companies/{stockCode}
+    match /companies/{stockCode} {
+      allow read: if isPublicResearchData();
+      allow create, update, delete: if isBackendOnlyWrite();
+
+      // Reporting period summary: companies/{stockCode}/periods/{periodId}
+      match /periods/{periodId} {
+        allow read: if isPublicResearchData();
+        allow create, update, delete: if isBackendOnlyWrite();
+
+        // L2 segment financials: .../periods/{periodId}/segments/{segmentId}
+        match /segments/{segmentId} {
+          allow read: if isPublicResearchData();
+          allow create, update, delete: if isBackendOnlyWrite();
+        }
+
+        // L2.5 subsidiary revenue breakdown: .../periods/{periodId}/subsidiaries/{subId}
+        match /subsidiaries/{subId} {
+          allow read: if isPublicResearchData();
+          allow create, update, delete: if isBackendOnlyWrite();
+        }
+
+        // L4 order backlog & R&D projects: .../periods/{periodId}/projects/{projectId}
+        match /projects/{projectId} {
+          allow read: if isPublicResearchData();
+          allow create, update, delete: if isBackendOnlyWrite();
+        }
+      }
+    }
+  }
+}

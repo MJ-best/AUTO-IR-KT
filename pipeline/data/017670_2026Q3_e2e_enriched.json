@@ -1,0 +1,290 @@
+{
+  "schema_version": "1.1-multicompany",
+  "generated_at": "2026-12-22T15:32:25",
+  "company": {
+    "corp_code": "00159023",
+    "stock_code": "017670",
+    "name": "SK텔레콤"
+  },
+  "period": "2026Q3",
+  "rcept_no": "20261116002081",
+  "report_nm": "분기보고서 (2026.09)",
+  "rcept_dt": "20261116",
+  "L1_financials": {
+    "unit": "KRW_MILLION",
+    "income_statement": {
+      "revenue_3m": 4497280,
+      "revenue_ytd": 13248649,
+      "operating_cost_3m": 3944968,
+      "operating_cost_ytd": 11592703,
+      "operating_income_3m": 552312,
+      "operating_income_ytd": 1655946,
+      "net_income_3m": 411758,
+      "net_income_ytd": 1194153,
+      "tax_expense_3m": 197405,
+      "finance_cost_3m": 112786,
+      "operating_margin_3m_pct": 12.28,
+      "operating_margin_ytd_pct": 12.5,
+      "cost_breakdown_3m": [
+        {
+          "name": "지급수수료",
+          "amount": 1412811
+        },
+        {
+          "name": "감가상각비",
+          "amount": 849936
+        },
+        {
+          "name": "종업원급여",
+          "amount": 609272
+        },
+        {
+          "name": "상품및기타구입비용",
+          "amount": 371283
+        },
+        {
+          "name": "망접속정산비용",
+          "amount": 147209
+        },
+        {
+          "name": "전용회선료및전파사용료",
+          "amount": 51907
+        },
+        {
+          "name": "광고선전비",
+          "amount": 28984
+        },
+        {
+          "name": "지급임차료",
+          "amount": 33247
+        },
+        {
+          "name": "기타영업비용",
+          "amount": 440319
+        }
+      ]
+    },
+    "balance_sheet": {
+      "total_assets": 32684719,
+      "total_liabilities": 17188008,
+      "total_equity": 15496711,
+      "controlling_equity": 15441499,
+      "non_controlling_equity": 55212,
+      "cash_and_equivalents": 1571631,
+      "total_debt": 8541692,
+      "net_debt": 6970061,
+      "operating_liabilities": 8646316,
+      "operating_business_assets": 31113088,
+      "ppe": 11057856,
+      "intangible_assets": 1387551,
+      "investment_property": 28780,
+      "right_of_use_assets": 0,
+      "current_assets": 8519820,
+      "non_current_assets": 24164899,
+      "current_liabilities": 7127436,
+      "non_current_liabilities": 10060572,
+      "capital_stock": 30493,
+      "retained_earnings": 25623853
+    },
+    "working_capital": {
+      "prior_label": "전기말 (2025.12)",
+      "current_label": "당기말 (2026.09)",
+      "prior": {
+        "receivables": 1918502,
+        "inventory": 167640,
+        "payables": 110867,
+        "nwc": 1975275
+      },
+      "current": {
+        "receivables": 2084385,
+        "inventory": 214652,
+        "payables": 230001,
+        "nwc": 2069036
+      },
+      "nwc_delta": 93761
+    },
+    "cash_flow_ytd": {
+      "operating_income_ytd": 1655946,
+      "non_cash_and_wc_adj": 2052295,
+      "operating_cf": 3708241,
+      "investing_cf": -2271554,
+      "free_cf_est": 1436687,
+      "financing_cf": -1312208,
+      "net_cash_change": 124479,
+      "dividends_paid": 353660,
+      "capex_ppe": 1376188,
+      "capex_intangible": 102055
+    },
+    "ccc_metrics": {
+      "dio_days": 5.0,
+      "dso_days": 42.5,
+      "dpo_days": 5.4,
+      "ccc_days": 42.1,
+      "prior_ccc_days": 40.4,
+      "ccc_delta_days": 1.7
+    },
+    "dupont_roe": {
+      "net_margin_pct": 9.01,
+      "asset_turnover": 0.54,
+      "equity_multiplier": 2.11,
+      "roe_annualized_pct": 10.27,
+      "roa_annualized_pct": 4.87
+    }
+  },
+  "L2_segments": {
+    "unit": "KRW_MILLION",
+    "source_section": "4. 부문정보 (연결)",
+    "reconciled_with_l1": false,
+    "segments": [
+      {
+        "segment_id": "wireless",
+        "name": "무선통신사업",
+        "description": "이동전화, 무선데이터, 정보통신사업 등",
+        "revenue_3m": 0,
+        "revenue_ytd": 9858618,
+        "operating_income_3m": 0,
+        "operating_income_ytd": 1266597,
+        "operating_margin_3m_pct": null,
+        "extraction_mode": "gemini_fallback"
+      },
+      {
+        "segment_id": "wired",
+        "name": "유선통신사업",
+        "description": "전화, 초고속인터넷, 데이터 및 통신망 임대서비스 등",
+        "revenue_3m": 0,
+        "revenue_ytd": 3173333,
+        "operating_income_3m": 0,
+        "operating_income_ytd": 381682,
+        "operating_margin_3m_pct": null,
+        "extraction_mode": "gemini_fallback"
+      },
+      {
+        "segment_id": "other",
+        "name": "기타사업부문",
+        "description": "상품판매형 데이터 방송채널 사용사업 등",
+        "revenue_3m": 0,
+        "revenue_ytd": 216698,
+        "operating_income_3m": 0,
+        "operating_income_ytd": 4139,
+        "operating_margin_3m_pct": null,
+        "extraction_mode": "gemini_fallback"
+      }
+    ],
+    "reconciliation": {}
+  },
+  "L25_subsidiaries": [],
+  "L3_org_units": [],
+  "L3_sales_orgs": [],
+  "L3_rd_expense": {},
+  "L4_order_projects": [],
+  "L4_rd_projects": [],
+  "AI_insights": {
+    "executive_brief": [
+      "전사 실적: 2026년 3분기 매출액 44,972.8억원, 영업이익 5,523.1억원(영업이익률 12.28%)을 기록하였으며 누적 매출액은 132,486.5억원, 누적 영업이익은 16,559.5억원(영업이익률 12.5%)을 시현함.",
+      "핵심 성장 부문: 제공된 데이터 상 세부 사업부문별 실적 수치가 별도 집계되지 않아 전사 기준 3분기 44,972.8억원의 매출과 5,523.1억원의 영업이익을 중심으로 실적을 확인함.",
+      "수익성 점검 부문: 3분기 영업비용은 39,449.7억원으로 집계되었으며 안정적인 두 자릿수 영업이익률(12.28%)을 유지함.",
+      "미래 성장동력(AI/AX 등): 제공된 데이터 내 수주 프로젝트 및 R&D 타이틀(143건) 항목이 비어 있어 관련 세부 프로젝트명이나 자회사 연계 내역은 확인되지 않음."
+    ],
+    "segment_drivers": [
+      {
+        "segment": "무선통신사업",
+        "signal": "neutral",
+        "headline": "무선통신사업 부문 3분기 실적 데이터 미집계",
+        "linked_evidence": []
+      },
+      {
+        "segment": "유선통신사업",
+        "signal": "neutral",
+        "headline": "유선통신사업 부문 3분기 실적 데이터 미집계",
+        "linked_evidence": []
+      },
+      {
+        "segment": "기타사업부문",
+        "signal": "neutral",
+        "headline": "기타사업부문 3분기 실적 데이터 미집계",
+        "linked_evidence": []
+      }
+    ],
+    "strategic_themes": [],
+    "mode": "gemini_llm (gemini-2.5-flash)"
+  },
+  "L1_timeseries": [
+    {
+      "period": "2025Q1",
+      "revenue": 4453717,
+      "operating_income": 567384,
+      "operating_margin_pct": 12.74,
+      "net_income": 361575,
+      "operating_cf": 1252032,
+      "total_assets": 29920565,
+      "total_equity": 11941857,
+      "total_debt": 9052841
+    },
+    {
+      "period": "2025Q2",
+      "revenue": 4338760,
+      "operating_income": 338260,
+      "operating_margin_pct": 7.8,
+      "net_income": 83247,
+      "operating_cf": 1404457,
+      "total_assets": 29304310,
+      "total_equity": 11971398,
+      "total_debt": 9126906
+    },
+    {
+      "period": "2025Q3",
+      "revenue": 3978064,
+      "operating_income": 48438,
+      "operating_margin_pct": 1.22,
+      "net_income": null,
+      "operating_cf": 166297,
+      "total_assets": 28895347,
+      "total_equity": 11808944,
+      "total_debt": 9301814
+    },
+    {
+      "period": "2025Q4",
+      "revenue": 4328672,
+      "operating_income": 119133,
+      "operating_margin_pct": 2.75,
+      "net_income": null,
+      "operating_cf": 1101061,
+      "total_assets": 30107783,
+      "total_equity": 12955292,
+      "total_debt": 8847029
+    },
+    {
+      "period": "2026Q1",
+      "revenue": 4392312,
+      "operating_income": 537591,
+      "operating_margin_pct": 12.24,
+      "net_income": null,
+      "operating_cf": 1064237,
+      "total_assets": 30021958,
+      "total_equity": 13347617,
+      "total_debt": 8783453
+    },
+    {
+      "period": "2026Q2",
+      "revenue": 4359057,
+      "operating_income": 566043,
+      "operating_margin_pct": 12.99,
+      "net_income": 465980,
+      "operating_cf": 1207412,
+      "total_assets": 32430151,
+      "total_equity": 15494999,
+      "total_debt": 8772918
+    },
+    {
+      "period": "2026Q3",
+      "revenue": 4497280,
+      "operating_income": 552312,
+      "operating_margin_pct": 12.28,
+      "net_income": 411758,
+      "operating_cf": 1436592,
+      "total_assets": 32684719,
+      "total_equity": 15496711,
+      "total_debt": 8541692
+    }
+  ]
+}

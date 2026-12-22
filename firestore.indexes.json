@@ -1,0 +1,21 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "projects",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "parent_segment", "order": "ASCENDING" },
+        { "fieldPath": "project_type", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "subsidiaries",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "parent_segment", "order": "ASCENDING" },
+        { "fieldPath": "revenue_2026_ytd", "order": "DESCENDING" }
+      ]
+    }
+  ],
+  "fieldOverrides": []
+}

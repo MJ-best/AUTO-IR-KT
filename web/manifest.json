@@ -1,0 +1,9 @@
+{
+  "name": "AUTO-IR · E2E 기업 재무 인텔리전스",
+  "short_name": "AUTO-IR",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F2F2F7",
+  "theme_color": "#0A84FF",
+  "icons": []
+}

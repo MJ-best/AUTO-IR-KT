@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>AUTO-IR · E2E 기업 재무·사업·프로젝트 인텔리전스</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css?v=7" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <!-- Global Device & Company Preview Bar -->
+  <div class="preview-toolbar">
+    <div class="toolbar-brand">
+      <span class="brand-dot"></span>
+      <span>AUTO-IR</span>
+      <span style="opacity:.55;font-weight:400;">E2E Live Preview</span>
+    </div>
+
+    <div class="segmented" id="companySwitcher">
+      <button class="active" data-stock="030200">KT (030200)</button>
+      <button data-stock="017670">SKT (017670)</button>
+      <button data-stock="032640">LGU+ (032640)</button>
+      <button data-stock="COMPARE">⚖️ 3사 비교</button>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:8px;">
+      <button class="glossary-btn" id="openGlossaryBtn" title="회계·세무·재무 용어 쉽게 보기">📖 용어 사전</button>
+      <div class="segmented" id="deviceSwitcher">
+        <button data-mode="iphone">📱 iPhone</button>
+        <button data-mode="ipad">📲 iPad</button>
+        <button class="active" data-mode="web">🖥 Web</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Viewport Frame -->
+  <div class="viewport-stage">
+    <div class="app-frame mode-web" id="appFrame">
+      <header class="app-header">
+        <div class="header-top">
+          <h1 class="company-title">
+            <span id="corpName">로딩 중...</span>
+            <span class="ticker-pill" id="stockCode">-</span>
+          </h1>
+          <span class="verified-badge" id="reconcileBadge">✓ DART 공식 데이터 검증</span>
+        </div>
+        <div class="meta-sub">
+          <span id="periodLabel">-</span>
+          <span>·</span>
+          <span id="reportNm">-</span>
+          <span>·</span>
+          <span id="aiModeBadge">-</span>
+        </div>
+      </header>
+
+      <!-- E2E Quick Jump Bar -->
+      <nav class="e2e-nav" id="singleNav">
+        <button class="e2e-pill active" onclick="scrollToSec('sec-ai')">✨ AI 브리핑</button>
+        <button class="e2e-pill" onclick="scrollToSec('sec-timeseries')">📈 분기 추이</button>
+        <button class="e2e-pill" onclick="scrollToSec('sec-diagrams')">📐 재무·자산 흐름 도식</button>
+        <button class="e2e-pill" onclick="scrollToSec('sec-waterfall')">📊 기업가치·현금 워터폴</button>
+        <button class="e2e-pill" onclick="scrollToSec('sec-l1')">L1 전사 재무제표</button>
+        <button class="e2e-pill" onclick="scrollToSec('sec-l2')">L2 사업부문</button>
+        <button class="e2e-pill" onclick="scrollToSec('sec-l25')">L2.5 자회사 매출</button>
+        <button class="e2e-pill" onclick="scrollToSec('sec-l3')">L3 조직·R&D</button>
+        <button class="e2e-pill" onclick="scrollToSec('sec-l4')">L4 수주·프로젝트</button>
+      </nav>
+
+      <!-- Peer Compare View (Hidden until COMPARE selected) -->
+      <main class="content" id="peerCompareMain" style="display:none;">
+        <section class="card">
+          <div class="section-header">
+            <h2 class="section-title"><span class="level-tag">PEER</span> 통신 3사 핵심 재무 · 수익성 · 현금흐름 비교 (2026Q3)</h2>
+            <span class="section-sub">항목별 최우수 지표 강조 · DART 연결재무제표 기준</span>
+          </div>
+          <div class="table-scroll">
+            <table class="peer-table" id="peerTable"></table>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="section-header">
+            <h2 class="section-title"><span class="level-tag">도식</span> 듀퐁 ROE 3요소 · 자본구조 · 현금전환주기(CCC) 나란히 비교</h2>
+            <span class="section-sub">수익성(마진) · 효율성(회전율) · 레버리지 · 자금조달 구조 비교</span>
+          </div>
+          <div class="waterfall-grid">
+            <div class="diagram-box">
+              <div class="wf-title">A. 듀퐁 ROE 3요소 비교 (순이익률 · 자산회전율 · 레버리지)</div>
+              <div class="wf-sub">3사의 ROE가 마진, 자산회전, 부채 중 어디서 발생하는지 비교</div>
+              <div id="svgPeerDupont" class="svg-wrap"></div>
+            </div>
+            <div class="diagram-box">
+              <div class="wf-title">B. 자본구조(부채 vs 자본) &amp; 현금전환주기(CCC) 비교</div>
+              <div class="wf-sub">총자산 대비 자본 비중과 현금 회수 속도(일수) 비교</div>
+              <div id="svgPeerStructure" class="svg-wrap"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="section-header">
+            <h2 class="section-title"><span class="level-tag">차트</span> 3사 실적 규모 &amp; 자본배분(OCF · 투자 · FCF) 비교</h2>
+            <span class="section-sub">단위: 억원</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <div class="kpi-label">3Q 매출액 &amp; 영업이익 비교 (억원)</div>
+              <div class="chart-wrap"><canvas id="peerRevOpChart"></canvas></div>
+            </div>
+            <div>
+              <div class="kpi-label">1~3Q 누적 현금흐름 (OCF · 투자 · FCF, 억원)</div>
+              <div class="chart-wrap"><canvas id="peerCfChart"></canvas></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="section-header">
+            <h2 class="section-title"><span class="level-tag">추이</span> 통신 3사 분기별 영업이익률(OPM%) &amp; 매출 시계열 비교 (2025Q1 ~ 2026Q3)</h2>
+            <span class="section-sub">7개 연속 분기 · DART 연결재무제표 기준</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <div class="kpi-label">분기별 영업이익률 (OPM %) 추이 비교</div>
+              <div class="chart-wrap"><canvas id="peerOpmTrendChart"></canvas></div>
+            </div>
+            <div>
+              <div class="kpi-label">분기별 영업이익 (억원) 추이 비교</div>
+              <div class="chart-wrap"><canvas id="peerOpTrendChart"></canvas></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="section-header">
+            <h2 class="section-title"><span class="level-tag">AI</span> 3사 핵심 브리핑 &amp; 상세 드릴다운 바로가기</h2>
+            <span class="section-sub">카드를 클릭하면 해당 기업의 E2E 상세 화면으로 이동합니다</span>
+          </div>
+          <div class="peer-ai-grid" id="peerAiCards"></div>
+        </section>
+      </main>
+
+      <main class="content" id="singleCompanyMain">
+        <!-- Executive AI Brief -->
+        <section id="sec-ai" class="card ai-card">
+          <div class="section-header">
+            <h2 class="section-title"><span class="level-tag">AI</span> 투자자 핵심 브리핑</h2>
+            <span class="section-sub">Gemini 2.5 Flash · DART 근거 기반</span>
+          </div>
+          <ul class="ai-list" id="aiBriefList"></ul>
+          <div class="tag-row" id="themeChips" style="margin-top:12px;"></div>
+        </section>
+
+        <!-- 7-Quarter Financial Timeseries -->
+        <section id="sec-timeseries" class="card">
+          <div class="section-header">
+            <h2 class="section-title"><span class="level-tag">추이</span> 최근 7개 분기 실적 · 재무상태 시계열 추이 (2025Q1 ~ 2026Q3)</h2>
+            <span class="section-sub">단독 분기 실적(4Q는 연간−3Q 누적 역산) · 단위: 억원 / %</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <div class="kpi-label">분기별 영업수익(매출) · 영업이익 · 영업이익률(OPM %)</div>
+              <div class="chart-wrap"><canvas id="tsPerfChart"></canvas></div>
+            </div>
+            <div>
+              <div class="kpi-label">분기별 재무상태 (자산총계 · 자본총계 · 총차입금, 조원)</div>
+              <div class="chart-wrap"><canvas id="tsBsChart"></canvas></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Visual Financial Flow & Proportional T-Account Diagrams (5-Tab Studio) -->
+        <section id="sec-diagrams" class="card">
+          <div class="section-header">
+            <h2 class="section-title"><span class="level-tag">도식</span> 재무 · 사업 도식 스튜디오</h2>
+            <span class="section-sub">실제 DART 데이터 비례 SVG 인포그래픽 (5개 뷰)</span>
+          </div>
+
+          <!-- 5-Tab Studio Switcher -->
+          <div class="studio-tabs" id="studioTabs">
+            <button class="studio-tab active" data-tab="tab-bs">1. 자금순환 · BS T-계정</button>
+            <button class="studio-tab" data-tab="tab-sankey">2. 손익 생키(Sankey)</button>
+            <button class="studio-tab" data-tab="tab-ccc">3. 현금전환(CCC) · 자본배분</button>
+            <button class="studio-tab" data-tab="tab-dupont">4. 듀퐁 ROE 트리</button>
+            <button class="studio-tab" data-tab="tab-tree">5. E2E 사업·프로젝트 맵</button>
+          </div>
+
+          <!-- Tab 1: Money Cycle + BS T-Account + Working Capital -->
+          <div class="studio-pane active" id="tab-bs">
+            <div class="diagram-box" style="margin-bottom:14px;">
+              <div class="wf-title">A. 자금·자산 순환 E2E 흐름도 (자금조달 → 자산운용 → 영업수익 → 운전자본 → 현금흐름)</div>
+              <div class="wf-sub">빌리거나 출자받은 돈(자금조달)이 설비·사업(자산운용)에 투입되어 매출과 현금으로 돌아오는 전체 순환 구조입니다.</div>
+              <div id="svgMoneyCycle" class="svg-wrap"></div>
+            </div>
+            <div class="waterfall-grid">
+              <div class="diagram-box">
+                <div class="wf-title">B. 재무상태표(BS) 자금운용 ↔ 자금조달 비례 T-계정</div>
+                <div class="wf-sub">왼쪽은 돈을 어디에 썼는지(유동=1년 내 현금화 / 비유동=장기 설비·부동산), 오른쪽은 돈을 어디서 구했는지(부채=빌린 돈 / 자본=주주 몫)를 크기 비례로 보여줍니다.</div>
+                <div id="svgBsTAccount" class="svg-wrap"></div>
+              </div>
+              <div class="diagram-box">
+                <div class="wf-title">C. 순운전자본(NWC) 시점 변화 도식 (전기말 → 당기말)</div>
+                <div class="wf-sub"><strong>운전자본(NWC) = 매출채권(받을 돈) + 재고자산 - 매입채무(줄 돈)</strong>. 운전자본이 늘면(↑) 영업에 현금이 더 묶이고, 줄면(↓) 현금이 회수됩니다.</div>
+                <div id="svgWorkingCapital" class="svg-wrap"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 2: Income Statement Sankey -->
+          <div class="studio-pane" id="tab-sankey">
+            <div class="diagram-box">
+              <div class="wf-title">손익계산서(IS) 생키 흐름도 — 부문별 영업수익 → 영업비용 · 영업이익 · 당기순이익</div>
+              <div class="wf-sub">각 사업부문에서 벌어들인 매출이 인건비·감가상각비·수수료 등 비용으로 빠져나가고, 본업 이익(영업이익)과 세금·이자 차감 후 최종 이익(순이익)이 얼마나 남는지 보여줍니다.</div>
+              <div id="svgSankey" class="svg-wrap"></div>
+            </div>
+          </div>
+
+          <!-- Tab 3: CCC Timeline & Capital Allocation Pipe -->
+          <div class="studio-pane" id="tab-ccc">
+            <div class="waterfall-grid">
+              <div class="diagram-box">
+                <div class="wf-title">현금전환주기(CCC) 타임라인 — DIO(재고) + DSO(채권회수) - DPO(지급유예)</div>
+                <div class="wf-sub">사업에 현금을 투입한 뒤 고객에게 대금을 받아 현금으로 돌아오기까지 걸리는 순 기간(일수)입니다. 짧을수록 현금 회전이 빠릅니다.</div>
+                <div id="svgCccTimeline" class="svg-wrap"></div>
+              </div>
+              <div class="diagram-box">
+                <div class="wf-title">자본배분(Capital Allocation) 파이프 도식 (1~3Q 누적)</div>
+                <div class="wf-sub">본업에서 실제로 벌어들인 현금(영업활동현금흐름, OCF)을 설비투자(CAPEX)·미래 R&amp;D·주주배당·차입상환 중 어디에 집중 배분했는지 보여줍니다.</div>
+                <div id="svgCapAlloc" class="svg-wrap"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 4: DuPont ROE Tree -->
+          <div class="studio-pane" id="tab-dupont">
+            <div class="diagram-box">
+              <div class="wf-title">듀퐁(DuPont) ROE 분해 트리 — 순이익률 × 총자산회전율 × 재무레버리지</div>
+              <div class="wf-sub"><strong>ROE(자기자본이익률)</strong>는 주주 돈으로 얼마나 효율적으로 이익을 냈는지 보여줍니다. 장사 마진(순이익률), 자산 활용도(회전율), 타인자본 활용(레버리지) 3가지로 분해합니다.</div>
+              <div id="svgDupont" class="svg-wrap"></div>
+            </div>
+          </div>
+
+          <!-- Tab 5: E2E Business -> Subsidiary -> Project Tree Map -->
+          <div class="studio-pane" id="tab-tree">
+            <div class="diagram-box">
+              <div class="wf-title">E2E 기업 계층 트리 맵 — 전사(L1) → 사업부문(L2) → 자회사(L2.5) → 수주·전략 프로젝트(L4)</div>
+              <div class="wf-sub">전사 재무제표의 숫자가 실제로 어떤 사업부문, 어떤 자회사, 어떤 현장 수주·R&amp;D 프로젝트에서 만들어지는지 한 장으로 연결합니다.</div>
+              <div id="svgE2eTree" class="svg-wrap"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- BS Enterprise Value & Cash Flow Waterfalls -->
+        <section id="sec-waterfall" class="card">
+          <div class="section-header">
+            <h2 class="section-title"><span class="level-tag">BS→CF</span> 기업가치 &amp; 현금흐름 워터폴</h2>
+            <span class="section-sub">단위: 억원 · BS(기말 기준) / 현금흐름(1~3Q 누적)</span>
+          </div>
+
+          <div class="waterfall-grid">
+            <div class="wf-panel">
+              <div class="wf-header">
+                <div>
+                  <div class="wf-title">1. BS 기준 기업가치 구조 (주주가치 + 사업가치)</div>
+                  <div class="wf-sub">지배/비지배 주주가치 → 순차입·영업부채 → 순사업투하자본 → 총 기업규모(자산)</div>
+                </div>
+              </div>
+              <div class="chart-wrap wf-chart-wrap"><canvas id="bsWaterfallChart"></canvas></div>
+              <div class="wf-chips" id="bsBreakdownChips"></div>
+            </div>
+
+            <div class="wf-panel">
+              <div class="wf-header">
+                <div>
+                  <div class="wf-title">2. 영업이익 → 현금흐름 브릿지 (1~3Q 누적)</div>
+                  <div class="wf-sub">영업이익 → 비현금조정(감가상각 등) → OCF → 투자(CAPEX) → FCF → 재무(배당) → 순현금</div>
+                </div>
+              </div>
+              <div class="chart-wrap wf-chart-wrap"><canvas id="cfWaterfallChart"></canvas></div>
+              <div class="wf-chips" id="cfBreakdownChips"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- L1 Financials -->
+        <section id="sec-l1" class="card">
+          <div class="section-header">
+            <h2 class="section-title"><span class="level-tag">L1</span> 전사 연결 재무제표</h2>
+            <span class="section-sub">단위: 억원 (DART 연결재무제표)</span>
+          </div>
+          <div class="kpi-grid" id="l1KpiGrid"></div>
+          <div class="two-col" style="margin-top:14px;">
+            <div>
+              <div class="kpi-label">손익 구조 (3Q 매출 → 영업비용 → 영업이익)</div>
+              <div class="chart-wrap"><canvas id="l1IncomeChart"></canvas></div>
+            </div>
+            <div>
+              <div class="kpi-label">사업부문별 영업이익 기여도 (L2 연결)</div>
+              <div class="chart-wrap"><canvas id="l2SegmentChart"></canvas></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- L2 Segments (Interactive Drill-down) -->
+        <section id="sec-l2" class="card">
+          <div class="section-header">
+            <h2 class="section-title"><span class="level-tag">L2</span> 사업부문 드릴다운</h2>
+            <span class="section-sub" id="l2Hint">부문 카드를 탭하면 하위 자회사·프로젝트가 필터링됩니다</span>
+          </div>
+          <div class="segment-grid" id="l2SegmentGrid"></div>
+        </section>
+
+        <!-- L2.5 Subsidiaries -->
+        <section id="sec-l25" class="card">
+          <div class="section-header">
+            <h2 class="section-title"><span class="level-tag">L2.5</span> 자회사 & 세부 사업부 매출</h2>
+            <span class="section-sub" id="l25FilterLabel">전체 부문</span>
+          </div>
+          <div class="sub-grid" id="l25Grid"></div>
+        </section>
+
+        <!-- L3 Org & R&D -->
+        <section id="sec-l3" class="card">
+          <div class="section-header">
+            <h2 class="section-title"><span class="level-tag">L3</span> 조직·팀 & R&D 투자</h2>
+            <span class="section-sub" id="rdExpenseSummary">-</span>
+          </div>
+          <div class="org-grid" id="l3OrgGrid"></div>
+        </section>
+
+        <!-- L4 Orders & R&D Projects -->
+        <section id="sec-l4" class="card">
+          <div class="section-header">
+            <h2 class="section-title"><span class="level-tag">L4</span> 수주 프로젝트 & R&D 이니셔티브</h2>
+            <span class="section-sub" id="l4CountLabel">-</span>
+          </div>
+
+          <div class="filter-bar">
+            <input type="text" id="projSearch" class="search-input" placeholder="프로젝트명, 기술, 자회사 검색 (예: AI, 클라우드, 둔산, Open RAN)..." />
+            <button class="chip active" data-type="ALL">전체</button>
+            <button class="chip" data-type="ORDER">수주 프로젝트</button>
+            <button class="chip" data-type="RD">R&D 프로젝트</button>
+            <button class="chip" data-tag="revenue_driver">매출 기여</button>
+            <button class="chip" data-tag="capex">CAPEX</button>
+            <button class="chip" data-tag="cost_efficiency">비용 효율화</button>
+          </div>
+
+          <div class="project-list" id="l4ProjectList"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- iOS-Style Citation Detail Sheet -->
+  <div class="modal-backdrop" id="citationModal" onclick="closeModal(event)">
+    <div class="sheet" onclick="event.stopPropagation()">
+      <div class="sheet-handle"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="level-tag" style="background:var(--blue)">DART 원문 근거</span>
+        <button onclick="document.getElementById('citationModal').classList.remove('open')" style="border:none;background:none;font-size:20px;cursor:pointer;color:var(--text-secondary);">✕</button>
+      </div>
+      <h3 id="modalTitle" style="margin:10px 0 6px;font-size:17px;"></h3>
+      <p id="modalBody" style="margin:0;font-size:13.5px;color:var(--text-secondary);line-height:1.55;"></p>
+      <div id="modalMeta" style="margin-top:12px;padding:10px 12px;background:var(--surface-secondary);border-radius:10px;font-size:12px;color:var(--text-secondary);"></div>
+      <a id="modalLink" class="dart-link" href="#" target="_blank" rel="noopener noreferrer">DART 전자공시 원문 열기 ↗</a>
+    </div>
+  </div>
+
+  <!-- Glossary Sheet (세무/회계/재무 용어 쉬운 해설 사전) -->
+  <div class="modal-backdrop" id="glossaryModal" onclick="if(event.target.id==='glossaryModal')this.classList.remove('open')">
+    <div class="sheet glossary-sheet" onclick="event.stopPropagation()">
+      <div class="sheet-handle"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <div>
+          <span class="level-tag">GUIDE</span>
+          <strong style="font-size:16px;margin-left:6px;">회계 · 재무 · 세무 용어 쉬운 해설</strong>
+        </div>
+        <button onclick="document.getElementById('glossaryModal').classList.remove('open')" style="border:none;background:none;font-size:20px;cursor:pointer;color:var(--text-secondary);">✕</button>
+      </div>
+      <input type="text" id="glossarySearch" class="search-input" style="width:100%;margin-bottom:10px;" placeholder="용어 검색 (예: ROE, 운전자본, CCC, OCF, 법인세, 감가상각)..." />
+      <div class="glossary-list" id="glossaryList"></div>
+    </div>
+  </div>
+
+  <!-- Inline Term Popover Sheet -->
+  <div class="modal-backdrop" id="termModal" onclick="if(event.target.id==='termModal')this.classList.remove('open')">
+    <div class="sheet" onclick="event.stopPropagation()">
+      <div class="sheet-handle"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="level-tag" id="termCategory">재무 용어</span>
+        <button onclick="document.getElementById('termModal').classList.remove('open')" style="border:none;background:none;font-size:20px;cursor:pointer;color:var(--text-secondary);">✕</button>
+      </div>
+      <h3 id="termTitle" style="margin:10px 0 6px;font-size:18px;"></h3>
+      <p id="termPlain" style="margin:0;font-size:14px;color:var(--text);line-height:1.55;font-weight:500;"></p>
+      <div id="termTip" style="margin-top:12px;padding:11px 13px;background:var(--surface-secondary);border-left:3px solid #1E293B;border-radius:8px;font-size:12.5px;color:var(--text-secondary);line-height:1.5;"></div>
+    </div>
+  </div>
+
+  <script src="app.js?v=8"></script>
+</body>
+</html>

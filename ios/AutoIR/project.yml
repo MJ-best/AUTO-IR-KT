@@ -1,0 +1,22 @@
+name: AutoIR
+options:
+  bundleIdPrefix: com.autoir
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  AutoIR:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: Sources
+      - path: Resources
+        buildPhase: resources
+    info:
+      path: Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.autoir.app
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SWIFT_VERSION: "5.0"
+        SUPPORTS_MACCATALYST: YES
