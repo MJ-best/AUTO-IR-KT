@@ -206,15 +206,12 @@
       "issue_id": "kt-ncp-2025",
       "account": "non_operating_income",
       "amount_krw_m": 52688,
-      "recognized_period": [
-        "2024Q1",
-        "2024Q2"
-      ],
+      "recognized_period": "2024Q2",
       "amount_certainty": "disclosed",
       "attribution_certainty": "direct",
       "scope": "CFS",
       "entity": null,
-      "note": "2024Q1~2024Q2 사이 금액이 적힌 보고서가 없어 기간을 나누지 못함",
+      "note": null,
       "mentions": 2,
       "citation": {
         "source_type": "filing",
@@ -255,10 +252,7 @@
       "issue_id": "kt-ncp-2025",
       "account": "non_operating_income",
       "amount_krw_m": 30882,
-      "recognized_period": [
-        "2024Q1",
-        "2024Q2"
-      ],
+      "recognized_period": "2024Q2",
       "amount_certainty": "disclosed",
       "attribution_certainty": "direct",
       "scope": "OFS",
@@ -368,81 +362,6 @@
         "quote": "종속기업처분이익 23,456 33,612",
         "quote_unit": "백만원",
         "cumulative_krw_m": 33612
-      }
-    },
-    {
-      "candidate_id": "030200-asset_sale-non_operating_income-2024Q2-22484",
-      "status": "pending",
-      "registered_claim_id": null,
-      "type": "asset_sale",
-      "issue_id": "kt-ncp-2025",
-      "account": "non_operating_income",
-      "amount_krw_m": 22484,
-      "recognized_period": [
-        "2024Q1",
-        "2024Q2"
-      ],
-      "amount_certainty": "disclosed",
-      "attribution_certainty": "direct",
-      "scope": "CFS",
-      "entity": null,
-      "note": "2024Q1~2024Q2 사이 금액이 적힌 보고서가 없어 기간을 나누지 못함",
-      "mentions": 1,
-      "citation": {
-        "source_type": "filing",
-        "rcept_no": "20250814003695",
-        "quote": "기타수익 유형자산및투자부동산처분이익 5,167 22,484",
-        "quote_unit": "백만원",
-        "cumulative_krw_m": 22484
-      }
-    },
-    {
-      "candidate_id": "030200-asset_sale-non_operating_income-2024Q2-22279",
-      "status": "rejected",
-      "registered_claim_id": null,
-      "type": "asset_sale",
-      "issue_id": "kt-ncp-2025",
-      "account": "non_operating_income",
-      "amount_krw_m": 22279,
-      "recognized_period": [
-        "2024Q1",
-        "2024Q2"
-      ],
-      "amount_certainty": "disclosed",
-      "attribution_certainty": "direct",
-      "scope": "OFS",
-      "entity": null,
-      "note": "별도 재무제표에만 있음. 연결에서는 지워졌을 수 있음",
-      "mentions": 1,
-      "citation": {
-        "source_type": "filing",
-        "rcept_no": "20250814003695",
-        "quote": "기타수익 유형자산처분이익 5,017 22,279",
-        "quote_unit": "백만원",
-        "cumulative_krw_m": 22279
-      }
-    },
-    {
-      "candidate_id": "030200-asset_sale-non_operating_income-2026Q2-22145",
-      "status": "rejected",
-      "registered_claim_id": null,
-      "type": "asset_sale",
-      "issue_id": "kt-ncp-2025",
-      "account": "non_operating_income",
-      "amount_krw_m": 22145,
-      "recognized_period": "2026Q2",
-      "amount_certainty": "disclosed",
-      "attribution_certainty": "direct",
-      "scope": "CFS",
-      "entity": null,
-      "note": null,
-      "mentions": 1,
-      "citation": {
-        "source_type": "filing",
-        "rcept_no": "20260814003463",
-        "quote": "기타수익 유형자산및투자부동산처분이익 4,940 22,145",
-        "quote_unit": "백만원",
-        "cumulative_krw_m": 22145
       }
     },
     {
@@ -737,5 +656,5 @@
       "rcept_no": "20261023800986"
     }
   ],
-  "below_materiality": 68
+  "below_materiality": 73
 }

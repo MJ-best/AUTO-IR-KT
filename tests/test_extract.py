@@ -65,6 +65,23 @@ class Extraction(unittest.TestCase):
         res = run({(2025, 1): EQUITY, (2025, 2): row("10,000", "HYA"), (2025, 3): row("150,103", "TQA"), (2025, 4): row("159,678", "FY")})
         self.assertEqual({c["recognized_period"]: c["amount_krw_m"] for c in res["claims"]}, {"2025Q2": -10000, "2025Q3": -140103, "2025Q4": -9575})
 
+    def test_renamed_row_is_split_by_three_month_amount(self):
+        gain = lambda name, *cells: EQUITY + table([td(name)] + [td(n, f"CFY2026d{q}") for n, q in cells])
+        res = run({(2026, 1): gain("유형자산처분이익", ("17,205", "QA")),
+                   (2026, 2): gain("유형자산및투자부동산처분이익", ("4,940", "HYQ"), ("22,145", "HYA")),
+                   (2026, 3): gain("유형자산및투자부동산처분이익", ("5,116", "TQQ"), ("27,261", "TQA"))})
+        self.assertEqual({c["recognized_period"]: c["amount_krw_m"] for c in res["claims"]}, {"2026Q1": 17205, "2026Q2": 4940, "2026Q3": 5116})
+        for c in res["claims"]:
+            self.assertIsNone(check_citation(c, c["citation"]["quote"]), c)
+
+    def test_three_month_amount_narrows_a_missing_report(self):
+        res = run({(2025, 2): EQUITY + table([td("종속기업처분이익"), td("30,000", "CFY2025dHYQ"), td("50,000", "CFY2025dHYA")])})
+        self.assertEqual({c["recognized_period"]: c["amount_krw_m"] for c in res["claims"]}, {"2025Q1": 20000, "2025Q2": 30000})
+
+    def test_new_row_without_three_month_amount_is_flagged(self):
+        res = run({(2025, 1): EQUITY, (2025, 2): EQUITY + table([td("종속기업처분이익"), td("50,000", "CFY2025dHYA")])})
+        self.assertIn("앞 분기 금액이 포함", res["claims"][0]["note"])
+
     def test_missing_report_is_flagged(self):
         res = run({(2025, 1): EQUITY, (2025, 4): EQUITY + table([td("희망퇴직 비용"), td("50,000", "CFY2025dFY")])})
         self.assertEqual(res["claims"][0]["recognized_period"], ["2025Q2", "2025Q3", "2025Q4"])

@@ -62,7 +62,7 @@
       "attribution_certainty": "direct",
       "scope": "CFS",
       "entity": null,
-      "note": null,
+      "note": "앞 분기 보고서에 같은 이름의 행이 없고 3개월 금액도 없어, 앞 분기 금액이 포함됐을 수 있음",
       "mentions": 1,
       "citation": {
         "source_type": "filing",
