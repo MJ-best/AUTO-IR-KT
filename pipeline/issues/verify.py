@@ -60,6 +60,9 @@ def check_claims(doc: Dict[str, Any], series: Dict[str, Any], sources: Optional[
         revs = [series["revenue"].get(p) for p in ps]
         if all(revs) and abs(c["amount_krw_m"]) > sum(revs):
             flag(c, "unit", "금액이 해당 기간 매출보다 큼", "reject")
+        split = c.get("allocation")
+        if split and (sorted(split["amounts_krw_m"]) != sorted(ps) or abs(sum(split["amounts_krw_m"].values()) - c["amount_krw_m"]) > 1):
+            flag(c, "allocation", "분기 배분의 기간이나 합계가 항목과 다름", "reject")
         if max(ps) < issue["occurred_period"]:
             flag(c, "timing", "사안 발생 전 기간에 인식됨")
         for other in seen.get((c["issue_id"], tuple(ps)), []):

@@ -55,9 +55,17 @@ def controlling(stock: str) -> Dict[str, float]:
     return {q: metrics.ltm(ni, q) / eq[q] * 100 for q in eq if metrics.ltm(ni, q) is not None}
 
 
-def segments(stock: str) -> Dict[str, Dict[str, float]]:
-    """부문 -> 분기별 영업이익(백만원). 연간에서 3분기 누적을 빼 4분기를 만든다."""
-    three: Dict[str, Dict[str, float]] = {s: {} for s in SEGMENTS + ["조정"]}
+def dupont(series: Dict[str, Any], p: str) -> Dict[str, Any]:
+    """ROE = 순이익률 x 총자산회전율 x 자본승수. 손익은 최근 4개 분기 합계, 재무상태는 기말."""
+    ni, rev = metrics.ltm(series["net_income"], p), metrics.ltm(series["revenue"], p)
+    if ni is None or rev is None:
+        return {"margin": None, "turnover": None, "leverage": None}
+    return {"margin": r2(ni / rev * 100), "turnover": round(rev / series["total_assets"][p], 3), "leverage": r2(series["total_assets"][p] / series["total_equity"][p])}
+
+
+def segments(stock: str) -> List[Dict[str, Dict[str, float]]]:
+    """[매출, 영업이익] 각각 부문 -> 분기별 금액(백만원). 연간에서 3분기 누적을 빼 4분기를 만든다."""
+    three: List[Dict[str, Dict[str, float]]] = [{s: {} for s in SEGMENTS + ["조정"]} for _ in range(2)]
     ytd: Dict[tuple, float] = {}
     for f in json.loads((ledger.DATA / "raw" / f"disclosures_{stock}.json").read_text(encoding="utf-8")):
         per = period_of(f["report_nm"])
@@ -75,18 +83,58 @@ def segments(stock: str) -> Dict[str, Dict[str, float]]:
                 name = "조정" if "조정" in " ".join(text) or "제거" in " ".join(text) else text[-1].replace("부문", "").strip()
                 if text[-1] == "부문 합계" and name != "조정":  # 조정 표가 여러 행으로 쪼개지면 두 번째 '부문 합계'가 제거 금액이다
                     name = "조정" if "합계" in got else "합계"
-                pair = (nums[1], nums[1]) if len(nums) == 3 else (nums[2], nums[3])  # (3개월, 누적) 영업이익
+                pair = [(nums[k], nums[k]) if len(nums) == 3 else (nums[2 * k], nums[2 * k + 1]) for k in (0, 1)]  # 매출, 영업이익의 (3개월, 누적)
                 if name in SEGMENTS + ["조정", "합계"]:
                     got.setdefault(name, pair)
             got.pop("합계", None)
-            for name, (m3, cum) in got.items():
-                ytd[(name, year, q)] = cum
-                if q < 4:
-                    three[name][f"{year}Q{q}"] = m3
-    for (name, year, q), v in ytd.items():
-        if q == 4 and (name, year, 3) in ytd:
-            three[name][f"{year}Q4"] = v - ytd[(name, year, 3)]
+            for name, pair in got.items():
+                for k, (m3, cum) in enumerate(pair):
+                    ytd[(k, name, year, q)] = cum
+                    if q < 4:
+                        three[k][name][f"{year}Q{q}"] = m3
+    for (k, name, year, q), v in ytd.items():
+        if q == 4 and (k, name, year, 3) in ytd:
+            three[k][name][f"{year}Q4"] = v - ytd[(k, name, year, 3)]
     return three
+
+
+def ir_views(stock: str, doc: Dict[str, Any], buyback: Dict[str, Any]) -> Dict[str, List[Dict[str, Any]]]:
+    """초기 웹앱(web/)의 자금순환 도식과 사업 맵에 사안을 얹은 자료. 재무 수치는 앱과 같은 파일에서 온다."""
+    d = json.loads((ledger.DATA / f"{stock}_2026Q3_e2e_enriched.json").read_text(encoding="utf-8"))
+    inc, bs, cf, wc = (d["L1_financials"][k] for k in ("income_statement", "balance_sheet", "cash_flow_ytd", "working_capital"))
+    jo = lambda v: ("-" if v < 0 else "") + (f"{abs(v) / 1e6:.1f}조" if abs(v) >= 1e6 else f"{abs(v) / 100:,.0f}억")
+    funds = [
+        {"box": 1, "title": "자금조달", "value": jo(bs["total_assets"]), "line1": f"부채 {jo(bs['total_liabilities'])} (차입 {jo(bs['total_debt'])})", "line2": f"자본 {jo(bs['total_equity'])}"},
+        {"box": 2, "title": "자산운용", "value": jo(bs["operating_business_assets"]), "line1": f"유형자산 {jo(bs['ppe'])}", "line2": f"부동산 {jo(bs['investment_property'])} · 무형 {jo(bs['intangible_assets'])}"},
+        {"box": 3, "title": "수익창출 (누적)", "value": jo(inc["revenue_ytd"]), "line1": f"영업이익 {jo(inc['operating_income_ytd'])}", "line2": f"영업이익률 {inc['operating_margin_ytd_pct']:.1f}%"},
+        {"box": 4, "title": "운전자본", "value": jo(wc["current"]["nwc"]), "line1": f"채권 {jo(wc['current']['receivables'])} · 재고 {jo(wc['current']['inventory'])}", "line2": f"매입채무 {jo(wc['current']['payables'])}"},
+        {"box": 5, "title": "현금회수 (누적)", "value": jo(cf["operating_cf"]), "line1": f"투자 {jo(cf['investing_cf'])}", "line2": f"배당 {jo(cf['dividends_paid'])}"},
+    ]
+    kinds, put = {i["issue_id"]: i for i in doc["issues"]}, {}
+    for c in active(doc["claims"]):
+        kind, acc = kinds[c["issue_id"]]["type"], c["account"]
+        if acc.startswith("provision"):
+            box, how = 1, "충당부채(부채)"
+        elif kind == "impairment":
+            box, how = 2, "무형자산 감소"
+        elif acc == "capex":
+            continue  # 집행액이 확인되지 않음
+        elif acc == "non_operating_income":
+            box, how = 2, "보유 지분 처분"
+        elif acc == "non_operating_expense":
+            box, how = 5, "과징금(납부 시 유출)"
+        else:
+            box, how = 3, "영업이익"
+        r = put.setdefault((box, c["issue_id"], how), {"box": box, "key": c["issue_id"], "label": kinds[c["issue_id"]]["title"], "how": how, "amount": 0})
+        r["amount"] += c["amount_krw_m"] or 0
+    placed = [{**r, "amount": eok(r["amount"])} for r in put.values()]
+    placed.append({"box": 1, "key": "", "label": "자사주 매입·소각 계획", "how": "자본 감소 예정", "amount": -eok(buyback["amount_krw_m"])})
+    # 앱 자료는 PFV를 부동산으로 묶었지만 공시의 수주 현황은 기타사업으로 적는다
+    owner = lambda o: {"segment": "기타", "entity": "넥스트커넥트PFV"} if "넥스트커넥트" in o["entity"] else {"segment": o["parent_segment"], "entity": o["entity"].replace("㈜", "")}
+    orders = sorted(d["L4_order_projects"], key=lambda o: -o["total_contract_krw_m"])[:3]
+    tree = [{"kind": "issue", "key": i["issue_id"], "label": i["title"], "segment": i.get("segment") or "", "entity": i.get("entity") or "", "sub": ""} for i in doc["issues"]]
+    tree += [{"kind": "order", "key": "", "label": o["title"], **owner(o), "sub": f"수주 {jo(o['total_contract_krw_m'])} · 진행 {o['progress_pct']}%"} for o in orders]
+    return {"funds": funds, "placed": placed, "tree": tree}
 
 
 def build(stock: str) -> Dict[str, List[Dict[str, Any]]]:
@@ -95,13 +143,15 @@ def build(stock: str) -> Dict[str, List[Dict[str, Any]]]:
     cand = json.loads((CANDIDATES / f"{stock}.json").read_text(encoding="utf-8"))
     series = ledger.load(stock).series()
     sep = {r["period"]: r["operating_income"] for r in json.loads((ledger.DATA / "ledger" / f"{stock}_OFS.json").read_text(encoding="utf-8"))}
+    series["total_assets"] = {r["period"]: r["total_assets"] for r in json.loads((ledger.DATA / "ledger" / f"{stock}_CFS.json").read_text(encoding="utf-8"))}
     state, own = analyze(stock), controlling(stock)
     periods = sorted(series["total_equity"])
     last, out = periods[-1], {}
 
     out["quarters"] = [{"period": p, "label": short(p), "revenue": eok(series["revenue"][p]), "operating_income": eok(series["operating_income"][p]),
                         "net_income": eok(series["net_income"][p]), "separate_oi": eok(sep.get(p)),
-                        "roe": r2(metrics.compute(series, p)["ROE"]["value"]), "roi": r2(metrics.compute(series, p)["ROI"]["value"]), "roe_company": r2(own.get(p))}
+                        "roe": r2(metrics.compute(series, p)["ROE"]["value"]), "roi": r2(metrics.compute(series, p)["ROI"]["value"]), "roe_company": r2(own.get(p)),
+                        **dupont(series, p)}
                        for p in periods if p >= "2024Q1"]
 
     ready = [p for p in periods if metrics.compute(series, p)["ROE"]["value"] is not None]
@@ -109,10 +159,10 @@ def build(stock: str) -> Dict[str, List[Dict[str, Any]]]:
     for a, b in combinations(ready, 2):
         for m, v in attribute(series, doc, a, b)["metrics"].items():
             base = {"pair": f"{a}|{b}|{m}", "base": a, "target": b, "metric": m}
-            add = lambda kind, key, label, low, high, **kw: impacts.append({**base, "kind": kind, "key": key, "label": label, "low": r2(low), "high": r2(high), "unknown": 0, "method": "", **kw})
+            add = lambda kind, key, label, low, high, **kw: impacts.append({**base, "kind": kind, "key": key, "label": label, "low": r2(low), "high": r2(high), "unknown": 0, "method": "", "split": 0, **kw})
             add("total", "base", short(a), v["base"], v["base"])
             for r in v["issues"]:
-                add("issue", r["issue_id"], r["title"], r["low_pp"], r["high_pp"], unknown=len(r["claims_unknown"]), method=r["high_method"])
+                add("issue", r["issue_id"], r["title"], r["low_pp"], r["high_pp"], unknown=len(r["claims_unknown"]), method=r["high_method"], split=int(bool(r["claims_allocated"])))
             add("capital", "capital", "자본 규모 변화", v["denominator_effect_pp"], v["denominator_effect_pp"])
             # 확인된 사안(low)만 뺐을 때 남는 변화와, 상한까지 뺐을 때 남는 변화
             left = [v["change"] - v["denominator_effect_pp"] - sum(r[k] for r in v["issues"]) for k in ("low_pp", "high_pp")]
@@ -137,25 +187,27 @@ def build(stock: str) -> Dict[str, List[Dict[str, Any]]]:
     claims = []
     for c in active(doc["claims"]):
         span = [c["recognized_period"]] if isinstance(c["recognized_period"], str) else c["recognized_period"]
-        cit = c["citation"]
+        cit, split = c["citation"], c.get("allocation")
         claims.append({"id": c["claim_id"], "key": c["issue_id"], "account": ACCOUNT[c["account"]], "from": span[0], "to": span[-1],
                        "when": short(span[0]) + (f"~{short(span[-1])}" if len(span) > 1 else ""), "amount": eok(c["amount_krw_m"]),
                        "in_roi": int(effect_of(types[c["issue_id"]], c["account"]) == "operating"), "certainty": CERTAINTY[c["amount_certainty"]],
                        "link": "직접" if c["attribution_certainty"] == "direct" else "추정", "checked": int(c["claim_id"] not in flagged and bool(cit.get("quote"))),
                        "quote": cit.get("quote") or cit.get("source_title") or "", "unit": cit.get("quote_unit") or "",
-                       "source": "DART 공시" if cit.get("rcept_no") else (cit.get("source_title") or ""), "url": cit.get("source_url") or ""})
+                       "source": "DART 공시" if cit.get("rcept_no") else (cit.get("source_title") or ""), "url": cit.get("source_url") or "",
+                       # 추정 배분은 10억원 단위로 어림해 보여준다
+                       "split": " / ".join(f"{short(p)} 약 {round(v / 1000) * 10:,}" for p, v in split["amounts_krw_m"].items()) if split else "", "split_basis": split["basis"] if split else "", "split_url": split["source_url"] if split else ""})
     out["claims"] = claims
     out["decisions"] = [{"key": d["issue_id"], "date": d.get("decided_at") or "날짜 미확인", "body": {"board": "이사회", "regulator": "규제기관", "management": "경영진"}[d["body"]],
                          "title": d["title"], "result": d.get("result") or "", "planned": eok(d["planned_amount_krw_m"])} for d in doc["decisions"]]
 
-    seg = segments(stock)
-    total = series["operating_income"]
+    seg_rev, seg = segments(stock)
     for p in [x["period"] for x in out["quarters"]]:  # 부문 합이 전사 영업이익과 맞지 않으면 화면에 올리지 않는다
-        got = [seg[s].get(p) for s in seg]
-        if None in got or abs(sum(got) - total[p]) > 5:
-            raise SystemExit(f"부문 합계 불일치 {p}: {got} != {total[p]}")
+        for part, total in ((seg_rev, series["revenue"]), (seg, series["operating_income"])):
+            got = [part[s].get(p) for s in part]
+            if None in got or abs(sum(got) - total[p]) > 5:
+                raise SystemExit(f"부문 합계 불일치 {p}: {got} != {total[p]}")
     names = {"기타": "기타 자회사", "조정": "내부거래 조정"}
-    out["segments"] = [{"segment": names.get(s, s), "period": p, "label": short(p), "operating_income": eok(v)} for s, vals in seg.items() for p, v in sorted(vals.items()) if p >= "2024Q1"]
+    out["segments"] = [{"segment": names.get(s, s), "period": p, "label": short(p), "revenue": eok(seg_rev[s][p]), "operating_income": eok(v)} for s, vals in seg.items() for p, v in sorted(vals.items()) if p >= "2024Q1"]
 
     eq, ni = series["total_equity"][last], metrics.ltm(series["net_income"], last)
     rows = []
@@ -172,6 +224,8 @@ def build(stock: str) -> Dict[str, List[Dict[str, Any]]]:
         rows.append({"id": w["id"], "title": w["title"], "kind": w["kind"], "date": w["date"], "amount": None if w["amount_krw_m"] is None else abs(eok(w["amount_krw_m"])),
                      "effect": r2(effect), "status": w["status"], "quote": w["quote"], "url": dart_url(w["rcept_no"]), "amount_url": w.get("amount_url", "")})
     out["watch"] = rows
+
+    out.update(ir_views(stock, doc, next(w for w in watch["items"] if w["id"] == "buyback")))
 
     prev = metrics.shift(last, -4)
     yoy = lambda k: r2((series[k][last] / series[k][prev] - 1) * 100)

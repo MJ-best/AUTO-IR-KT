@@ -35,6 +35,16 @@ def in_window(claim: Dict[str, Any], period: str) -> Optional[bool]:
     return True if all(hit) else (None if any(hit) else False)
 
 
+def recognized(claim: Dict[str, Any], period: str) -> Optional[float]:
+    """LTM 구간에 들어간 금액(백만원). 일부 분기만 겹치면 추정 배분(allocation)을 쓰고, 그것도 없으면 None."""
+    hit = in_window(claim, period)
+    if hit is None and claim.get("allocation"):
+        return float(sum(v for p, v in claim["allocation"]["amounts_krw_m"].items() if p in metrics.window(period)))
+    if hit is None or (hit and claim["amount_krw_m"] is None):
+        return None
+    return claim["amount_krw_m"] if hit else 0.0
+
+
 def claim_delta(claim: Dict[str, Any], effect: str, metric: str, base: str, target: str) -> Optional[float]:
     """세후 이익 변화(백만원). 미확인이면 None, 해당 지표나 구간과 무관하면 0."""
     if effect not in ("operating", "non_operating") or (metric == "ROI" and effect != "operating"):
@@ -42,11 +52,12 @@ def claim_delta(claim: Dict[str, Any], effect: str, metric: str, base: str, targ
     a, b = in_window(claim, base), in_window(claim, target)
     if a is not None and a == b:
         return 0.0  # 양쪽에 모두 있거나 모두 없음: 수준에만 영향
-    if claim["amount_krw_m"] is None or a is None or b is None:
+    was, now = recognized(claim, base), recognized(claim, target)
+    if was is None or now is None:
         return None
     # ROI의 분자는 영업이익 전체에 표준세율을 적용하므로 항목도 똑같이 처리한다
     rate = metrics.TAX_RATE if metric == "ROI" or claim["tax_deductible"] else 0.0
-    return claim["amount_krw_m"] * (1 - rate) * (int(b) - int(a))
+    return (now - was) * (1 - rate)
 
 
 def level(series: Dict[str, Any], doc: Dict[str, Any], issue_id: str, metric: str, period: str) -> tuple:
@@ -55,10 +66,10 @@ def level(series: Dict[str, Any], doc: Dict[str, Any], issue_id: str, metric: st
     low = high = 0.0
     for c in active(doc["claims"]):
         eff = effect_of(kind, c["account"])
-        if (c["issue_id"] != issue_id or c["amount_krw_m"] is None or not in_window(c, period)
+        if (c["issue_id"] != issue_id or not recognized(c, period)
                 or eff not in ("operating", "non_operating") or (metric == "ROI" and eff != "operating")):
             continue
-        d = c["amount_krw_m"] * (1 - (metrics.TAX_RATE if metric == "ROI" or c["tax_deductible"] else 0.0))
+        d = recognized(c, period) * (1 - (metrics.TAX_RATE if metric == "ROI" or c["tax_deductible"] else 0.0))
         sure = c["amount_certainty"] in CONFIRMED
         low += d if d > 0 or (sure and c["attribution_certainty"] == "direct") else 0.0
         high += d if d < 0 or sure else 0.0
@@ -80,7 +91,7 @@ def attribute(series: Dict[str, Any], doc: Dict[str, Any], base: str, target: st
         rows = []
         for iid, issue in issues.items():
             low = high = high_nonop = 0.0
-            unknown, used = [], []
+            unknown, used, split = [], [], []
             for c in active(doc["claims"]):
                 if c["issue_id"] != iid:
                     continue
@@ -92,6 +103,8 @@ def attribute(series: Dict[str, Any], doc: Dict[str, Any], base: str, target: st
                 if not d:
                     continue
                 used.append(c["claim_id"])
+                if None in (in_window(c, base), in_window(c, target)):
+                    split.append(c["claim_id"])  # 분기 배분이 추정인 항목
                 sure = c["amount_certainty"] in CONFIRMED
                 if d > 0 or (sure and c["attribution_certainty"] == "direct"):
                     low += d  # 상쇄 항목은 불확실해도 하한에서 뺀다
@@ -108,7 +121,7 @@ def attribute(series: Dict[str, Any], doc: Dict[str, Any], base: str, target: st
             share = lambda x: max(0.0, pp(x) / change * 100) if change < 0 else None
             rows.append({"issue_id": iid, "title": issue["title"], "low_pp": pp(low), "high_pp": pp(high),
                          "low_share_pct": share(low), "high_share_pct": share(high), "high_method": method,
-                         "claims_used": used, "claims_unknown": unknown})
+                         "claims_used": used, "claims_unknown": unknown, "claims_allocated": split})
         explained = lambda k: sum(r[k] for r in rows) + denom_effect
         res = sorted((change - explained("low_pp"), change - explained("high_pp")))
         out["metrics"][m] = {"base": b["value"], "target": t["value"], "change": change, "denominator_effect_pp": denom_effect,

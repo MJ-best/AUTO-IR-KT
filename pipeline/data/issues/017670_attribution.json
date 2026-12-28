@@ -87,7 +87,8 @@
                 "skt-breach-opex",
                 "skt-breach-fine"
               ],
-              "claims_unknown": []
+              "claims_unknown": [],
+              "claims_allocated": []
             },
             {
               "issue_id": "skt-restructure-2025",
@@ -100,7 +101,8 @@
               "claims_used": [
                 "skt-restructure-cost"
               ],
-              "claims_unknown": []
+              "claims_unknown": [],
+              "claims_allocated": []
             },
             {
               "issue_id": "skt-impairment-2024",
@@ -113,7 +115,8 @@
               "claims_used": [
                 "017670-impairment-non_operating_expense-2024Q4-94734"
               ],
-              "claims_unknown": []
+              "claims_unknown": [],
+              "claims_allocated": []
             }
           ],
           "residual_pp": [
@@ -140,7 +143,8 @@
                 "skt-breach-revenue",
                 "skt-breach-opex"
               ],
-              "claims_unknown": []
+              "claims_unknown": [],
+              "claims_allocated": []
             },
             {
               "issue_id": "skt-restructure-2025",
@@ -153,7 +157,8 @@
               "claims_used": [
                 "skt-restructure-cost"
               ],
-              "claims_unknown": []
+              "claims_unknown": [],
+              "claims_allocated": []
             },
             {
               "issue_id": "skt-impairment-2024",
@@ -164,7 +169,8 @@
               "high_share_pct": 0.0,
               "high_method": "bottom_up",
               "claims_used": [],
-              "claims_unknown": []
+              "claims_unknown": [],
+              "claims_allocated": []
             }
           ],
           "residual_pp": [

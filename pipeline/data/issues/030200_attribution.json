@@ -88,7 +88,8 @@
                 "kt-breach-wireless-3q",
                 "kt-breach-reversal"
               ],
-              "claims_unknown": []
+              "claims_unknown": [],
+              "claims_allocated": []
             },
             {
               "issue_id": "kt-ncp-2025",
@@ -101,7 +102,8 @@
               "claims_used": [
                 "kt-ncp-gain"
               ],
-              "claims_unknown": []
+              "claims_unknown": [],
+              "claims_allocated": []
             },
             {
               "issue_id": "kt-subsidiary-sale-2025",
@@ -114,7 +116,8 @@
               "claims_used": [
                 "030200-asset_sale-non_operating_income-2025Q3-23456"
               ],
-              "claims_unknown": []
+              "claims_unknown": [],
+              "claims_allocated": []
             },
             {
               "issue_id": "kt-associate-sale-2026",
@@ -127,7 +130,8 @@
               "claims_used": [
                 "030200-asset_sale-non_operating_income-2026Q1-21501"
               ],
-              "claims_unknown": []
+              "claims_unknown": [],
+              "claims_allocated": []
             },
             {
               "issue_id": "kt-impairment-2025",
@@ -138,7 +142,8 @@
               "high_share_pct": 0.0,
               "high_method": "bottom_up",
               "claims_used": [],
-              "claims_unknown": []
+              "claims_unknown": [],
+              "claims_allocated": []
             },
             {
               "issue_id": "kt-restructuring-2024",
@@ -149,7 +154,8 @@
               "high_share_pct": 0.0,
               "high_method": "bottom_up",
               "claims_used": [],
-              "claims_unknown": []
+              "claims_unknown": [],
+              "claims_allocated": []
             },
             {
               "issue_id": "kt-impairment-2024",
@@ -160,7 +166,8 @@
               "high_share_pct": 0.0,
               "high_method": "bottom_up",
               "claims_used": [],
-              "claims_unknown": []
+              "claims_unknown": [],
+              "claims_allocated": []
             },
             {
               "issue_id": "kt-impairment-2023",
@@ -171,7 +178,8 @@
               "high_share_pct": 0.0,
               "high_method": "bottom_up",
               "claims_used": [],
-              "claims_unknown": []
+              "claims_unknown": [],
+              "claims_allocated": []
             }
           ],
           "residual_pp": [
@@ -199,7 +207,8 @@
                 "kt-breach-wireless-3q",
                 "kt-breach-reversal"
               ],
-              "claims_unknown": []
+              "claims_unknown": [],
+              "claims_allocated": []
             },
             {
               "issue_id": "kt-ncp-2025",
@@ -212,7 +221,8 @@
               "claims_used": [
                 "kt-ncp-gain"
               ],
-              "claims_unknown": []
+              "claims_unknown": [],
+              "claims_allocated": []
             },
             {
               "issue_id": "kt-subsidiary-sale-2025",
@@ -223,7 +233,8 @@
               "high_share_pct": 0.0,
               "high_method": "bottom_up",
               "claims_used": [],
-              "claims_unknown": []
+              "claims_unknown": [],
+              "claims_allocated": []
             },
             {
               "issue_id": "kt-associate-sale-2026",
@@ -234,7 +245,8 @@
               "high_share_pct": 0.0,
               "high_method": "bottom_up",
               "claims_used": [],
-              "claims_unknown": []
+              "claims_unknown": [],
+              "claims_allocated": []
             },
             {
               "issue_id": "kt-impairment-2025",
@@ -245,7 +257,8 @@
               "high_share_pct": 0.0,
               "high_method": "bottom_up",
               "claims_used": [],
-              "claims_unknown": []
+              "claims_unknown": [],
+              "claims_allocated": []
             },
             {
               "issue_id": "kt-restructuring-2024",
@@ -256,7 +269,8 @@
               "high_share_pct": 0.0,
               "high_method": "bottom_up",
               "claims_used": [],
-              "claims_unknown": []
+              "claims_unknown": [],
+              "claims_allocated": []
             },
             {
               "issue_id": "kt-impairment-2024",
@@ -267,7 +281,8 @@
               "high_share_pct": 0.0,
               "high_method": "bottom_up",
               "claims_used": [],
-              "claims_unknown": []
+              "claims_unknown": [],
+              "claims_allocated": []
             },
             {
               "issue_id": "kt-impairment-2023",
@@ -278,7 +293,8 @@
               "high_share_pct": 0.0,
               "high_method": "bottom_up",
               "claims_used": [],
-              "claims_unknown": []
+              "claims_unknown": [],
+              "claims_allocated": []
             }
           ],
           "residual_pp": [

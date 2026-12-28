@@ -22,7 +22,9 @@
           "basis": "KT 별도 영업이익 1~3분기 누적 감소 전부",
           "source_url": "https://corp.kt.com/attach/record/2026/3Q26_KT_ER_PT_KOR_FIN.pdf"
         }
-      }
+      },
+      "segment": "ICT",
+      "entity": "주식회사 케이티"
     },
     {
       "issue_id": "kt-ncp-2025",
@@ -30,7 +32,9 @@
       "title": "강북본부 부지 분양이익",
       "status": "closed",
       "occurred_period": "2025Q1",
-      "disclosed_at": null
+      "disclosed_at": null,
+      "segment": "기타",
+      "entity": "넥스트커넥트PFV"
     },
     {
       "issue_id": "kt-subsidiary-sale-2025",
@@ -62,7 +66,9 @@
       "title": "2024년 4분기 인력구조 개선",
       "status": "closed",
       "occurred_period": "2024Q4",
-      "disclosed_at": "2024-10-15"
+      "disclosed_at": "2024-10-15",
+      "segment": "ICT",
+      "entity": "주식회사 케이티"
     },
     {
       "issue_id": "kt-impairment-2024",
@@ -278,6 +284,36 @@
         "source_title": "KT 밸류업 계획(6-K)",
         "source_url": "https://www.sec.gov/Archives/edgar/data/892450/000162828026055924/a2026ktcorporatevalueupp.htm",
         "quote": null
+      },
+      "allocation": {
+        "certainty": "estimated",
+        "amounts_krw_m": {
+          "2025Q1": 144961,
+          "2025Q2": 405862,
+          "2025Q3": 49177
+        },
+        "basis": "넥스트커넥트PFV의 분기별 분양·매각 매출 비중. 분기 이익률이 같고 1분기 임대수익이 상반기의 절반이라고 가정",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251114002201",
+        "inputs_krw_m": {
+          "revenue_ytd": {
+            "2025Q1": 276281,
+            "2025Q2": 1040417,
+            "2025Q3": 1146472
+          },
+          "sales_ytd": {
+            "2025Q2": 1029979,
+            "2025Q3": 1121935
+          },
+          "rent_ytd": {
+            "2025Q2": 10438,
+            "2025Q3": 24538
+          }
+        },
+        "sources": [
+          "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250515002428",
+          "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250814003695",
+          "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251114002201"
+        ]
       }
     },
     {

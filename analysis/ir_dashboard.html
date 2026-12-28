@@ -21,7 +21,7 @@
 .k .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.k .d{white-space:nowrap}.k td button{border:0;background:none;color:inherit;font:inherit;font-weight:600;text-align:left;padding:4px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--color-border-line)}
 .k tr[data-on]{background:color-mix(in srgb,var(--color-fg) 6%,transparent)}.k q{quotes:none;color:var(--color-fg-muted)}
 .k .sm{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px}.k .sm .cd{padding:14px}
-.k ul{padding-left:20px;margin:6px 0}.k li{margin-bottom:6px;max-width:80ch}.k summary{cursor:pointer;font-weight:600;padding:10px 0}
+.k [hidden]{display:none!important}#c-map{container-type:inline-size}.k .hint{display:none}@container (max-width:860px){.k .hint{display:block}}.k .dg{overflow-x:auto}.k .dg .ch{min-width:860px}.k ul{padding-left:20px;margin:6px 0}.k li{margin-bottom:6px;max-width:80ch}.k summary{cursor:pointer;font-weight:600;padding:10px 0}
 </style>
 <div class="k">
 <header>
@@ -37,6 +37,20 @@
 <p class="mu" style="margin-top:10px">기준 분기 <span data-draw="latest" data-source="facts" data-field="latest_label" data-row="0">—</span>, 연결 재무제표. 회사 기준 ROE는 지배주주 몫만 계산한 값으로 회사 목표와 비교할 때 씁니다.</p>
 </header>
 
+<section id="s-map">
+<h2>KT 재무 구조와 사안이 잡힌 자리</h2>
+<div class="bar"><div class="seg" role="group" aria-label="도식" style="flex-wrap:wrap"><button type="button" id="t-flow" data-t="flow" aria-pressed="true">손익 흐름</button><button type="button" id="t-dupont" data-t="dupont" aria-pressed="false">ROE 분해</button><button type="button" id="t-funds" data-t="funds" aria-pressed="false">자금 순환</button><button type="button" id="t-tree" data-t="tree" aria-pressed="false">사업 지도</button></div>
+<label data-only="flow">분기 <select class="dash-select" id="sel-q" data-draw="selQ" data-source="quarters" aria-label="손익 흐름 분기"></select></label></div>
+<div class="cd" id="c-map" data-embeddable>
+<p class="mu" data-only="flow">매출이 비용으로 빠지고 이익으로 남는 흐름입니다. 아래 카드는 그 분기에 잡힌 사안이고, 점선이 닿은 이익을 바꿨습니다.</p>
+<p class="mu" data-only="dupont" hidden>ROE = 순이익률 × 총자산회전율 × 자본승수. 아래 ‘비교 시작·끝’에서 고른 두 분기를 비교하며, 카드의 %p는 사안별 ROE 기여입니다.</p>
+<p class="mu" data-only="funds" hidden>조달한 돈이 사업을 거쳐 현금으로 돌아오는 구조입니다. 재무 수치는 2026년 3분기, 카드는 2023년 4분기 이후 잡힌 세전 금액의 합계(억원)입니다.</p>
+<p class="mu" data-only="tree" hidden>전사에서 부문, 회사, 사안·수주로 이어지는 지도입니다. 색 카드는 사안, 흰 카드는 주요 수주입니다. 회사를 공시에서 확인하지 못한 사안은 전사에 바로 이었습니다.</p>
+<p class="mu hint">그림을 옆으로 밀면 나머지가 보입니다.</p>
+<div class="dg" tabindex="0" role="group" aria-label="재무 구조 도식"><div class="ch" data-draw="map" data-source="quarters segments claims issues impacts funds placed tree"></div></div>
+</div>
+</section>
+
 <section id="s-time">
 <h2>실적 흐름과 그 안에 잡힌 사안</h2>
 <p class="mu">위는 분기 실적, 아래는 사안이 재무제표에 잡힌 시기와 세전 금액(억원)입니다. 사안을 누르면 아래 근거가 바뀝니다.</p>
@@ -51,7 +65,7 @@
 <label>비교 시작 <select class="dash-select" id="sel-a" data-draw="selA" data-source="quarters" aria-label="비교 시작 분기"></select></label>
 <label>비교 끝 <select class="dash-select" id="sel-b" data-draw="selB" data-source="quarters" aria-label="비교 끝 분기"></select></label></div>
 <div class="two">
-<div class="cd" id="c-wf"><h3>원인별 변화 (%p)</h3><p class="mu">막대는 확인된 값, 점선은 추정까지 넣은 상한입니다.</p><div class="ch" data-draw="wf" data-source="impacts"></div>
+<div class="cd" id="c-wf"><h3>원인별 변화 (%p)</h3><p class="mu">막대는 확인된 값, 점선은 추정까지 넣은 상한입니다. 옅은 막대는 분기 배분을 추정한 값입니다.</p><div class="ch" data-draw="wf" data-source="impacts"></div>
 <p class="mu" data-note="top" hidden>이 구간의 보안사고 상한은 KT 별도 영업이익 감소를 전부 해킹 탓으로 본 값입니다.</p>
 <p class="mu" data-note="warn" hidden><b>설명되지 않은 변화가 큽니다.</b> 아직 등록하지 않은 사안이 있거나, 사안의 분기별 금액을 모르는 구간입니다. 본업 실적이 실제로 바뀐 부분도 여기에 들어갑니다.</p></div>
 <div class="cd" id="c-iss"><h3>사안별 영향</h3><p class="mu">‘현재 수준’은 최근 분기의 지표가 그 사안 때문에 얼마나 높거나 낮은지입니다.</p>
@@ -89,7 +103,7 @@
 <li>ROE = 최근 4개 분기 순이익 ÷ 기말 자본총계. ROI = 최근 4개 분기 세후 영업이익 ÷ (자본총계 + 차입금). 세율은 26.4%로 가정했고 과징금은 세금 공제가 안 된다고 보았습니다.</li>
 <li>영업외비용은 ROE에만, 영업비용과 매출은 ROE와 ROI에 모두 반영합니다. 줄어든 매출은 그대로 이익 감소로 보았습니다.</li>
 <li>확인된 값은 공시나 회사 발표로 금액이 확인되고 사안과 직접 이어지는 비용입니다. 이익을 늘린 항목은 연결이 추정이어도 확인된 값에서 함께 뺍니다.</li>
-<li>강북본부 분양이익은 2025년 1~3분기 합계만 알려져 있어, 이 기간의 일부만 걸치는 비교에서는 ‘계산 불가’로 표시합니다. 충당부채 환입도 같습니다.</li>
+<li>강북본부 분양이익은 2025년 1~3분기 합계(6,000억원)만 발표됐습니다. 이 기간의 일부만 걸치는 비교에서는 사업 주체인 넥스트커넥트PFV의 분기 매출 비중으로 나눈 추정값을 쓰고 ‘추정’으로 표시합니다. 충당부채 환입은 나눌 근거가 없어 ‘계산 불가’로 둡니다.</li>
 <li>인력구조 개선 비용은 회사 발표 금액을 언론 보도로 확인한 것이며, 이후 줄어든 인건비는 금액이 확인되지 않아 넣지 않았습니다.</li>
 <li>사안은 사람이 승인한 것만 계산에 넣습니다. 자본총계의 0.1%(약 200억원)보다 작은 항목은 다루지 않습니다.</li>
 <li>분기 실적과 부문 실적은 DART 정기보고서 값이며, 부문 합계가 전사 영업이익과 맞는지 매번 확인합니다. KT IR 홈페이지의 실적 자료 원본은 직접 대조하지 못했습니다.</li>
@@ -98,7 +112,7 @@
 </div>
 <script>
 const C=dash.colors,f0=d3.format(','),fx=(v,d=2)=>d3.format(`.${d}f`)(v).replace('−','-'),sg=v=>(v>0?'+':'')+fx(v),won=v=>(v>0?'+':'')+f0(v).replace('−','-');
-const S={m:'ROE',a:null,b:null,key:'kt-breach-2025',y:'operating_income'},Y={operating_income:'영업이익',net_income:'순이익',revenue:'매출'};
+const S={m:'ROE',a:null,b:null,key:'kt-breach-2025',t:'flow',q:null,y:'operating_income'},Y={operating_income:'영업이익',net_income:'순이익',revenue:'매출'};
 const rows=id=>{const g=dash.data(id);return g.status==='ok'?g.data:null};
 const pair=()=>{const f=rows('facts');if(!f)return null;return `${S.a||f[0].base}|${S.b||f[0].target}|${S.m}`};
 const parts=()=>{const r=rows('impacts'),p=pair();return r&&p?r.filter(x=>x.pair===p):null};
@@ -107,26 +121,70 @@ const rng=(l,h)=>l===h?sg(l):`${sg(l)} ~ ${sg(h)}`;
 document.querySelectorAll('.k [data-c]').forEach(e=>{const c=C[+e.dataset.c];if('dash' in e.dataset)e.style.border='1.5px dashed '+c;else e.style.background=c});
 const link=(el,u,t)=>{if(/^https:\/\//.test(u)){const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.textContent=t;el.append(a)}else el.append(t)};
 const fail=(el,id)=>{if(dash.data(id).status==='error')el.textContent='데이터를 불러오지 못했습니다.'};
-const DR=['lead','selA','selB','wf','iss','time','dtitle','dsum','claims','dec'];
+const DR=['lead','selQ','map','selA','selB','wf','iss','time','dtitle','dsum','claims','dec'];
 const sync=()=>{document.querySelectorAll('.k [data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.m));document.querySelectorAll('.k [data-y]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.y===S.y));
+ document.querySelectorAll('.k [data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===S.t));document.querySelectorAll('.k [data-only]').forEach(e=>e.hidden=e.dataset.only!==S.t);
  const p=parts();document.querySelectorAll('[data-note=top]').forEach(e=>e.hidden=!(p&&p.some(r=>r.method==='top_down')));document.querySelectorAll('[data-note=warn]').forEach(e=>e.hidden=!(p&&p.some(r=>r.warn)));
  const d=rows('decisions');document.querySelectorAll('[data-box=dec]').forEach(e=>e.hidden=!(d&&d.some(x=>x.key===S.key)))};
 const go=o=>{Object.assign(S,o);sync();DR.forEach(n=>dash.draw(n))};
 document.querySelectorAll('.k [data-m]').forEach(b=>b.addEventListener('click',()=>go({m:b.dataset.m})));
 document.querySelectorAll('.k [data-y]').forEach(b=>b.addEventListener('click',()=>go({y:b.dataset.y})));
+document.querySelectorAll('.k [data-t]').forEach(b=>b.addEventListener('click',()=>go({t:b.dataset.t})));
 dash.onData(sync);
 dash.draw('num',el=>{const f=rows('facts');if(!f){el.textContent='—';return}const v=f[0][el.dataset.field];el.textContent=v==null?'—':Number.isInteger(v)&&!('sign' in el.dataset)?f0(v):('sign' in el.dataset?(v>0?'+':'')+fx(v,1):fx(v))});
 dash.draw('latest',el=>{const f=rows('facts');el.textContent=f?f[0].latest_label:'—'});
 dash.draw('goal',el=>{const f=rows('facts');if(!f){el.textContent='—';return}const r=f[0];el.textContent=`${r.target_year}년 목표 ${r.target_low}~${r.target_high}%까지 ${fx(Math.max(0,-r.gap))}%p`;if(/^https:\/\//.test(r.target_url)){el.href=r.target_url;el.target='_blank';el.rel='noopener'}});
 dash.draw('lead',el=>{const p=parts();if(!p||!p.length){el.textContent='—';return}
  const A=p[0],B=p.at(-1),d=B.change,is=p.filter(r=>r.kind==='issue'&&(r.low||r.high)).sort((x,y)=>Math.abs(y.low)-Math.abs(x.low)),w=p.find(r=>r.kind==='rest').warn,t=is[0];
- el.textContent=`${S.m}는 ${full(A.base)} ${fx(A.low)}%에서 ${full(A.target)} ${fx(B.low)}%로 ${fx(Math.abs(d))}%p ${d<0?'내렸습니다':'올랐습니다'}. `+(t?`확인된 사안 중 가장 크게 작용한 것은 ‘${t.label}’(${sg(t.low)}%p)입니다.`:'이 구간에서 변화를 만든 것으로 확인된 사안은 없습니다.')+(w?' 다만 아직 설명되지 않은 변화가 큽니다.':'')});
+ el.textContent=`${S.m}는 ${full(A.base)} ${fx(A.low)}%에서 ${full(A.target)} ${fx(B.low)}%로 ${fx(Math.abs(d))}%p ${d<0?'내렸습니다':'올랐습니다'}. `+(t?`확인된 사안 중 가장 크게 작용한 것은 ‘${t.label}’(${sg(t.low)}%p${t.split?', 분기 배분 추정':''})입니다.`:'이 구간에서 변화를 만든 것으로 확인된 사안은 없습니다.')+(w?' 다만 아직 설명되지 않은 변화가 큽니다.':'')});
 const sel=(k,o)=>el=>{const q=rows('quarters'),f=rows('facts');if(!q||!f){el.replaceChildren();return}const a=S.a||f[0].base,b=S.b||f[0].target,ps=q.filter(r=>r.roe!=null).map(r=>r.period);
  el.replaceChildren(...ps.filter(p=>k==='a'?p<ps.at(-1):p>a).map(p=>new Option(full(p),p)));el.value=k==='a'?a:b;
  el.onchange=()=>k==='a'?go({a:el.value,b:el.value<b?b:ps.at(-1)}):go({b:el.value})};
 dash.draw('selA',sel('a'));dash.draw('selB',sel('b'));
 function start(el,h,label){el.replaceChildren();const w=el.clientWidth,s=d3.select(el).append('svg').attr('height',h).attr('viewBox',`0 0 ${w} ${h}`).attr('role','img').attr('aria-label',label),t=d3.select(el).append('div').attr('class','tip').style('display','none');
  return{w,s,show:(ev,x)=>{t.text(x).style('display',null);const[a,b]=d3.pointer(ev,el),n=t.node();t.style('left',Math.max(0,Math.min(a+12,w-n.offsetWidth))+'px').style('top',Math.max(0,b-n.offsetHeight-10)+'px')},hide:()=>t.style('display','none')}}
+const jo=v=>(v<0?'-':'')+(Math.abs(v)>=10000?fx(Math.abs(v)/10000,1)+'조':f0(Math.abs(v))+'억'),INK='var(--color-fg)',PAN='var(--color-panel)',LN='var(--cds-chart-axis)';
+dash.draw('selQ',el=>{const q=rows('quarters');if(!q){el.replaceChildren();return}el.replaceChildren(...q.map(r=>new Option(full(r.period),r.period)));el.value=S.q||q.at(-1).period;el.onchange=()=>go({q:el.value})});
+const fit=(t,w)=>{const n=t.node();let s=n.textContent;if(n.getComputedTextLength()<=w)return;while(s.length>2&&n.getComputedTextLength()>w){s=s.slice(0,-1);t.text(s+'…')}};
+const box=(s,x,y,w,h,o)=>{const g=s.append('g');g.append('rect').attr('x',x).attr('y',y).attr('width',w).attr('height',h).attr('rx',8).style('fill',o.dark?INK:o.fill||PAN).style('fill-opacity',o.fo??1).style('stroke',o.stroke||(o.dark?'none':LN)).style('stroke-width',o.sw||1).style('stroke-dasharray',o.dash?'5 3':null);
+ const L=o.lines,n=L.length,lh=20;L.forEach((l,i)=>{const t=g.append('text').attr('x',o.left?x+12:x+w/2).attr('y',y+h/2+5+(i-(n-1)/2)*(lh+(o.big?3:0))).attr('text-anchor',o.left?'start':'middle').text(l.t).style('font-weight',l.b?600:400).style('font-size',l.b&&o.big?'20px':null).style('fill',o.dark?'var(--color-bg)':l.m?'var(--cds-text-secondary)':INK);fit(t,w-16)});return g};
+const chip=(o,s,x,y,w,c)=>{const col=c.v==null||c.v===0?LN:C[c.v<0?1:0],on=c.key&&c.key===S.key,g=box(s,x,y,w,46,{left:1,fill:col,fo:on?.3:.12,stroke:col,sw:on?2.5:1.3,dash:c.dash,lines:[{t:c.t,b:1},{t:c.s,m:1}]});g.on('pointermove',ev=>o.show(ev,`${c.t}\n${c.s}`)).on('pointerleave',o.hide);if(c.key)g.style('cursor','pointer').on('click',()=>go({key:c.key}));return g};
+const curve=(s,x1,y1,x2,y2,c)=>s.append('path').attr('d',`M${x1},${y1}C${(x1+x2)/2},${y1} ${(x1+x2)/2},${y2} ${x2},${y2}`).style('fill','none').style('stroke',c||LN).style('stroke-width',1.4);
+const MAP={
+flow(el){const q=rows('quarters'),sg0=rows('segments'),cs=rows('claims'),is=rows('issues');if(!q||!sg0||!cs||!is)return;const r=q.find(x=>x.period===(S.q||q.at(-1).period)),P=r.period;
+ const hit=cs.filter(c=>c.amount!=null&&c.from<=P&&P<=c.to).map(c=>{const n=is.find(i=>i.key===c.key),part=c.split&&c.split.split(' / ').find(t=>t.startsWith(r.label)),v=part?+part.replace(/.*약 /,'').replace(/,/g,''):c.amount;return{key:c.key,v,op:c.in_roi,t:n.title,dash:!!part||c.link!=='직접',s:`${c.account} ${part?'약 ':''}${won(v)}억${part?' (추정)':c.from!==c.to?` (여러 분기 합)`:''}`}});
+ const W=Math.max(860,el.clientWidth),per=Math.max(1,Math.floor(W/250)),nr=Math.ceil(hit.length/per),H=330+(hit.length?nr*56+14:34),o=start(el,H,`${full(P)} 손익 흐름과 사안`),{s}=o,g=W/860,xL=0,wL=150,xC=W*.3,wC=140,xR=W*.6,wR=140,xN=W-140,top=26,ch=250;
+ [['사업부문 매출',xL+wL/2],['연결 매출',xC+wC/2],['비용과 영업이익',xR+wR/2],['순이익',xN+70]].forEach(([t,x])=>s.append('text').attr('class','t').attr('x',x).attr('y',14).attr('text-anchor','middle').text(t));
+ const rib=(x1,a,b,x2,c,d,f,op)=>{const m=(x1+x2)/2;s.append('path').attr('d',`M${x1},${a}C${m},${a} ${m},${c} ${x2},${c}L${x2},${d}C${m},${d} ${m},${b} ${x1},${b}Z`).style('fill',f).style('opacity',op)};
+ const sv=sg0.filter(x=>x.period===P&&x.revenue>0),sum=d3.sum(sv,x=>x.revenue),mn=30,free=ch-6*(sv.length-1),sm=sv.filter(x=>x.revenue/sum*free<mn),rest=free-sm.length*mn,bs=d3.sum(sv.filter(x=>!sm.includes(x)),x=>x.revenue);let y=top,c=top;
+ sv.forEach(x=>{const h=sm.includes(x)?mn:x.revenue/bs*rest,k=x.revenue/sum*ch;rib(xL+wL,y,y+h,xC,c,c+k,'var(--cds-chart-muted)',.28);box(s,xL,y,wL,h,{left:1,lines:[{t:`${x.segment} ${jo(x.revenue)}`,b:1}]}).on('pointermove',ev=>o.show(ev,`${x.segment}\n매출 ${f0(x.revenue)}억원\n영업이익 ${f0(x.operating_income).replace('−','-')}억원`)).on('pointerleave',o.hide);y+=h+6;c+=k});
+ const oi=r.operating_income,ni=r.net_income,cost=r.revenue-oi,oh=Math.max(38,oi/r.revenue*ch),yo=top+ch-oh,cr=oi>0?cost/r.revenue*ch:ch;
+ rib(xC+wC,top,top+cr,xR,top,yo-8,'var(--cds-chart-muted)',.22);if(oi>0)rib(xC+wC,top+cr,top+ch,xR,yo,yo+oh,C[2],.4);
+ box(s,xC,top,wC,ch,{dark:1,big:1,lines:[{t:r.label},{t:jo(r.revenue),b:1},{t:`영업이익률 ${fx(oi/r.revenue*100,1)}%`}]});box(s,xR,top,wR,yo-8-top,{lines:[{t:'영업비용'},{t:jo(cost),b:1}]});box(s,xR,yo,wR,oh,{fill:C[oi<0?1:2],fo:.2,stroke:C[oi<0?1:2],lines:[{t:`영업${oi<0?'손실':'이익'} ${jo(oi)}`,b:1}]});
+ const nh=Math.max(38,Math.max(0,ni)/r.revenue*ch),yn=top+ch-nh;box(s,xN,yn-84,140,60,{lines:[{t:oi-ni>=0?'영업외·세금':'영업외 이익'},{t:jo(Math.abs(oi-ni)),b:1}]});curve(s,xR+wR,yo+oh/2,xN,yn-54);curve(s,xR+wR,yo+oh/2,xN,yn+nh/2,C[2]);box(s,xN,yn,140,nh,{fill:C[ni<0?1:2],fo:.2,stroke:C[ni<0?1:2],lines:[{t:`순${ni<0?'손실':'이익'} ${jo(ni)}`,b:1}]});
+ const el0=sg0.find(x=>x.period===P&&x.revenue<0);if(el0)s.append('text').attr('class','t').attr('x',0).attr('y',top+ch+18).text(`부문 간 거래 ${jo(-el0.revenue)} 제외 전 금액`).style('font-size','12px');
+ const y0=330;if(!hit.length)s.append('text').attr('class','t').attr('x',W/2).attr('y',y0+16).attr('text-anchor','middle').text('이 분기에 등록된 사안이 없습니다.');
+ const cw=Math.min(240,W/per-10),tot=Math.min(hit.length,per)*(cw+10)-10;hit.forEach((h,i)=>{const x=W-tot+(i%per)*(cw+10),yy=y0+Math.floor(i/per)*56,tx=h.op?xR+wR/2:xN+70;if(i<per)s.append('path').attr('d',`M${x+cw/2},${yy}V${yy-(h.op?14:24)}H${tx}V${top+ch}`).style('fill','none').style('stroke',C[h.v<0?1:0]).style('stroke-width',1.5).style('stroke-dasharray','4 3');chip(o,s,x,yy,cw,h)})},
+dupont(el){const q=rows('quarters'),im=rows('impacts'),f=rows('facts');if(!q||!im||!f)return;const a=S.a||f[0].base,b=S.b||f[0].target,A=q.find(r=>r.period===a),B=q.find(r=>r.period===b),p=im.filter(r=>r.pair===`${a}|${b}|ROE`),hit=p.filter(r=>r.kind==='issue'&&(r.low||r.high||r.unknown)).sort((x,y)=>Math.abs(y.low)-Math.abs(x.low)),cap=p.find(r=>r.kind==='capital'),rs=p.find(r=>r.kind==='rest');
+ const W=Math.max(860,el.clientWidth),per=Math.floor(W/250),all=[...hit.map(r=>({key:r.key,t:r.label,v:r.low||r.high,dash:!!r.split,s:r.low||r.high?`ROE ${rng(r.low,r.high)}%p${r.split?' 추정':''}`:'분기 금액을 몰라 계산 불가'})),{t:'아직 설명 안 됨',s:`ROE ${rng(rs.low,rs.high)}%p`}],nr=Math.ceil(all.length/per),H=262+nr*56,o=start(el,H,`${full(a)}와 ${full(b)}의 ROE 분해`),{s}=o,w=Math.min(250,W/3-50),xs=[0,W/2-w/2,W-w];
+ xs.forEach(x=>s.append('path').attr('d',`M${W/2},70V90H${x+w/2}V110`).style('fill','none').style('stroke',LN).style('stroke-width',1.6));
+ box(s,W/2-120,2,240,70,{dark:1,big:1,lines:[{t:`ROE  ${A.label} → ${B.label}`},{t:`${fx(A.roe)}% → ${fx(B.roe)}%`,b:1}]});
+ [['순이익률',`${fx(A.margin)}% → ${fx(B.margin)}%`,'사안이 이익을 바꾸는 자리'],['총자산회전율',`${fx(A.turnover)} → ${fx(B.turnover)}회`,'매출 ÷ 총자산'],['자본승수',`${fx(A.leverage)} → ${fx(B.leverage)}배`,`자본 규모 변화의 ROE 기여 ${sg(cap.low)}%p`]].forEach((r,i)=>{box(s,xs[i],110,w,66,{big:1,stroke:i?LN:C[2],sw:i?1:2,lines:[{t:r[0]},{t:r[1],b:1}]});const t=s.append('text').attr('class','t').attr('x',xs[i]+w/2).attr('y',196).attr('text-anchor','middle').text(r[2]);if(i<2)s.append('text').attr('x',(xs[i]+w+xs[i+1])/2).attr('y',149).attr('text-anchor','middle').text('×').style('font-size','20px')});
+ const y0=236,cw=W/per-10;s.append('path').attr('d',`M${w/2},204V${y0-14}H${(Math.min(all.length,per)-1)*(cw+10)+cw/2}`).style('fill','none').style('stroke',LN).style('stroke-dasharray','4 3');all.forEach((c,i)=>{const x=(i%per)*(cw+10),y=y0+Math.floor(i/per)*56;if(i<per)s.append('line').attr('x1',x+cw/2).attr('x2',x+cw/2).attr('y1',y0-14).attr('y2',y0).style('stroke',LN).style('stroke-dasharray','4 3');chip(o,s,x,y,cw,c)})},
+funds(el){const f=rows('funds'),pl=rows('placed');if(!f||!pl)return;const W=Math.max(1000,el.clientWidth),gap=22,w=(W-gap*4)/5,n=d3.max(f,b=>pl.filter(p=>p.box===b.box).length),H=196+n*56,o=start(el,H,'자금 순환 구조와 사안이 잡힌 자리'),{s}=o;s.attr('width',W);
+ f.forEach((b,i)=>{const x=i*(w+gap);box(s,x,4,w,104,{left:1,big:1,lines:[{t:`${b.box}. ${b.title}`},{t:b.value,b:1},{t:b.line1,m:1},{t:b.line2,m:1}]});if(i<4)s.append('path').attr('d',`M${x+w+4},56h${gap-10}m-5,-4l5,4l-5,4`).style('fill','none').style('stroke',INK).style('stroke-width',1.6);
+  const it=pl.filter(p=>p.box===b.box);it.forEach((p,j)=>chip(o,s,x,176+j*56,w,{key:p.key,t:p.label,v:p.key?p.amount:null,dash:!p.key,s:`${p.how} ${p.key?won(p.amount):f0(-p.amount)}`}));if(it.length)s.append('line').attr('x1',x+w/2).attr('x2',x+w/2).attr('y1',108).attr('y2',176).style('stroke',LN).style('stroke-dasharray','4 3')});
+ s.append('path').attr('d',`M${W-w/2+30},108V140H${w/2-30}V112m-4,6l4,-6l4,6`).style('fill','none').style('stroke',LN).style('stroke-width',1.4);s.append('text').attr('class','t').attr('x',W/2).attr('y',156).attr('text-anchor','middle').text('이익과 회수한 현금이 다시 자금으로')},
+tree(el){const t=rows('tree'),sg0=rows('segments'),q=rows('quarters'),is=rows('issues');if(!t||!sg0||!q||!is)return;const l=q.at(-1),sv=sg0.filter(x=>x.period===l.period&&x.revenue>0),nm=x=>x==='기타'?'기타 자회사':x,ord=[...sv.map(x=>x.segment),''],R=d3.sort(t,r=>ord.indexOf(nm(r.segment)),r=>r.entity,r=>r.kind==='order'),W=Math.max(960,el.clientWidth),H=30+R.length*54,o=start(el,H,'전사, 부문, 회사, 사안을 잇는 지도'),{s}=o;s.attr('width',W);const X=[0,W*.2,W*.45,W*.7],B=[W*.15,W*.2,W*.2,W*.3];
+ ['전사','사업부문','회사','사안과 주요 수주'].forEach((n,i)=>s.append('text').attr('class','t').attr('x',X[i]+B[i]/2).attr('y',14).attr('text-anchor','middle').text(n));
+ const cy=i=>30+i*54+23,ry=H/2,sy=x=>30+(sv.indexOf(x)+.5)*(H-30)/sv.length;
+ const ent=d3.groups(R.map((r,i)=>({...r,i})).filter(r=>r.entity),r=>r.entity);
+ sv.forEach(x=>curve(s,B[0],ry,X[1],sy(x)));ent.forEach(([n,v])=>{const y=cy(d3.mean(v,r=>r.i));curve(s,X[1]+B[1],sy(sv.find(x=>x.segment===nm(v[0].segment))),X[2],y);v.forEach(r=>curve(s,X[2]+B[2],y,X[3],cy(r.i)))});
+ const non=R.map((r,i)=>({...r,i})).filter(r=>!r.entity);if(non.length){const y=cy(d3.mean(non,r=>r.i));s.append('path').attr('d',`M${B[0]/2},${ry+45}V${y}H${X[2]}`).style('fill','none').style('stroke',LN).style('stroke-width',1.4).style('stroke-dasharray','4 3');non.forEach(r=>curve(s,X[2]+B[2],y,X[3],cy(r.i)));box(s,X[2],y-23,B[2],46,{dash:1,lines:[{t:'회사 미확인',m:1}]})}
+ box(s,0,ry-45,B[0],90,{dark:1,lines:[{t:'KT 연결',b:1},{t:`매출 ${jo(l.revenue)}`},{t:`영업이익 ${jo(l.operating_income)}`}]});sv.forEach(x=>box(s,X[1],sy(x)-25,B[1],50,{left:1,lines:[{t:x.segment,b:1},{t:`매출 ${jo(x.revenue)} · 이익 ${jo(x.operating_income)}`,m:1}]}));
+ ent.forEach(([n,v])=>box(s,X[2],cy(d3.mean(v,r=>r.i))-23,B[2],46,{lines:[{t:n,b:1}]}));
+ R.forEach((r,i)=>{const m=is.find(x=>x.key===r.key),v=m?m.confirmed+m.inferred:null;chip(o,s,X[3],30+i*54,B[3]-2,{key:r.key,t:r.label,v,s:m?`세전 ${won(v)}억 · ${m.kind}`:r.sub})})}};
+dash.draw('map',el=>{el.replaceChildren();MAP[S.t](el)});
 dash.draw('time',el=>{const q=rows('quarters'),cs=rows('claims'),is=rows('issues'),p=pair();if(!q||!cs||!is||!p){el.replaceChildren();fail(el,'quarters');return}
  const N=w0=>w0>560?28:18,top=210,rh=N(el.clientWidth),lanes=d3.sort(is,r=>r.since).map(r=>{const ends=[];const items=cs.filter(c=>c.key===r.key&&c.amount!=null).sort((a,b)=>d3.ascending(a.from,b.from)||d3.ascending(a.to,b.to)).map(c=>{let k=ends.findIndex(e=>e<c.from);if(k<0)k=ends.length;ends[k]=c.to;return{c,k}});return{r,items,hh:24+Math.max(1,ends.length)*rh}}),h=top+34+d3.sum(lanes,l=>l.hh),o=start(el,h,`분기별 ${Y[S.y]}과 사안별 반영 시기`),{w,s}=o,L=w<560?42:56,x=d3.scaleBand(q.map(r=>r.period),[L,w]).padding(.22),v=q.map(r=>+r[S.y]),y=d3.scaleLinear([Math.min(0,...v),Math.max(...v)],[top-14,24]).nice(4),st=x.step(),[pa,pb]=p.split('|');
  [[pa,'시작'],[pb,'끝']].forEach(([k,n])=>{s.append('rect').attr('x',x(k)-st*.11).attr('width',st).attr('y',0).attr('height',h).style('fill','var(--color-fg)').style('opacity',.05);s.append('text').attr('class','t').attr('x',x(k)+x.bandwidth()/2).attr('y',12).attr('text-anchor','middle').text(n)});
@@ -140,8 +198,8 @@ dash.draw('time',el=>{const q=rows('quarters'),cs=rows('claims'),is=rows('issues
   g.append('text').attr('x',4).attr('y',y0+15).text(r.title).style('font-weight',on?600:400);
   items.forEach(({c,k})=>{if(x(c.from)==null){g.append('text').attr('class','t').attr('x',L).attr('y',y0+34+k*rh).text(`◀ ${c.when} ${won(c.amount)} (그래프 이전)`).style('font-size','12px');return}const a=x(c.from),b=x(c.to)+x.bandwidth(),neg=c.amount<0,col=C[neg?1:0],es=c.link!=='직접';
    const hh=9,yy=y0+21+k*rh;g.append('rect').attr('x',a).attr('width',b-a).attr('y',yy).attr('height',hh).attr('rx',3).style('fill',es?'none':col).style('stroke',col).style('stroke-width',1.5).style('stroke-dasharray',es?'4 3':null)
-    .on('pointermove',ev=>o.show(ev,`${r.title}\n${c.account} ${won(c.amount)}억원\n${c.when} · ${c.certainty} · 연결 ${c.link}`)).on('pointerleave',o.hide);
-   if(w>560)g.append('text').attr('x',(a+b)/2).attr('y',yy+20).attr('text-anchor','middle').text(won(c.amount)).style('font-size','12px').attr('class','t')})})});
+    .on('pointermove',ev=>o.show(ev,`${r.title}\n${c.account} ${won(c.amount)}억원\n${c.when} · ${c.certainty} · 연결 ${c.link}${c.split?`\n분기 배분(추정): ${c.split}`:''}`)).on('pointerleave',o.hide);
+   if(w>560)g.append('text').attr('x',(a+b)/2).attr('y',yy+20).attr('text-anchor','middle').text(won(c.amount)+(c.split&&w>1000?' (추정: '+c.split.replace(/\d\d\.(\d)Q 약 /g,'$1Q ')+')':'')).style('font-size','12px').attr('class','t')})})});
 dash.draw('wf',el=>{const p=parts();if(!p||!p.length){el.replaceChildren();fail(el,'impacts');return}
  const R=p.filter(r=>r.kind!=='issue'||r.low||r.high||r.unknown),rh=46,h=R.length*rh+4,o=start(el,h,`${S.m} 변화의 원인별 분해`),{w,s}=o,nar=w<430,L=nar?0:204,top=nar?18:0,H=nar?56:rh;
  if(nar)s.attr('height',R.length*H+4).attr('viewBox',`0 0 ${w} ${R.length*H+4}`);
@@ -152,22 +210,22 @@ dash.draw('wf',el=>{const p=parts();if(!p||!p.length){el.replaceChildren();fail(
   if(r.key===S.key)g.append('rect').attr('x',0).attr('width',w).attr('y',y-top-5).attr('height',H-4).attr('rx',6).style('fill','var(--color-fg)').style('opacity',.07);
   const name=g.append('text').attr('x',4).attr('y',nar?y-5:y+16).text(r.label).style('font-weight',T||r.key===S.key?600:400);
   if(!nar&&name.node().getComputedTextLength()>L-12){let t=r.label;while(t.length>4&&name.node().getComputedTextLength()>L-12){t=t.slice(0,-1);name.text(t+'…')}}
-  let e=x(q);if(!no){g.append('rect').attr('x',x(l)).attr('width',Math.max(2,x(q)-x(l))).attr('y',y).attr('height',22).attr('rx',3).style('fill',col);
+  let e=x(q);if(!no){g.append('rect').attr('x',x(l)).attr('width',Math.max(2,x(q)-x(l))).attr('y',y).attr('height',22).attr('rx',3).style('fill',col).style('fill-opacity',r.split?.45:1).style('stroke',r.split?col:'none');
    if(!T&&r.high!==r.low){const u=x(a+r.high),v=x(b);g.append('rect').attr('x',Math.min(u,v)).attr('width',Math.abs(u-v)).attr('y',y+1).attr('height',20).attr('rx',3).style('fill','none').style('stroke',col).style('stroke-width',1.5).style('stroke-dasharray','4 3');e=Math.max(e,u,v)}}
-  g.append('text').attr('x',e+8).attr('y',y+16).text(T?fx(r.low)+'%':no?'계산 불가':rng(r.low,r.high));
+  g.append('text').attr('x',e+8).attr('y',y+16).text(T?fx(r.low)+'%':no?'계산 불가':rng(r.low,r.high)+(r.split?' 추정':''));
   c=b;if(i<R.length-1)s.append('line').attr('x1',x(c)).attr('x2',x(c)).attr('y1',y+22).attr('y2',y+H).style('stroke','var(--cds-chart-axis)');
-  g.append('rect').attr('x',0).attr('width',w).attr('y',y-top-5).attr('height',H-2).style('fill','transparent').on('pointermove',ev=>o.show(ev,`${r.label}\n${T?fx(r.low)+'%':no?'분기별 금액을 몰라 계산할 수 없음':`확인된 값 ${sg(r.low)}%p${r.high!==r.low?`\n상한까지 ${sg(r.high)}%p`:''}`}`)).on('pointerleave',o.hide)})});
+  g.append('rect').attr('x',0).attr('width',w).attr('y',y-top-5).attr('height',H-2).style('fill','transparent').on('pointermove',ev=>o.show(ev,`${r.label}\n${T?fx(r.low)+'%':no?'분기별 금액을 몰라 계산할 수 없음':`${r.split?'분기 배분을 추정한 값':'확인된 값'} ${sg(r.low)}%p${r.high!==r.low?`\n상한까지 ${sg(r.high)}%p`:''}`}`)).on('pointerleave',o.hide)})});
 dash.draw('iss',el=>{const is=rows('issues'),p=parts();el.replaceChildren();if(!is||!p)return;const k=S.m.toLowerCase();
  is.forEach(r=>{const t=el.insertRow(),e=p.find(x=>x.key===r.key);t.dataset.key=r.key;if(r.key===S.key)t.dataset.on='';
   const a=t.insertCell(),b=document.createElement('button');b.type='button';b.textContent=r.title;b.setAttribute('aria-pressed',r.key===S.key);b.onclick=()=>go({key:r.key});a.append(b);const s=document.createElement('div');s.className='mu';s.textContent=`${r.kind} · ${r.recurring?'반복 가능':'일회성'}`;a.append(s);
-  const c=t.insertCell();c.className='n';c.textContent=e.unknown&&!e.low&&!e.high?'계산 불가':e.low||e.high?rng(e.low,e.high):'0';
+  const c=t.insertCell();c.className='n';c.textContent=e.unknown&&!e.low&&!e.high?'계산 불가':e.low||e.high?rng(e.low,e.high)+(e.split?' (추정)':''):'0';
   const d=t.insertCell();d.className='n';const l=r[k+'_low'],h=r[k+'_high'];d.textContent=l||h?rng(l,h):'0'})});
 const cur=()=>{const i=rows('issues');return i&&(i.find(r=>r.key===S.key)||i[0])};
 dash.draw('dtitle',el=>{const r=cur();el.textContent=r?r.title:'—'});
 dash.draw('dsum',el=>{const r=cur();el.textContent=r?`${r.kind}, ${r.since}부터. 확인된 금액 합계 ${won(r.confirmed)}억원`+(r.inferred?`, 연결이 추정인 금액 합계 ${won(r.inferred)}억원`:'')+(r.missing?`, 금액을 모르는 항목 ${r.missing}건`:'')+'.':'—'});
 dash.draw('claims',el=>{const g=rows('claims'),r=cur();el.replaceChildren();if(!g||!r)return;g.filter(c=>c.key===r.key).forEach(c=>{const t=el.insertRow();t.dataset.key=c.id;
  [c.when,c.account,c.amount==null?'미확인':won(c.amount),c.certainty,c.link,c.account==='투자'?'ROI(투하자본)':c.in_roi?'ROE, ROI':'ROE'].forEach((v,i)=>{const d=t.insertCell();d.textContent=v;if(i===2)d.className='n'});
- const d=t.insertCell();if(c.checked){const q=document.createElement('q');q.textContent=c.quote+(c.unit?` (${c.unit})`:'');d.append(q,' ')}link(d,c.url,c.source);if(!c.checked&&c.amount!=null){d.append(' (원문 대조 필요)')}})});
+ const d=t.insertCell();if(c.checked){const q=document.createElement('q');q.textContent=c.quote+(c.unit?` (${c.unit})`:'');d.append(q,' ')}link(d,c.url,c.source);if(!c.checked&&c.amount!=null){d.append(' (원문 대조 필요)')}if(c.split){const n=document.createElement('div');n.className='mu';n.textContent=`분기 배분(추정, 억원): ${c.split}. ${c.split_basis}. `;link(n,c.split_url,'DART 공시');d.append(n)}})});
 dash.draw('dec',el=>{const g=rows('decisions');el.replaceChildren();if(!g)return;g.filter(d=>d.key===S.key).forEach(d=>{const l=document.createElement('li');l.textContent=`${d.date} ${d.body}: ${d.title}${d.result?` (${d.result})`:''}${d.planned?`, ${f0(d.planned)}억원`:''}`;el.append(l)})});
 dash.draw('seg',el=>{const g=rows('segments');el.replaceChildren();if(!g){fail(el,'segments');return}const by=d3.groups(g,r=>r.segment).filter(([n])=>n!=='내부거래 조정');
  const boxes=by.map(([n,v])=>{const b=document.createElement('div');b.className='cd';const t=document.createElement('h3');t.textContent=n;const l=v.at(-1),p=v.at(-5),m=document.createElement('div');m.className='mu';const df=l.operating_income-p.operating_income;m.textContent=`${l.label} ${f0(l.operating_income).replace('−','-')} (전년 동기 ${won(df)})`;const c=document.createElement('div');c.className='ch';b.append(t,m,c);el.append(b);return[c,n,v]});

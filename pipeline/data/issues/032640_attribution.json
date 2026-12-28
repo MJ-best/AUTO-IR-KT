@@ -85,7 +85,8 @@
               "claims_used": [],
               "claims_unknown": [
                 "lgu-breach-usim"
-              ]
+              ],
+              "claims_allocated": []
             },
             {
               "issue_id": "lgu-restructure-2025",
@@ -96,7 +97,8 @@
               "high_share_pct": null,
               "high_method": "bottom_up",
               "claims_used": [],
-              "claims_unknown": []
+              "claims_unknown": [],
+              "claims_allocated": []
             },
             {
               "issue_id": "lgu-hellovision-2024",
@@ -109,7 +111,8 @@
               "claims_used": [
                 "lgu-hellovision-loss"
               ],
-              "claims_unknown": []
+              "claims_unknown": [],
+              "claims_allocated": []
             },
             {
               "issue_id": "lgu-impairment-2025",
@@ -122,7 +125,8 @@
               "claims_used": [
                 "032640-impairment-non_operating_expense-2025Q4-10537"
               ],
-              "claims_unknown": []
+              "claims_unknown": [],
+              "claims_allocated": []
             },
             {
               "issue_id": "lgu-restructure-2025q4",
@@ -135,7 +139,8 @@
               "claims_used": [
                 "032640-restructuring-operating_expense-2025Q4-9575"
               ],
-              "claims_unknown": []
+              "claims_unknown": [],
+              "claims_allocated": []
             }
           ],
           "residual_pp": [
@@ -161,7 +166,8 @@
               "claims_used": [],
               "claims_unknown": [
                 "lgu-breach-usim"
-              ]
+              ],
+              "claims_allocated": []
             },
             {
               "issue_id": "lgu-restructure-2025",
@@ -172,7 +178,8 @@
               "high_share_pct": null,
               "high_method": "bottom_up",
               "claims_used": [],
-              "claims_unknown": []
+              "claims_unknown": [],
+              "claims_allocated": []
             },
             {
               "issue_id": "lgu-hellovision-2024",
@@ -183,7 +190,8 @@
               "high_share_pct": null,
               "high_method": "bottom_up",
               "claims_used": [],
-              "claims_unknown": []
+              "claims_unknown": [],
+              "claims_allocated": []
             },
             {
               "issue_id": "lgu-impairment-2025",
@@ -194,7 +202,8 @@
               "high_share_pct": null,
               "high_method": "bottom_up",
               "claims_used": [],
-              "claims_unknown": []
+              "claims_unknown": [],
+              "claims_allocated": []
             },
             {
               "issue_id": "lgu-restructure-2025q4",
@@ -207,7 +216,8 @@
               "claims_used": [
                 "032640-restructuring-operating_expense-2025Q4-9575"
               ],
-              "claims_unknown": []
+              "claims_unknown": [],
+              "claims_allocated": []
             }
           ],
           "residual_pp": [
