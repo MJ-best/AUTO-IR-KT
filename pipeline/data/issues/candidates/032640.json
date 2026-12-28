@@ -1,0 +1,139 @@
+{
+  "stock_code": "032640",
+  "filings_read": 19,
+  "materiality_krw_m": 9268,
+  "claims": [
+    {
+      "candidate_id": "032640-impairment-non_operating_expense-2024Q4-164591",
+      "status": "registered",
+      "registered_claim_id": "lgu-hellovision-loss",
+      "type": "impairment",
+      "issue_id": "lgu-hellovision-2024",
+      "account": "non_operating_expense",
+      "amount_krw_m": -164591,
+      "recognized_period": "2024Q4",
+      "amount_certainty": "disclosed",
+      "attribution_certainty": "direct",
+      "scope": "CFS",
+      "entity": null,
+      "note": null,
+      "mentions": 2,
+      "citation": {
+        "source_type": "filing",
+        "rcept_no": "20260313000442",
+        "quote": "유무형자산손상차손 등 24,597 176,134 24,946",
+        "quote_unit": "백만원",
+        "cumulative_krw_m": 176134
+      }
+    },
+    {
+      "candidate_id": "032640-impairment-non_operating_expense-2025Q4-10537",
+      "status": "registered",
+      "registered_claim_id": "032640-impairment-non_operating_expense-2025Q4-10537",
+      "type": "impairment",
+      "issue_id": "lgu-hellovision-2024",
+      "account": "non_operating_expense",
+      "amount_krw_m": -10537,
+      "recognized_period": "2025Q4",
+      "amount_certainty": "disclosed",
+      "attribution_certainty": "direct",
+      "scope": "CFS",
+      "entity": null,
+      "note": null,
+      "mentions": 2,
+      "citation": {
+        "source_type": "filing",
+        "rcept_no": "20260313000442",
+        "quote": "유무형자산손상차손 등 24,597 176,134 24,946",
+        "quote_unit": "백만원",
+        "cumulative_krw_m": 24597
+      }
+    },
+    {
+      "candidate_id": "032640-restructuring-operating_expense-2025Q3-150103",
+      "status": "registered",
+      "registered_claim_id": "lgu-restructure-cost",
+      "type": "restructuring",
+      "issue_id": "lgu-restructure-2025",
+      "account": "operating_expense",
+      "amount_krw_m": -150103,
+      "recognized_period": "2025Q3",
+      "amount_certainty": "disclosed",
+      "attribution_certainty": "direct",
+      "scope": "CFS",
+      "entity": null,
+      "note": "앞 분기 보고서에 같은 이름의 행이 없고 3개월 금액도 없어, 앞 분기 금액이 포함됐을 수 있음",
+      "mentions": 1,
+      "citation": {
+        "source_type": "filing",
+        "rcept_no": "20251114002117",
+        "quote": "희망퇴직에 따른 퇴직위로금 150,103",
+        "quote_unit": "백만원",
+        "cumulative_krw_m": 150103
+      }
+    },
+    {
+      "candidate_id": "032640-restructuring-operating_expense-2025Q4-9575",
+      "status": "registered",
+      "registered_claim_id": "032640-restructuring-operating_expense-2025Q4-9575",
+      "type": "restructuring",
+      "issue_id": "lgu-restructure-2025",
+      "account": "operating_expense",
+      "amount_krw_m": -9575,
+      "recognized_period": "2025Q4",
+      "amount_certainty": "disclosed",
+      "attribution_certainty": "direct",
+      "scope": "CFS",
+      "entity": null,
+      "note": null,
+      "mentions": 1,
+      "citation": {
+        "source_type": "filing",
+        "rcept_no": "20260313000442",
+        "quote": "희망퇴직에 따른 퇴직위로금 159,678",
+        "quote_unit": "백만원",
+        "cumulative_krw_m": 159678
+      }
+    }
+  ],
+  "unquantified": [],
+  "decisions": [],
+  "sanctions": [
+    {
+      "date": "2025-06-18",
+      "amount": 27664.0,
+      "quote": "2025. 6. 18 (의결일 기준)2025. 2. 26,2025. 3. 5전원회의 개최 공정거래위원회 법인 과징금, 시정명령 과징금 276억 6400만원 번호이동 순증감 관련 공정거래법 위반(부당한 공동행위) 혐의 - 엘지유플러스, 케이티, 에스케이텔레콤 등 3개사가 획득비를 절감할 목적으로 2015. 11.경부터 2022. 9. 경 사이에 번호이동 가입자의 순증감 수준이 특정 사업자에게 편중되지 않도록 합의하여 판매장려금을 공정 조정하는 방식으로 실행한 행위 구 공정거래법(2020. 12. 29. 개정 법률 제17799호) 제40조 제1항 제3호 행정처분 취소를 구하는 행정소송 제기 예정,과징금 납부 예정 유사행위 금지",
+      "rcept_no": "20250814001643"
+    }
+  ],
+  "contingent": [
+    {
+      "amount": 10555.309000000001,
+      "quote": "㈜LG헬로비전을 피고로 하는 총 10건의 소(소송금액 10,555,309천원)를 제기되어 당분기말 현재 소송 진행 중에 있습니다.",
+      "rcept_no": "20261116000347"
+    }
+  ],
+  "events": [
+    {
+      "date": "2025-01-20",
+      "name": "매출액또는손익구조30%(대규모법인은15%)이상변경",
+      "types": [
+        "impairment"
+      ],
+      "kind": "cause",
+      "quote": "자회사인 LG헬로비전 유/무형자산 손상차손 등으로 인한 법인세비용차감전계속사업이익 및 당기순이익 감소",
+      "rcept_no": "20250120800889"
+    },
+    {
+      "date": "2026-01-20",
+      "name": "매출액또는손익구조30%(대규모법인은15%)이상변경",
+      "types": [
+        "impairment"
+      ],
+      "kind": "cause",
+      "quote": "자회사인 LG헬로비전의 2024년 유/무형자산 손상차손 기저효과",
+      "rcept_no": "20260120800764"
+    }
+  ],
+  "below_materiality": 20
+}

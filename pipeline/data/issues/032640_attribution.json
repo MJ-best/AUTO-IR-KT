@@ -1,0 +1,315 @@
+{
+  "stock_code": "032640",
+  "publish_status": "ready",
+  "trend": [
+    {
+      "period": "2023Q4",
+      "ROE": null,
+      "ROI": null
+    },
+    {
+      "period": "2024Q1",
+      "ROE": null,
+      "ROI": null
+    },
+    {
+      "period": "2024Q2",
+      "ROE": null,
+      "ROI": null
+    },
+    {
+      "period": "2024Q3",
+      "ROE": 6.01,
+      "ROI": 4.2397
+    },
+    {
+      "period": "2024Q4",
+      "ROE": 3.5879,
+      "ROI": 4.2174
+    },
+    {
+      "period": "2025Q1",
+      "ROE": 3.9601,
+      "ROI": 4.396
+    },
+    {
+      "period": "2025Q2",
+      "ROE": 4.4277,
+      "ROI": 4.688
+    },
+    {
+      "period": "2025Q3",
+      "ROE": 3.5023,
+      "ROI": 4.2931
+    },
+    {
+      "period": "2025Q4",
+      "ROE": 5.6159,
+      "ROI": 4.3956
+    },
+    {
+      "period": "2026Q1",
+      "ROE": 5.7763,
+      "ROI": 4.5088
+    },
+    {
+      "period": "2026Q2",
+      "ROE": 5.6471,
+      "ROI": 4.6452
+    },
+    {
+      "period": "2026Q3",
+      "ROE": 7.0929,
+      "ROI": 5.2193
+    }
+  ],
+  "windows": [
+    {
+      "base": "2025Q1",
+      "target": "2026Q3",
+      "metrics": {
+        "ROE": {
+          "base": 3.9601,
+          "target": 7.0929,
+          "change": 3.1328,
+          "denominator_effect_pp": -0.2199,
+          "issues": [
+            {
+              "issue_id": "lgu-breach-2025",
+              "title": "서버 침해 의혹·유심 교체",
+              "low_pp": 0.0,
+              "high_pp": 0.0,
+              "low_share_pct": null,
+              "high_share_pct": null,
+              "high_method": "bottom_up",
+              "claims_used": [],
+              "claims_unknown": [
+                "lgu-breach-usim"
+              ],
+              "claims_allocated": []
+            },
+            {
+              "issue_id": "lgu-restructure-2025",
+              "title": "희망퇴직",
+              "low_pp": 0.0,
+              "high_pp": 0.0,
+              "low_share_pct": null,
+              "high_share_pct": null,
+              "high_method": "bottom_up",
+              "claims_used": [],
+              "claims_unknown": [],
+              "claims_allocated": []
+            },
+            {
+              "issue_id": "lgu-hellovision-2024",
+              "title": "LG헬로비전 자산손상",
+              "low_pp": 1.307,
+              "high_pp": 1.307,
+              "low_share_pct": null,
+              "high_share_pct": null,
+              "high_method": "bottom_up",
+              "claims_used": [
+                "lgu-hellovision-loss"
+              ],
+              "claims_unknown": [],
+              "claims_allocated": []
+            },
+            {
+              "issue_id": "lgu-impairment-2025",
+              "title": "2025년 유·무형자산 손상차손",
+              "low_pp": -0.0837,
+              "high_pp": -0.0837,
+              "low_share_pct": null,
+              "high_share_pct": null,
+              "high_method": "bottom_up",
+              "claims_used": [
+                "032640-impairment-non_operating_expense-2025Q4-10537"
+              ],
+              "claims_unknown": [],
+              "claims_allocated": []
+            },
+            {
+              "issue_id": "lgu-restructure-2025q4",
+              "title": "희망퇴직(2025년 4분기)",
+              "low_pp": -0.076,
+              "high_pp": -0.076,
+              "low_share_pct": null,
+              "high_share_pct": null,
+              "high_method": "bottom_up",
+              "claims_used": [
+                "032640-restructuring-operating_expense-2025Q4-9575"
+              ],
+              "claims_unknown": [],
+              "claims_allocated": []
+            }
+          ],
+          "residual_pp": [
+            2.2053,
+            2.2053
+          ],
+          "unexplained": true
+        },
+        "ROI": {
+          "base": 4.396,
+          "target": 5.2193,
+          "change": 0.8232,
+          "denominator_effect_pp": -0.0777,
+          "issues": [
+            {
+              "issue_id": "lgu-breach-2025",
+              "title": "서버 침해 의혹·유심 교체",
+              "low_pp": 0.0,
+              "high_pp": 0.0,
+              "low_share_pct": null,
+              "high_share_pct": null,
+              "high_method": "bottom_up",
+              "claims_used": [],
+              "claims_unknown": [
+                "lgu-breach-usim"
+              ],
+              "claims_allocated": []
+            },
+            {
+              "issue_id": "lgu-restructure-2025",
+              "title": "희망퇴직",
+              "low_pp": 0.0,
+              "high_pp": 0.0,
+              "low_share_pct": null,
+              "high_share_pct": null,
+              "high_method": "bottom_up",
+              "claims_used": [],
+              "claims_unknown": [],
+              "claims_allocated": []
+            },
+            {
+              "issue_id": "lgu-hellovision-2024",
+              "title": "LG헬로비전 자산손상",
+              "low_pp": 0.0,
+              "high_pp": 0.0,
+              "low_share_pct": null,
+              "high_share_pct": null,
+              "high_method": "bottom_up",
+              "claims_used": [],
+              "claims_unknown": [],
+              "claims_allocated": []
+            },
+            {
+              "issue_id": "lgu-impairment-2025",
+              "title": "2025년 유·무형자산 손상차손",
+              "low_pp": 0.0,
+              "high_pp": 0.0,
+              "low_share_pct": null,
+              "high_share_pct": null,
+              "high_method": "bottom_up",
+              "claims_used": [],
+              "claims_unknown": [],
+              "claims_allocated": []
+            },
+            {
+              "issue_id": "lgu-restructure-2025q4",
+              "title": "희망퇴직(2025년 4분기)",
+              "low_pp": -0.0461,
+              "high_pp": -0.0461,
+              "low_share_pct": null,
+              "high_share_pct": null,
+              "high_method": "bottom_up",
+              "claims_used": [
+                "032640-restructuring-operating_expense-2025Q4-9575"
+              ],
+              "claims_unknown": [],
+              "claims_allocated": []
+            }
+          ],
+          "residual_pp": [
+            0.947,
+            0.947
+          ],
+          "unexplained": true
+        }
+      },
+      "window_id": "full-range",
+      "focus_issue_id": "lgu-breach-2025",
+      "verdict": {
+        "ROE": "드러나지 않음",
+        "ROI": "드러나지 않음"
+      },
+      "missing_channels": [
+        "revenue",
+        "non_operating_expense",
+        "capex"
+      ]
+    }
+  ],
+  "ledger_checks": [
+    {
+      "metric": "operating_income",
+      "periods": [
+        "2024Q1",
+        "2024Q2",
+        "2024Q3",
+        "2024Q4"
+      ],
+      "expected": 863100,
+      "tolerance": 200,
+      "note": "2024년 연간 영업이익 8,631억원",
+      "actual": 863130,
+      "ok": true
+    },
+    {
+      "metric": "net_income",
+      "periods": [
+        "2026Q1",
+        "2026Q2",
+        "2026Q3"
+      ],
+      "expected": 576815,
+      "tolerance": 100,
+      "note": "공시 누적",
+      "actual": 576815,
+      "ok": true
+    },
+    {
+      "metric": "operating_income",
+      "periods": [
+        "2026Q1",
+        "2026Q2",
+        "2026Q3"
+      ],
+      "expected": 914378,
+      "tolerance": 100,
+      "note": "공시 누적",
+      "actual": 914378,
+      "ok": true
+    },
+    {
+      "metric": "revenue",
+      "periods": [
+        "2026Q1",
+        "2026Q2",
+        "2026Q3"
+      ],
+      "expected": 11479961,
+      "tolerance": 100,
+      "note": "공시 누적",
+      "actual": 11479961,
+      "ok": true
+    }
+  ],
+  "ledger_conflicts": [
+    {
+      "period": "2024Q4",
+      "metric": "net_income",
+      "values": [
+        -115325,
+        -77000
+      ],
+      "used": -115325
+    }
+  ],
+  "claim_flags": [],
+  "assumptions": {
+    "tax_rate": 0.264,
+    "roe": "LTM 순이익 / 기말 자본총계",
+    "roi": "LTM 세후 영업이익 / (자본총계 + 차입금)"
+  }
+}

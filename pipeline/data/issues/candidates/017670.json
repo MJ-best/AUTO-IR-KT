@@ -1,0 +1,270 @@
+{
+  "stock_code": "017670",
+  "filings_read": 33,
+  "materiality_krw_m": 15497,
+  "claims": [
+    {
+      "candidate_id": "017670-impairment-non_operating_expense-2024Q4-94734",
+      "status": "registered",
+      "registered_claim_id": "017670-impairment-non_operating_expense-2024Q4-94734",
+      "type": "impairment",
+      "issue_id": "skt-impairment-2024",
+      "account": "non_operating_expense",
+      "amount_krw_m": -94734,
+      "recognized_period": "2024Q4",
+      "amount_certainty": "disclosed",
+      "attribution_certainty": "direct",
+      "scope": "CFS",
+      "entity": null,
+      "note": null,
+      "mentions": 1,
+      "citation": {
+        "source_type": "filing",
+        "rcept_no": "20260318000532",
+        "quote": "기타손실 유무형자산손상차손 94,736",
+        "quote_unit": "백만원",
+        "cumulative_krw_m": 94736
+      }
+    },
+    {
+      "candidate_id": "017670-impairment-non_operating_expense-2024Q4-49622",
+      "status": "rejected",
+      "registered_claim_id": null,
+      "type": "impairment",
+      "issue_id": "skt-impairment-2024",
+      "account": "non_operating_expense",
+      "amount_krw_m": -49622,
+      "recognized_period": [
+        "2024Q1",
+        "2024Q2",
+        "2024Q3",
+        "2024Q4"
+      ],
+      "amount_certainty": "disclosed",
+      "attribution_certainty": "direct",
+      "scope": "OFS",
+      "entity": null,
+      "note": "별도 재무제표에만 있음. 연결에서는 지워졌을 수 있음",
+      "mentions": 1,
+      "citation": {
+        "source_type": "filing",
+        "rcept_no": "20260318000532",
+        "quote": "유무형자산손상차손 49,622",
+        "quote_unit": "백만원",
+        "cumulative_krw_m": 49622
+      }
+    },
+    {
+      "candidate_id": "017670-security_incident-revenue-2025Q4-454143",
+      "status": "registered",
+      "registered_claim_id": "skt-breach-revenue",
+      "type": "security_incident",
+      "issue_id": "skt-breach-2025",
+      "account": "revenue",
+      "amount_krw_m": -454143,
+      "recognized_period": [
+        "2025Q2",
+        "2025Q3",
+        "2025Q4"
+      ],
+      "amount_certainty": "disclosed",
+      "attribution_certainty": "direct",
+      "scope": "CFS",
+      "entity": null,
+      "note": "사업보고서에 연간 금액만 있어 사고 분기부터 고르게 나눔",
+      "mentions": 2,
+      "citation": {
+        "source_type": "filing",
+        "rcept_no": "20260318000532",
+        "quote": "수익(매출액) 사이버 침해 사고에 대한 후속조치로 인한 차감액 454,143",
+        "quote_unit": "백만원",
+        "cumulative_krw_m": 454143
+      }
+    },
+    {
+      "candidate_id": "017670-security_incident-operating_expense-2025Q4-211998",
+      "status": "registered",
+      "registered_claim_id": "skt-breach-opex",
+      "type": "security_incident",
+      "issue_id": "skt-breach-2025",
+      "account": "operating_expense",
+      "amount_krw_m": -211998,
+      "recognized_period": [
+        "2025Q2",
+        "2025Q3",
+        "2025Q4"
+      ],
+      "amount_certainty": "disclosed",
+      "attribution_certainty": "direct",
+      "scope": "CFS",
+      "entity": null,
+      "note": "사업보고서에 연간 금액만 있어 사고 분기부터 고르게 나눔",
+      "mentions": 2,
+      "citation": {
+        "source_type": "filing",
+        "rcept_no": "20260318000532",
+        "quote": "소모품비 외 사이버 침해 사고에 대한 후속조치로 인한 영업비용 211,998",
+        "quote_unit": "백만원",
+        "cumulative_krw_m": 211998
+      }
+    },
+    {
+      "candidate_id": "017670-security_incident-non_operating_expense-2025Q3-134799",
+      "status": "registered",
+      "registered_claim_id": "skt-breach-fine",
+      "type": "security_incident",
+      "issue_id": "skt-breach-2025",
+      "account": "non_operating_expense",
+      "amount_krw_m": -134799,
+      "recognized_period": "2025Q3",
+      "amount_certainty": "disclosed",
+      "attribution_certainty": "direct",
+      "scope": "CFS",
+      "entity": null,
+      "note": "처분일 2025-08-27 기준",
+      "mentions": 2,
+      "citation": {
+        "source_type": "filing",
+        "rcept_no": "20260318000532",
+        "quote": "잡손실 과징금 134,799",
+        "quote_unit": "백만원",
+        "cumulative_krw_m": 134799
+      }
+    },
+    {
+      "candidate_id": "017670-security_incident-provision_expense-2025Q4-107921",
+      "status": "rejected",
+      "registered_claim_id": null,
+      "type": "security_incident",
+      "issue_id": "skt-breach-2025",
+      "account": "provision_expense",
+      "amount_krw_m": -107921,
+      "recognized_period": "2025Q4",
+      "amount_certainty": "disclosed",
+      "attribution_certainty": "inferred",
+      "scope": "CFS",
+      "entity": null,
+      "note": "사안과의 연결은 추정. 같은 사안의 다른 비용과 겹치는지 확인 필요",
+      "mentions": 2,
+      "citation": {
+        "source_type": "filing",
+        "rcept_no": "20260318000532",
+        "quote": "기존 충당부채의 증가, 기타충당부채 5,837 1,641 108,039 115,517",
+        "quote_unit": "백만원",
+        "cumulative_krw_m": 108039
+      }
+    }
+  ],
+  "unquantified": [],
+  "decisions": [
+    {
+      "date": "2025-05-02",
+      "title": "사이버 침해사고 관련 이용약관의 해석 및 영향 검토",
+      "result": "보고",
+      "type": "security_incident",
+      "rcept_no": "20250814001526"
+    },
+    {
+      "date": "2025-05-07",
+      "title": "사이버 침해사고 관련 현황 및 조치 중간보고",
+      "result": "보고",
+      "type": "security_incident",
+      "rcept_no": "20250814001526"
+    },
+    {
+      "date": "2025-05-22",
+      "title": "사이버 침해사고 관련 진행경과 및 향후 계획",
+      "result": "보고",
+      "type": "security_incident",
+      "rcept_no": "20250814001526"
+    },
+    {
+      "date": "2025-06-18",
+      "title": "SKT 디지털 Trust 정보보호 기금 출연(안)",
+      "result": "원안가결",
+      "type": "security_incident",
+      "rcept_no": "20250814001526"
+    },
+    {
+      "date": "2025-06-18",
+      "title": "사이버 침해사고 관련 진행경과 및 향후계획",
+      "result": "보고",
+      "type": "security_incident",
+      "rcept_no": "20250814001526"
+    },
+    {
+      "date": "2025-06-25",
+      "title": "사이버 침해사고 관련 책임과 약속 프로그램(안)",
+      "result": "수정가결",
+      "type": "security_incident",
+      "rcept_no": "20250814001526"
+    },
+    {
+      "date": "2025-06-25",
+      "title": "사이버 침해사고 관련 해지위약금에 대한 쟁점 검토",
+      "result": "보고",
+      "type": "security_incident",
+      "rcept_no": "20250814001526"
+    },
+    {
+      "date": "2025-10-29",
+      "title": "사이버침해사고 영향에 따른 2025년 3분기 배당(안)에 대한 보고",
+      "result": "보고",
+      "type": "security_incident",
+      "rcept_no": "20260318000532"
+    },
+    {
+      "date": "2025-10-29",
+      "title": "전사 정보보호 본원적 경쟁력 강화를 위한 추진 전략",
+      "result": "보고",
+      "type": "security_incident",
+      "rcept_no": "20260318000532"
+    }
+  ],
+  "sanctions": [
+    {
+      "date": "2025-08-27",
+      "amount": 134791.0,
+      "quote": "2025. 8. 27. 개인정보보호위원회 당사 개인정보보호위원회 심의·의결 제2025-018-243호시정명령 - 개인정보처리시스템 안전조치 강화 - 개인정보 보호책임자(CPO) 책임, 역할 정립 - 수탁자에 대한 관리·감독 체계 강화 - 시정조치 이행 및 이행결과 제출과징금 13,479,100만 원과태료 960만 원공표 명령(법 위반 내용/처분결과)개선권고 - 회사 시스템 전반 개인정보 안전성 확보조치 수준 제고 - 위 조치 결과 제출 안전조치 의무 위반 - 접근통제를 위한 안전조치 미흡 (근거법령 : 개인정보 보호법 제29조, 동법 시행령 제30조제1항제3호, 안전성 확보조치 기준 제6조 제1항 제1호, 제2호) - 접근권한, 인증수단 관리 미흡 (근거법령 : 개인정보 보호법 제29조, 동법 시행령 제30조제1항제2호, 안전성 확보조치 기준 제5조제5항) - 보안 업데이트 미실시 및 백신 등 보안 프로그램 미설치 (근거법령 : 개인정보 보호법 제29조, 동법 시행령 제30조제1항제6호, 안전성 확보조치 기준 제9조제1항, 제2항) - 유심 인증키(Ki) 암호화 조치 미비 (근거법령 : 개인정보 보호법 제29조, 동법 시행령 제30조제1항제4호, 안전성 확보조치 기준 제7조제1항)개인정보 보호책임자 미지정 및 업무수행 소홀 등 (근거법령 : 개인정보 보호법 제31조제3항)개인정보 유출 통지 지연 (근거법령 : 개인정보 보호법 제34조제1항) 시정명령 및 개선권고 사항 이행 및 조치결과 제출('26. 01. 20.)사실공표('25. 11. 17~'25. 11. 21)과태료 납부('25. 11. 5)과징금 납부('25. 11. 21)과징금 납부 행정처분 취소 행정소송 제기('26. 01. 19.) - 향후 5년 간 총 7천억원 업계 최대 규모를 투자하는 '정보보호 혁신안' 발표(2025. 07. 04.)- 통합 보안체계 재편 및 개인정보 보호 거버넌스 강화- 조직 개편에 따른 CPO 조직 신설- 보안기술 및 시스템 강화, 정보보호전문 인력 기존 대비 2배 확대- 운영체제 보안 업데이트 실시 및 백신 등 보안프로그램 설치- 사고유형별 대응체계 고도화- 전사 Privcay First 조직 문화 조성",
+      "rcept_no": "20260318000532"
+    }
+  ],
+  "contingent": [
+    {
+      "amount": 23609.0,
+      "quote": "(2) SK브로드밴드당분기말 현재 연결실체를 피고로 하는 소송사건 26건(소송가액: 23,609백만원)이 계류 중이며, 동 소송과 관련하여 3,000백만원의 충당부채를 인식하였습니다.",
+      "rcept_no": "20261116002081"
+    }
+  ],
+  "events": [
+    {
+      "date": "2025-02-12",
+      "name": "매출액또는손익구조30%(대규모법인은15%)이상변경",
+      "types": [],
+      "kind": "cause",
+      "quote": "사피온 합병 등에 따른 영업외수익 증가로 법인세비용차감전계속사업이익 및 당기순이익 증가",
+      "rcept_no": "20250212800013"
+    },
+    {
+      "date": "2025-07-04",
+      "name": "[기재정정]연결재무제표기준영업실적등에대한전망(공정공시)",
+      "types": [
+        "security_incident"
+      ],
+      "kind": "event",
+      "quote": "1. 정정관련 공시서류 연결재무제표 기준 영업실적 등에 대한 전망(공정공시) 2. 정정관련 공시서류제출일 2025-02-12 3. 정정사유 사이버 침해사고 관련 영업실적에 대한 전망 수정 4. 정정사항 정정항목 정정전 정정후 1. 연결 영업실적 전망 내용 2025년 매출액 178,000억원 2025년 매출액 170,000억원 2. 전망 또는 예측의 근거 본 내용은 당사의 최근 영업실적과 산업동향 및 시장상황 분석을 근거로 작성된 경영계획상 수치입니다. 본 내용은 당사의 최근 영업실적과 산업동향 및 시장상황 분석을 근거로 작성된 전망입니다. 5. 기타 투자판단과 관련한 주요사항 [2025년 경영 가이던스] - 매출: 17조 8천억원 (",
+      "rcept_no": "20250704800638"
+    },
+    {
+      "date": "2026-02-05",
+      "name": "매출액또는손익구조30%(대규모법인은15%)이상변경",
+      "types": [
+        "security_incident"
+      ],
+      "kind": "cause",
+      "quote": "자회사매각, 사이버침해사고로 인한 무선 가입자 감소 및 고객 감사 패키지 시행 영향으로 매출 및 손익 감소",
+      "rcept_no": "20260205800551"
+    }
+  ],
+  "below_materiality": 32
+}

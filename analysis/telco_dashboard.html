@@ -1,0 +1,130 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<style>
+.k{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:44px;word-break:keep-all;line-height:1.6}
+.k h1{font-size:clamp(28px,5vw,42px);line-height:1.2;margin:0 0 12px;font-weight:600;text-wrap:balance}
+.k h2{font-size:22px;line-height:1.35;margin:0 0 6px;font-weight:600}
+.k h3{font-size:16px;margin:0 0 4px;font-weight:600}
+.k p{margin:0 0 10px;max-width:68ch}.k .mu{color:var(--color-fg-muted);font-size:14px}
+.k .kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin-top:20px}
+.k .cd{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.k .big{font-size:32px;font-weight:600;line-height:1.25;white-space:nowrap}
+.k .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px}
+.k .ch{position:relative;min-height:240px}.k svg{display:block;width:100%;overflow:visible}
+.k svg text{font-size:13px;fill:var(--color-fg)}.k svg .t{fill:var(--cds-text-secondary)}
+.k .tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:6px;padding:8px 10px;font-size:13px;white-space:pre-line;width:max-content;max-width:220px;z-index:3}
+.k .lg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:8px 0}.k .lg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
+.k .sc{overflow-x:auto}.k table{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}
+.k th,.k td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.k .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-right:20px}
+.k li{margin-bottom:6px;max-width:72ch}.k ul{padding-left:20px;margin:8px 0}.k summary{cursor:pointer;font-weight:600;padding:8px 0}
+.k .tri{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
+.k td b{font-weight:600}.k h3 span{font-weight:400;color:var(--color-fg-muted);font-size:14px}
+.k .ck{display:grid;gap:0}.k .ck>div{display:grid;grid-template-columns:minmax(0,7em) minmax(0,1fr);gap:4px 16px;padding:14px 0;border-top:1px solid var(--color-border-line)}
+.k .ck p{margin:0}.k .rs{font-weight:600}
+</style><div class="k">
+<header>
+<h1 id="title">보안사고와 수익성의 관계는 SKT만 뚜렷하고, KT는 부분적, LG유플러스는 드러나지 않습니다</h1>
+<p>관계의 강도를 가른 것은 사고 유무보다 고객 보상과 과징금의 규모였습니다. 금액이 확인된 비용은 SKT 약 <b data-draw="num" data-source="facts" data-field="skt_total" data-row="0">—</b>억원, KT 순액 약 <b data-draw="num" data-source="facts" data-field="kt_total" data-row="0">—</b>억원이고, LG유플러스는 확정된 비용을 찾지 못했습니다.</p>
+<div class="sc"><table id="t-verdict" data-source="verdict" data-row-key="company"><thead><tr><th data-field="company">회사</th><th data-field="verdict">보안사고와의 관계</th><th data-field="window">비교 구간</th><th class="n" data-field="roe_change">ROE 변화(%p)</th><th data-field="roe_share">ROE 하락 중 보안 몫</th><th class="n" data-field="roi_change">ROI 변화(%p)</th><th data-field="roi_share">ROI 하락 중 보안 몫</th><th data-field="why">핵심 이유</th></tr></thead><tbody data-draw="verdict"></tbody></table></div>
+<p class="mu" style="margin-top:10px">비교 구간은 회사마다 다릅니다. SKT는 사고 직전부터 2025년 말, KT는 고점인 2025년 말부터 최근, LG유플러스는 전체 기간입니다.</p>
+</header>
+
+<section>
+<h2 id="h-trend">SKT는 사고 직후 급락했다가 보상이 끝나자 회복했습니다</h2>
+<p class="mu">최근 4개 분기 합산, 단위 %. ROE = 순이익 ÷ 기말 자본총계, ROI = 세후 영업이익 ÷ (자본총계 + 차입금). 점선은 사고가 알려진 분기입니다.</p>
+<div class="lg"><span><i style="background:var(--l0)"></i>ROE</span><span><i style="background:var(--l2)"></i>ROI</span></div>
+<div class="tri">
+<div class="cd" id="c-skt"><h3>SKT <span>유심 정보 유출, 2025년 4월</span></h3><div class="ch" data-draw="trend" data-c="SKT" data-i="25.2Q" data-source="trend"></div></div>
+<div class="cd" id="c-kt"><h3>KT <span>무단 소액결제, 2025년 9월</span></h3><div class="ch" data-draw="trend" data-c="KT" data-i="25.3Q" data-source="trend"></div></div>
+<div class="cd" id="c-lgu"><h3>LG유플러스 <span>서버 침해 의혹, 2025년 7~8월</span></h3><div class="ch" data-draw="trend" data-c="LGU+" data-i="25.3Q" data-source="trend"></div></div>
+</div>
+</section>
+
+<section>
+<h2 id="h-drag">보안 비용이 없었다면 ROE는 얼마였을까</h2>
+<p>SKT의 2025년 ROE는 약 <b data-draw="num" data-source="facts" data-field="skt_ex" data-row="0">—</b>%로 추정됩니다. 사고 전 <b data-draw="num" data-source="facts" data-field="skt_a" data-row="0">—</b>%에는 여전히 못 미쳐, 하락분의 절반 가까이는 희망퇴직, 가입자 이탈, 전년도 일회성 이익, 자본 증가 같은 다른 요인의 몫입니다.</p>
+<div class="cd" id="c-drag"><div class="lg"><span><i style="background:var(--l0)"></i>실제 ROE</span><span><i style="background:var(--l1)"></i>확인된 보안 비용이 깎은 폭(추정)</span></div><div class="ch" data-draw="drag" data-source="drag"></div></div>
+</section>
+
+<section>
+<h2 id="h-check">관계가 있는지 네 가지로 확인했습니다</h2>
+<div class="ck">
+<div id="ck-time"><div class="rs">시점</div><p>SKT는 사고가 난 분기부터 네 분기 연속 ROE가 떨어졌습니다. KT의 하락도 사고 뒤에 시작됐지만 분양이익이 사라진 시기와 겹쳐 시점만으로는 구분되지 않습니다.</p></div>
+<div id="ck-size"><div class="rs">규모</div><p>확인된 비용은 SKT ROE 하락의 약 <b data-draw="num" data-source="facts" data-field="skt_share" data-row="0">—</b>%, ROI 하락의 약 <b data-draw="num" data-source="facts" data-field="skt_roi_share" data-row="0">—</b>%를 설명합니다. KT는 각각 3~35%, 0~30%로, 공시만으로는 좁혀지지 않습니다.</p></div>
+<div id="ck-back"><div class="rs">회복</div><p>SKT ROE는 저점 <b data-draw="num" data-source="facts" data-field="skt_low" data-row="0">—</b>%에서 <b data-draw="num" data-source="facts" data-field="skt_now" data-row="0">—</b>%로 돌아왔습니다. 보안 충격이 대체로 일회성이었다는 뜻이지만, 아직 사고 전 수준은 아닙니다.</p></div>
+<div id="ck-control"><div class="rs">반례</div><p>LG유플러스는 침해 의혹에도 ROE가 <b data-draw="num" data-source="facts" data-field="lgu_a" data-row="0">—</b>%에서 <b data-draw="num" data-source="facts" data-field="lgu_b" data-row="0">—</b>%로 올랐습니다. 2025년 3분기의 하락은 1,500억원 규모의 희망퇴직 비용 때문입니다. 상승분 중 약 <b data-draw="num" data-source="facts" data-field="lgu_hv" data-row="0">—</b>%p는 2024년 4분기 LG헬로비전 등의 손상차손 1,646억원이 합산에서 빠진 효과이고, 나머지는 원인을 다 찾지 못했습니다.</p></div>
+</div>
+</section>
+
+<section>
+<h2 id="h-flow">한 회사의 사고는 경쟁사의 이익이 됐습니다</h2>
+<p>SKT 사고 직후인 2025년 5월 SKT는 가입자 33만명이 순감했고, KT는 18만 6천명, LG유플러스는 14만 5천명이 순증했습니다. 2026년 1월에는 KT가 위약금을 면제하자 23만 5천명이 순감했고, 그달 KT에서 SKT로 22만 1천명이 옮겼습니다. 그래서 3사의 수익성 변화는 서로 독립적이지 않습니다.</p>
+<p class="mu">출처: <a href="https://m.boannews.com/html/detail.html?idx=137125" target="_blank" rel="noopener">보안뉴스</a>, <a href="https://www.sisajournal-e.com/news/articleView.html?idxno=425723" target="_blank" rel="noopener">시사저널e</a></p>
+</section>
+
+<section>
+<h2 id="h-items">계산에 넣은 보안 비용</h2>
+<div class="sc"><table id="t-items" data-source="items" data-row-key="item"><thead><tr><th data-field="company">회사</th><th data-field="item">항목</th><th class="n" data-field="amount">세전 영향(억원)</th><th data-field="status">확인 수준</th><th data-field="source">출처</th></tr></thead><tbody data-draw="items"></tbody></table></div>
+<p style="margin-top:14px">LG유플러스의 2026년 유심 교체 비용은 언론 추정이 320억~1,055억원으로 갈리고 실적 반영액을 확인하지 못해 뺐습니다. 넣더라도 현재 ROE에 미치는 영향은 <b data-draw="num" data-source="facts" data-field="lgu_lo" data-row="0">—</b>~<b data-draw="num" data-source="facts" data-field="lgu_hi" data-row="0">—</b>%p입니다.</p>
+</section>
+
+<section>
+<h2 id="h-limit">해석할 때의 한계</h2>
+<ul>
+<li>회사가 셋뿐이라 상관계수나 통계적 유의성은 의미가 없습니다. 인과관계의 증명이 아니라 시점·금액·회복 양상을 맞춰 본 결과입니다.</li>
+<li>LG유플러스의 ‘드러나지 않음’은 영향이 없다는 뜻이 아닙니다. 서버 폐기로 과징금을 산정하지 못해 제외됐고, 수사 결과에 따라 비용이 생길 수 있습니다.</li>
+<li>SKT는 과징금 취소 소송 중입니다. 전부 이기면 1,348억원을 돌려받습니다.</li>
+<li>SKT의 자본총계는 앤트로픽 지분 평가이익이 포함된 것으로 보이는 증가로 커졌습니다. 그만큼 2026년 ROE는 낮게 나옵니다.</li>
+<li>줄어든 무선매출은 모두 이익 감소로 보았습니다. 이탈 가입자의 장기 손실과 보안 투자는 넣지 않아 전체 영향은 더 클 수 있습니다.</li>
+</ul>
+<details id="method"><summary>데이터와 계산 가정</summary><ul>
+<li>분기 영업이익·자본·차입금은 저장소의 DART 연결 시계열입니다. 2024년 1분기부터 2026년 3분기까지 순이익은 모두 DART 정기보고서로 확인했습니다.</li>
+<li>2026년 12월 28일 수정: 2024년 4분기 순이익을 언론·증권사 값에서 사업보고서 값으로 바꿨습니다(SKT 3,948억원, LG유플러스 -1,153억원). 이에 따라 두 회사의 2025년 1~3분기 ROE가 낮아졌습니다.</li>
+<li>세율 26.4%를 3사에 똑같이 적용했고 과징금은 세금 공제가 안 된다고 보았습니다. 과징금은 영업외비용이라 ROI에는 넣지 않았습니다.</li>
+<li>KT의 보안 몫은 아래쪽이 공시된 과징금에서 충당부채 환입을 뺀 값, 위쪽이 별도 영업이익 감소 전부를 해킹으로 본 상한입니다.</li>
+<li>SKT 보안 비용, KT 고객 보답 비용·과징금·환입액, LG유플러스 희망퇴직 비용과 손상차손은 DART 원문과 대조했습니다. KT 분양이익과 무선 매출, LG유플러스 유심 비용은 검색 결과로만 확인했습니다.</li>
+</ul></details>
+</section>
+</div>
+<script>
+const f0=d3.format(','),f2=d3.format('.2f'),S='http://www.w3.org/2000/svg';
+const C=dash.colors;
+document.querySelectorAll('.k').forEach(e=>{e.style.setProperty('--l0',C[0]);e.style.setProperty('--l1',C[1]);e.style.setProperty('--l2',C[2])});
+dash.draw('num',el=>{const g=dash.data('facts');if(g.status!=='ok'){el.textContent='—';return}
+ const k=el.dataset.field,v=+g.data[0][k];el.textContent=/share|total/.test(k)?f0(v):f2(v).replace('−','-')});
+function start(el,id,h,label){const g=dash.data(id);el.replaceChildren();
+ if(g.status!=='ok'){if(g.status==='error')el.textContent='데이터를 불러오지 못했습니다.';return null}
+ const w=el.clientWidth;const s=d3.select(el).append('svg').attr('height',h).attr('viewBox',`0 0 ${w} ${h}`).attr('role','img').attr('aria-label',label);
+ const t=d3.select(el).append('div').attr('class','tip').style('display','none');
+ const show=(ev,x)=>{t.text(x).style('display',null);const [a,b]=d3.pointer(ev,el),n=t.node();t.style('left',Math.max(0,Math.min(a+12,w-n.offsetWidth))+'px').style('top',Math.max(0,b-n.offsetHeight-10)+'px')};
+ return{w,s,rows:g.data,show,hide:()=>t.style('display','none')}}
+const mn=s=>s.replace('−','-');
+dash.draw('trend',el=>{const h=250,c=el.dataset.c,o=start(el,'trend',h,c+' ROE와 ROI 추이');if(!o)return;
+ const{w,s}=o,rows=o.rows.filter(r=>r.company===c),x=d3.scalePoint(rows.map(r=>r.period),[38,w-22]),y=d3.scaleLinear([0,13],[h-28,14]),I=el.dataset.i;
+ [0,4,8,12].forEach(v=>{s.append('line').attr('x1',24).attr('x2',w).attr('y1',y(v)).attr('y2',y(v)).style('stroke','var(--cds-chart-grid)');s.append('text').attr('class','t').attr('x',18).attr('y',y(v)+4).attr('text-anchor','end').text(v)});
+ s.append('line').attr('x1',x(I)).attr('x2',x(I)).attr('y1',4).attr('y2',y(0)).style('stroke',C[1]).style('stroke-width',1.5).style('stroke-dasharray','5 4');
+ s.append('text').attr('x',x(I)+6).attr('y',13).text('사고').style('font-weight',600);
+ rows.filter((r,i)=>i%2===0).forEach(r=>s.append('text').attr('class','t').attr('x',x(r.period)).attr('y',h-7).attr('text-anchor','middle').text(r.period));
+ [['roe',0],['roi',2]].forEach(([k,i])=>{s.append('path').attr('d',d3.line(r=>x(r.period),r=>y(+r[k]))(rows)).style('fill','none').style('stroke',C[i]).style('stroke-width',2);
+  rows.forEach(r=>s.append('circle').attr('cx',x(r.period)).attr('cy',y(+r[k])).attr('r',4).style('fill',C[i]).style('stroke','var(--color-panel)').style('stroke-width',2))});
+ [rows[0],rows.at(-1)].forEach(r=>{const up=+r.roe>=+r.roi;s.append('text').attr('x',x(r.period)).attr('y',y(+r.roe)+(up?-10:18)).attr('text-anchor','middle').text(d3.format('.1f')(+r.roe));
+  if(Math.abs(r.roe-r.roi)>.3)s.append('text').attr('x',x(r.period)).attr('y',y(+r.roi)+(up?18:-10)).attr('text-anchor','middle').text(d3.format('.1f')(+r.roi))});
+ const st=x.step();rows.forEach(r=>s.append('rect').attr('x',x(r.period)-st/2).attr('width',st).attr('y',0).attr('height',h).style('fill','transparent').on('pointermove',ev=>o.show(ev,`${r.period}\nROE ${f2(+r.roe)}% · ROI ${f2(+r.roi)}%\n분기 순이익 ${mn(f0(r.net_income_eok))}억원\n분기 영업이익 ${mn(f0(r.operating_income_eok))}억원`)).on('pointerleave',o.hide))});
+dash.draw('drag',el=>{const o=start(el,'drag',302,'실제 ROE와 보안 비용이 깎은 폭 막대 그래프');if(!o)return;
+ const{w,s,rows}=o,L=56,x=d3.scaleLinear([0,11],[L,w-44]);let y=0;
+ d3.groups(rows,r=>r.period).forEach(([p,rs])=>{s.append('text').attr('class','t').attr('x',0).attr('y',y+16).text(p);y+=28;
+  rs.forEach(r=>{const a=x(+r.roe),b=x(+r.roe_ex),D=+r.roe_drag;s.append('text').attr('x',0).attr('y',y+16).text(r.company).style('font-weight',600);
+   s.append('rect').attr('x',L).attr('y',y).attr('width',a-L).attr('height',22).attr('rx',3).style('fill',C[0]);
+   s.append('text').attr('x',a-7).attr('y',y+16).attr('text-anchor','end').text(f2(+r.roe)).style('fill','#fff');
+   if(D){s.append('rect').attr('x',a+2).attr('y',y).attr('width',Math.max(2,b-a-2)).attr('height',22).attr('rx',3).style('fill',C[1]);s.append('text').attr('x',b+7).attr('y',y+16).text('+'+f2(D))}
+   else if(r.note)s.append('text').attr('class','t').attr('x',a+7).attr('y',y+16).text(w<480?r.note.replace(/^.*(미확인|없음)$/,'$1'):r.note);
+   s.append('rect').attr('x',0).attr('y',y-5).attr('width',w).attr('height',34).style('fill','transparent').on('pointermove',ev=>o.show(ev,`${r.company} · ${p}\n실제 ROE ${f2(+r.roe)}%${D?`\n보안 비용 제외 ${f2(+r.roe_ex)}%\nROI ${f2(+r.roi)}% → 제외 시 ${f2(+r.roi_ex)}%`:`\n${r.note}`}`)).on('pointerleave',o.hide);y+=36});y+=14})});
+function tab(el,id,cols){const g=dash.data(id);el.replaceChildren();if(g.status!=='ok')return;
+ g.data.forEach(r=>{const tr=el.insertRow();cols.forEach(k=>{const td=tr.insertCell();
+  if(typeof r[k]==='number'){td.className='n';td.textContent=k==='amount'?mn(f0(r[k])):(r[k]>0?'+':'')+mn(f2(r[k]))}
+  else if(k==='source'&&/^https:\/\//.test(r.url)){const a=document.createElement('a');a.href=r.url;a.target='_blank';a.rel='noopener';a.textContent=r[k];td.append(a)}
+  else{td.textContent=r[k];if(k==='verdict'||k==='company')td.style.fontWeight=600}})})}
+dash.draw('verdict',el=>tab(el,'verdict',['company','verdict','window','roe_change','roe_share','roi_change','roi_share','why']));
+dash.draw('items',el=>tab(el,'items',['company','item','amount','status','source']));
+</script>

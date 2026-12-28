@@ -1,0 +1,176 @@
+{
+  "stock_code": "032640",
+  "windows": [
+    {
+      "window_id": "full-range",
+      "base": "2025Q1",
+      "target": "2026Q3",
+      "focus_issue_id": "lgu-breach-2025"
+    }
+  ],
+  "issues": [
+    {
+      "issue_id": "lgu-breach-2025",
+      "type": "security_incident",
+      "title": "서버 침해 의혹·유심 교체",
+      "status": "ongoing",
+      "occurred_period": "2025Q3",
+      "disclosed_at": null
+    },
+    {
+      "issue_id": "lgu-restructure-2025",
+      "type": "restructuring",
+      "title": "희망퇴직",
+      "status": "closed",
+      "occurred_period": "2025Q3",
+      "disclosed_at": null
+    },
+    {
+      "issue_id": "lgu-hellovision-2024",
+      "type": "impairment",
+      "title": "LG헬로비전 자산손상",
+      "status": "closed",
+      "occurred_period": "2024Q4",
+      "disclosed_at": null
+    },
+    {
+      "issue_id": "lgu-impairment-2025",
+      "type": "impairment",
+      "title": "2025년 유·무형자산 손상차손",
+      "status": "ongoing",
+      "occurred_period": "2025Q4",
+      "disclosed_at": null
+    },
+    {
+      "issue_id": "lgu-restructure-2025q4",
+      "type": "restructuring",
+      "title": "희망퇴직(2025년 4분기)",
+      "status": "ongoing",
+      "occurred_period": "2025Q4",
+      "disclosed_at": null
+    }
+  ],
+  "decisions": [
+    {
+      "decision_id": "lgu-usim",
+      "issue_id": "lgu-breach-2025",
+      "body": "management",
+      "title": "전 고객 유심 무상 교체",
+      "decided_at": "2026-04",
+      "planned_amount_krw_m": null
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "lgu-breach-usim",
+      "issue_id": "lgu-breach-2025",
+      "account": "operating_expense",
+      "amount_krw_m": null,
+      "recognized_period": [
+        "2026Q2",
+        "2026Q3"
+      ],
+      "tax_deductible": true,
+      "recurrence": "one_off",
+      "amount_certainty": "unknown",
+      "attribution_certainty": "direct",
+      "decision_id": "lgu-usim",
+      "citation": {
+        "source_title": "아이뉴스24(추정 보도만 있음)",
+        "source_url": "https://inews24.com/view/1959158",
+        "quote": null
+      }
+    },
+    {
+      "claim_id": "lgu-restructure-cost",
+      "issue_id": "lgu-restructure-2025",
+      "account": "operating_expense",
+      "amount_krw_m": -150103,
+      "recognized_period": "2025Q3",
+      "tax_deductible": true,
+      "recurrence": "one_off",
+      "amount_certainty": "disclosed",
+      "attribution_certainty": "direct",
+      "citation": {
+        "source_type": "filing",
+        "source_title": "LG유플러스 2025 3분기보고서",
+        "rcept_no": "20251114002117",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251114002117",
+        "quote": "희망퇴직에 따른 퇴직위로금 150,103",
+        "quote_unit": "백만원",
+        "verified_quote": "희망퇴직에 따른 퇴직위로금 150,103",
+        "verified_at": "2026-12-28"
+      }
+    },
+    {
+      "claim_id": "lgu-hellovision-loss",
+      "issue_id": "lgu-hellovision-2024",
+      "account": "non_operating_expense",
+      "amount_krw_m": -164591,
+      "recognized_period": "2024Q4",
+      "tax_deductible": true,
+      "recurrence": "one_off",
+      "amount_certainty": "disclosed",
+      "attribution_certainty": "direct",
+      "citation": {
+        "source_type": "filing",
+        "rcept_no": "20260313000442",
+        "quote": "유무형자산손상차손 등 24,597 176,134 24,946",
+        "quote_unit": "백만원",
+        "cumulative_krw_m": 176134,
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000442",
+        "verified_quote": "유무형자산손상차손 등 24,597 176,134 24,946",
+        "verified_at": "2026-12-28"
+      },
+      "supporting_sources": [
+        {
+          "source_title": "테크M 2025년 실적",
+          "source_url": "https://www.techm.kr/news/articleView.html?idxno=149119",
+          "quote": null
+        }
+      ]
+    },
+    {
+      "claim_id": "032640-impairment-non_operating_expense-2025Q4-10537",
+      "issue_id": "lgu-impairment-2025",
+      "account": "non_operating_expense",
+      "amount_krw_m": -10537,
+      "recognized_period": "2025Q4",
+      "tax_deductible": true,
+      "recurrence": "one_off",
+      "amount_certainty": "disclosed",
+      "attribution_certainty": "direct",
+      "citation": {
+        "source_type": "filing",
+        "rcept_no": "20260313000442",
+        "quote": "유무형자산손상차손 등 24,597 176,134 24,946",
+        "quote_unit": "백만원",
+        "cumulative_krw_m": 24597,
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000442",
+        "verified_quote": "유무형자산손상차손 등 24,597 176,134 24,946",
+        "verified_at": "2026-12-28"
+      }
+    },
+    {
+      "claim_id": "032640-restructuring-operating_expense-2025Q4-9575",
+      "issue_id": "lgu-restructure-2025q4",
+      "account": "operating_expense",
+      "amount_krw_m": -9575,
+      "recognized_period": "2025Q4",
+      "tax_deductible": true,
+      "recurrence": "one_off",
+      "amount_certainty": "disclosed",
+      "attribution_certainty": "direct",
+      "citation": {
+        "source_type": "filing",
+        "rcept_no": "20260313000442",
+        "quote": "희망퇴직에 따른 퇴직위로금 159,678",
+        "quote_unit": "백만원",
+        "cumulative_krw_m": 159678,
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000442",
+        "verified_quote": "희망퇴직에 따른 퇴직위로금 159,678",
+        "verified_at": "2026-12-28"
+      }
+    }
+  ]
+}

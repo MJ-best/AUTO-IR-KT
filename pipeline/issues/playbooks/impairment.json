@@ -1,0 +1,30 @@
+{
+  "type": "impairment",
+  "name": "인수합병·손상",
+  "channels": [
+    {
+      "account": "non_operating_expense",
+      "effect": "non_operating",
+      "look_for": "영업권·자산 손상차손",
+      "expected": true
+    },
+    {
+      "account": "operating_expense",
+      "effect": "operating",
+      "look_for": "취득 자산 상각비",
+      "expected": false
+    }
+  ],
+  "detect": {
+    "terms": "손상차손",
+    "rows": [
+      {
+        "label": "손상차손",
+        "account": "non_operating_expense",
+        "total": true,
+        "one_per_period": true,
+        "exclude": "누계|이연|차감할|채권|대손|금융|상각비|환입|기초|장부|취득|차손 ?전|사용권|전환|세전|1109|기대신용"
+      }
+    ]
+  }
+}

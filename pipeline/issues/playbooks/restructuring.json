@@ -1,0 +1,28 @@
+{
+  "type": "restructuring",
+  "name": "희망퇴직·구조조정",
+  "channels": [
+    {
+      "account": "operating_expense",
+      "effect": "operating",
+      "look_for": "명예퇴직금, 일회성 인건비",
+      "expected": true
+    },
+    {
+      "account": "cost_saving",
+      "effect": "operating",
+      "look_for": "이후 인건비 절감",
+      "expected": true
+    }
+  ],
+  "detect": {
+    "terms": "희망 ?퇴직|명예 ?퇴직|특별 ?퇴직|퇴직 ?위로금|인력 ?구조 ?(?:개선|조정|혁신)",
+    "rows": [
+      {
+        "label": "@terms",
+        "account": "operating_expense",
+        "exclude": "미지급|충당|정산"
+      }
+    ]
+  }
+}

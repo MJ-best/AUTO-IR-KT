@@ -1,0 +1,164 @@
+{
+  "entries": [
+    {
+      "period": "2024Q1",
+      "metric": "operating_income",
+      "value_krw_m": 498500,
+      "source": {
+        "type": "broker",
+        "title": "메리츠증권 4Q24 리뷰",
+        "url": "http://home.imeritz.com/include/resource/research/WorkFlow/20250211202431077K_02.pdf",
+        "verified_against_original": false
+      }
+    },
+    {
+      "period": "2024Q2",
+      "metric": "operating_income",
+      "value_krw_m": 537500,
+      "source": {
+        "type": "broker",
+        "title": "메리츠증권 4Q24 리뷰",
+        "url": "http://home.imeritz.com/include/resource/research/WorkFlow/20250211202431077K_02.pdf",
+        "verified_against_original": false
+      }
+    },
+    {
+      "period": "2024Q3",
+      "metric": "operating_income",
+      "value_krw_m": 533300,
+      "source": {
+        "type": "broker",
+        "title": "메리츠증권 4Q24 리뷰",
+        "url": "http://home.imeritz.com/include/resource/research/WorkFlow/20250211202431077K_02.pdf",
+        "verified_against_original": false
+      }
+    },
+    {
+      "period": "2024Q4",
+      "metric": "operating_income",
+      "value_krw_m": 254100,
+      "source": {
+        "type": "broker",
+        "title": "메리츠증권 4Q24 리뷰",
+        "url": "http://home.imeritz.com/include/resource/research/WorkFlow/20250211202431077K_02.pdf",
+        "verified_against_original": false
+      }
+    },
+    {
+      "period": "2024Q1",
+      "metric": "net_income",
+      "value_krw_m": 361900,
+      "source": {
+        "type": "broker",
+        "title": "메리츠증권 4Q24 리뷰",
+        "url": "http://home.imeritz.com/include/resource/research/WorkFlow/20250211202431077K_02.pdf",
+        "verified_against_original": false
+      }
+    },
+    {
+      "period": "2024Q2",
+      "metric": "net_income",
+      "value_krw_m": 350200,
+      "source": {
+        "type": "broker",
+        "title": "메리츠증권 4Q24 리뷰",
+        "url": "http://home.imeritz.com/include/resource/research/WorkFlow/20250211202431077K_02.pdf",
+        "verified_against_original": false
+      }
+    },
+    {
+      "period": "2024Q3",
+      "metric": "net_income",
+      "value_krw_m": 280200,
+      "source": {
+        "type": "broker",
+        "title": "메리츠증권 4Q24 리뷰",
+        "url": "http://home.imeritz.com/include/resource/research/WorkFlow/20250211202431077K_02.pdf",
+        "verified_against_original": false
+      }
+    },
+    {
+      "period": "2024Q4",
+      "metric": "net_income",
+      "value_krw_m": 446500,
+      "source": {
+        "type": "broker",
+        "title": "메리츠증권 4Q24 리뷰",
+        "url": "http://home.imeritz.com/include/resource/research/WorkFlow/20250211202431077K_02.pdf",
+        "verified_against_original": false
+      },
+      "preferred": false
+    },
+    {
+      "period": "2024Q4",
+      "metric": "net_income",
+      "value_krw_m": 394800,
+      "source": {
+        "type": "company",
+        "title": "SKT 4Q25 보도자료",
+        "url": "https://www.sktelecom.com/img/kor/qua/20260205/PressRelease4Q25_Kor.pdf",
+        "verified_against_original": false
+      },
+      "preferred": true
+    },
+    {
+      "period": "2025Q3",
+      "metric": "net_income",
+      "value_krw_m": -166700,
+      "source": {
+        "type": "press",
+        "title": "비즈니스포스트 3Q25 실적",
+        "url": "https://www.businesspost.co.kr/BP?command=article_view&num=417637",
+        "verified_against_original": false
+      }
+    },
+    {
+      "period": "2025Q4",
+      "metric": "net_income",
+      "value_krw_m": 97000,
+      "source": {
+        "type": "company",
+        "title": "SKT 4Q25 보도자료",
+        "url": "https://www.sktelecom.com/img/kor/qua/20260205/PressRelease4Q25_Kor.pdf",
+        "verified_against_original": false
+      }
+    },
+    {
+      "period": "2026Q1",
+      "metric": "net_income",
+      "value_krw_m": 316400,
+      "source": {
+        "type": "company",
+        "title": "SKT 뉴스룸 1Q26",
+        "url": "https://news.sktelecom.com/224605",
+        "verified_against_original": false
+      }
+    }
+  ],
+  "checks": [
+    {
+      "metric": "net_income",
+      "periods": [
+        "2025Q1",
+        "2025Q2",
+        "2025Q3",
+        "2025Q4"
+      ],
+      "expected": 375100,
+      "tolerance": 200,
+      "note": "2025년 연간 순이익 3,751억원"
+    },
+    {
+      "metric": "operating_income",
+      "periods": [
+        "2025Q1",
+        "2025Q2",
+        "2025Q3",
+        "2025Q4"
+      ],
+      "expected": 1073200,
+      "tolerance": 200,
+      "note": "2025년 연간 영업이익 1조 732억원"
+    }
+  ]
+}

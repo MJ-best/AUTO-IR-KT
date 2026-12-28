@@ -1,0 +1,133 @@
+{
+  "entries": [
+    {
+      "period": "2024Q1",
+      "metric": "operating_income",
+      "value_krw_m": 220900,
+      "source": {
+        "type": "press",
+        "title": "ZDNet 2024년 연간 실적",
+        "url": "https://zdnet.co.kr/view/?no=20250206170250",
+        "verified_against_original": false
+      }
+    },
+    {
+      "period": "2024Q2",
+      "metric": "operating_income",
+      "value_krw_m": 254000,
+      "source": {
+        "type": "press",
+        "title": "ZDNet 2024년 연간 실적",
+        "url": "https://zdnet.co.kr/view/?no=20250206170250",
+        "verified_against_original": false
+      }
+    },
+    {
+      "period": "2024Q3",
+      "metric": "operating_income",
+      "value_krw_m": 246000,
+      "source": {
+        "type": "press",
+        "title": "ZDNet 2024년 연간 실적",
+        "url": "https://zdnet.co.kr/view/?no=20250206170250",
+        "verified_against_original": false
+      }
+    },
+    {
+      "period": "2024Q4",
+      "metric": "operating_income",
+      "value_krw_m": 142200,
+      "source": {
+        "type": "press",
+        "title": "ZDNet 2024년 연간 실적",
+        "url": "https://zdnet.co.kr/view/?no=20250206170250",
+        "verified_against_original": false
+      }
+    },
+    {
+      "period": "2024Q1",
+      "metric": "net_income",
+      "value_krw_m": 130400,
+      "source": {
+        "type": "press",
+        "title": "ZDNet 2024년 연간 실적",
+        "url": "https://zdnet.co.kr/view/?no=20250206170250",
+        "verified_against_original": false,
+        "note": "1·2분기 배분은 추정, 연간 합계와 일치"
+      }
+    },
+    {
+      "period": "2024Q2",
+      "metric": "net_income",
+      "value_krw_m": 164600,
+      "source": {
+        "type": "press",
+        "title": "ZDNet 2024년 연간 실적",
+        "url": "https://zdnet.co.kr/view/?no=20250206170250",
+        "verified_against_original": false,
+        "note": "1·2분기 배분은 추정, 연간 합계와 일치"
+      }
+    },
+    {
+      "period": "2024Q3",
+      "metric": "net_income",
+      "value_krw_m": 134900,
+      "source": {
+        "type": "press",
+        "title": "ZDNet 2024년 연간 실적",
+        "url": "https://zdnet.co.kr/view/?no=20250206170250",
+        "verified_against_original": false,
+        "note": "1·2분기 배분은 추정, 연간 합계와 일치"
+      }
+    },
+    {
+      "period": "2024Q4",
+      "metric": "net_income",
+      "value_krw_m": -77000,
+      "source": {
+        "type": "press",
+        "title": "ZDNet 2024년 연간 실적",
+        "url": "https://zdnet.co.kr/view/?no=20250206170250",
+        "verified_against_original": false,
+        "note": "1·2분기 배분은 추정, 연간 합계와 일치"
+      }
+    },
+    {
+      "period": "2025Q2",
+      "metric": "net_income",
+      "value_krw_m": 217100,
+      "source": {
+        "type": "derived",
+        "title": "2025년 9개월 누적에서 차감",
+        "url": null,
+        "verified_against_original": false,
+        "note": "역산"
+      }
+    },
+    {
+      "period": "2026Q2",
+      "metric": "net_income",
+      "value_krw_m": 217700,
+      "source": {
+        "type": "press",
+        "title": "한국경제 2Q26 실적",
+        "url": "https://www.hankyung.com/article/202608067873g",
+        "verified_against_original": false
+      }
+    }
+  ],
+  "checks": [
+    {
+      "metric": "operating_income",
+      "periods": [
+        "2024Q1",
+        "2024Q2",
+        "2024Q3",
+        "2024Q4"
+      ],
+      "expected": 863100,
+      "tolerance": 200,
+      "note": "2024년 연간 영업이익 8,631억원"
+    }
+  ]
+}

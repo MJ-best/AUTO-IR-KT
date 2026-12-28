@@ -1,0 +1,37 @@
+{
+  "type": "asset_sale",
+  "name": "부동산·자산 매각",
+  "channels": [
+    {
+      "account": "revenue",
+      "effect": "operating",
+      "look_for": "분양매출·분양이익",
+      "expected": false
+    },
+    {
+      "account": "non_operating_income",
+      "effect": "non_operating",
+      "look_for": "처분이익",
+      "expected": false
+    },
+    {
+      "account": "cash_inflow",
+      "effect": "balance_sheet",
+      "look_for": "매각 대금",
+      "expected": false
+    }
+  ],
+  "detect": {
+    "terms": "분양수익|매각수익|자산 ?처분이익",
+    "rows": [
+      {
+        "label": "(?:부동산|용지|토지|주택).{0,4}(?:분양|매각).{0,4}수익",
+        "account": "revenue"
+      },
+      {
+        "label": "(?:매각예정|투자부동산|유형자산|종속기업|관계기업).{0,12}처분이익",
+        "account": "non_operating_income"
+      }
+    ]
+  }
+}

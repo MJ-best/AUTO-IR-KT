@@ -1,0 +1,288 @@
+{
+  "stock_code": "017670",
+  "publish_status": "needs_review",
+  "trend": [
+    {
+      "period": "2023Q4",
+      "ROE": null,
+      "ROI": null
+    },
+    {
+      "period": "2024Q1",
+      "ROE": null,
+      "ROI": null
+    },
+    {
+      "period": "2024Q2",
+      "ROE": null,
+      "ROI": null
+    },
+    {
+      "period": "2024Q3",
+      "ROE": 9.3917,
+      "ROI": 6.474
+    },
+    {
+      "period": "2024Q4",
+      "ROE": 11.7276,
+      "ROI": 6.4045
+    },
+    {
+      "period": "2025Q1",
+      "ROE": 11.6123,
+      "ROI": 6.6337
+    },
+    {
+      "period": "2025Q2",
+      "ROE": 9.354,
+      "ROI": 5.9061
+    },
+    {
+      "period": "2025Q3",
+      "ROE": 5.6982,
+      "ROI": 4.2123
+    },
+    {
+      "period": "2025Q4",
+      "ROE": 2.8952,
+      "ROI": 3.6229
+    },
+    {
+      "period": "2026Q1",
+      "ROE": 2.4718,
+      "ROI": 3.47
+    },
+    {
+      "period": "2026Q2",
+      "ROE": 4.5993,
+      "ROI": 3.8553
+    },
+    {
+      "period": "2026Q3",
+      "ROE": 8.3317,
+      "ROI": 5.4349
+    }
+  ],
+  "windows": [
+    {
+      "base": "2025Q1",
+      "target": "2025Q4",
+      "metrics": {
+        "ROE": {
+          "base": 11.6123,
+          "target": 2.8952,
+          "change": -8.7171,
+          "denominator_effect_pp": -0.9084,
+          "issues": [
+            {
+              "issue_id": "skt-breach-2025",
+              "title": "유심 정보 유출",
+              "low_pp": -4.8249,
+              "high_pp": -4.8249,
+              "low_share_pct": 55.3495,
+              "high_share_pct": 55.3495,
+              "high_method": "bottom_up",
+              "claims_used": [
+                "skt-breach-revenue",
+                "skt-breach-opex",
+                "skt-breach-fine"
+              ],
+              "claims_unknown": [],
+              "claims_allocated": []
+            },
+            {
+              "issue_id": "skt-restructure-2025",
+              "title": "희망퇴직",
+              "low_pp": 0.0,
+              "high_pp": -1.4203,
+              "low_share_pct": 0.0,
+              "high_share_pct": 16.2929,
+              "high_method": "bottom_up",
+              "claims_used": [
+                "skt-restructure-cost"
+              ],
+              "claims_unknown": [],
+              "claims_allocated": []
+            },
+            {
+              "issue_id": "skt-impairment-2024",
+              "title": "2024년 유·무형자산 손상차손",
+              "low_pp": 0.5382,
+              "high_pp": 0.5382,
+              "low_share_pct": 0.0,
+              "high_share_pct": 0.0,
+              "high_method": "bottom_up",
+              "claims_used": [
+                "017670-impairment-non_operating_expense-2024Q4-94734"
+              ],
+              "claims_unknown": [],
+              "claims_allocated": []
+            }
+          ],
+          "residual_pp": [
+            -3.522,
+            -2.1018
+          ],
+          "unexplained": true
+        },
+        "ROI": {
+          "base": 6.6337,
+          "target": 3.6229,
+          "change": -3.0108,
+          "denominator_effect_pp": -0.2457,
+          "issues": [
+            {
+              "issue_id": "skt-breach-2025",
+              "title": "유심 정보 유출",
+              "low_pp": -2.2488,
+              "high_pp": -2.2488,
+              "low_share_pct": 74.6894,
+              "high_share_pct": 74.6894,
+              "high_method": "bottom_up",
+              "claims_used": [
+                "skt-breach-revenue",
+                "skt-breach-opex"
+              ],
+              "claims_unknown": [],
+              "claims_allocated": []
+            },
+            {
+              "issue_id": "skt-restructure-2025",
+              "title": "희망퇴직",
+              "low_pp": 0.0,
+              "high_pp": -0.8439,
+              "low_share_pct": 0.0,
+              "high_share_pct": 28.0306,
+              "high_method": "bottom_up",
+              "claims_used": [
+                "skt-restructure-cost"
+              ],
+              "claims_unknown": [],
+              "claims_allocated": []
+            },
+            {
+              "issue_id": "skt-impairment-2024",
+              "title": "2024년 유·무형자산 손상차손",
+              "low_pp": 0.0,
+              "high_pp": 0.0,
+              "low_share_pct": 0.0,
+              "high_share_pct": 0.0,
+              "high_method": "bottom_up",
+              "claims_used": [],
+              "claims_unknown": [],
+              "claims_allocated": []
+            }
+          ],
+          "residual_pp": [
+            -0.5163,
+            0.3276
+          ],
+          "unexplained": false
+        }
+      },
+      "window_id": "breach-fall",
+      "focus_issue_id": "skt-breach-2025",
+      "verdict": {
+        "ROE": "강함",
+        "ROI": "강함"
+      },
+      "missing_channels": [
+        "capex"
+      ]
+    }
+  ],
+  "ledger_checks": [
+    {
+      "metric": "net_income",
+      "periods": [
+        "2025Q1",
+        "2025Q2",
+        "2025Q3",
+        "2025Q4"
+      ],
+      "expected": 375100,
+      "tolerance": 200,
+      "note": "2025년 연간 순이익 3,751억원",
+      "actual": 375084,
+      "ok": true
+    },
+    {
+      "metric": "operating_income",
+      "periods": [
+        "2025Q1",
+        "2025Q2",
+        "2025Q3",
+        "2025Q4"
+      ],
+      "expected": 1073200,
+      "tolerance": 200,
+      "note": "2025년 연간 영업이익 1조 732억원",
+      "actual": 1073215,
+      "ok": true
+    },
+    {
+      "metric": "net_income",
+      "periods": [
+        "2026Q1",
+        "2026Q2",
+        "2026Q3"
+      ],
+      "expected": 1194153,
+      "tolerance": 100,
+      "note": "공시 누적",
+      "actual": 1194153,
+      "ok": true
+    },
+    {
+      "metric": "operating_income",
+      "periods": [
+        "2026Q1",
+        "2026Q2",
+        "2026Q3"
+      ],
+      "expected": 1655946,
+      "tolerance": 100,
+      "note": "공시 누적",
+      "actual": 1655946,
+      "ok": true
+    },
+    {
+      "metric": "revenue",
+      "periods": [
+        "2026Q1",
+        "2026Q2",
+        "2026Q3"
+      ],
+      "expected": 13248649,
+      "tolerance": 100,
+      "note": "공시 누적",
+      "actual": 13248649,
+      "ok": true
+    }
+  ],
+  "ledger_conflicts": [
+    {
+      "period": "2024Q4",
+      "metric": "net_income",
+      "values": [
+        394800,
+        394805,
+        446500
+      ],
+      "used": 394805
+    }
+  ],
+  "claim_flags": [
+    {
+      "claim_id": "skt-restructure-cost",
+      "gate": "citation",
+      "level": "review",
+      "reason": "원문 미대조"
+    }
+  ],
+  "assumptions": {
+    "tax_rate": 0.264,
+    "roe": "LTM 순이익 / 기말 자본총계",
+    "roi": "LTM 세후 영업이익 / (자본총계 + 차입금)"
+  }
+}

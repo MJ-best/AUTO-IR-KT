@@ -1,0 +1,128 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<style>
+.k{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:44px;word-break:keep-all;line-height:1.6}
+.k h1{font-size:clamp(28px,5vw,42px);line-height:1.2;margin:0 0 12px;font-weight:600;text-wrap:balance}
+.k h2{font-size:22px;line-height:1.35;margin:0 0 6px;font-weight:600}
+.k h3{font-size:16px;margin:0 0 4px;font-weight:600}
+.k p{margin:0 0 10px;max-width:68ch}.k .mu{color:var(--color-fg-muted);font-size:14px}
+.k .kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin-top:20px}
+.k .cd{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.k .big{font-size:32px;font-weight:600;line-height:1.25;white-space:nowrap}
+.k .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px}
+.k .ch{position:relative;min-height:240px}.k svg{display:block;width:100%;overflow:visible}
+.k svg text{font-size:13px;fill:var(--color-fg)}.k svg .t{fill:var(--cds-text-secondary)}
+.k .tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:6px;padding:8px 10px;font-size:13px;white-space:pre-line;width:max-content;max-width:220px;z-index:3}
+.k .lg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:8px 0}.k .lg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
+.k .sc{overflow-x:auto}.k table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
+.k th,.k td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.k .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-right:20px}
+.k li{margin-bottom:6px;max-width:72ch}.k ul{padding-left:20px;margin:8px 0}.k summary{cursor:pointer;font-weight:600;padding:8px 0}
+</style>
+<div class="k">
+<header>
+<h1 id="title">KT의 ROE·ROI 하락은 해킹보다 부동산 이익 소멸의 영향이 컸습니다</h1>
+<p>ROE는 2025년 말 <b data-draw="num" data-source="facts" data-field="roe_a" data-row="0">—</b>%에서 2026년 3분기 <b data-draw="num" data-source="facts" data-field="roe_b" data-row="0">—</b>%로 내려왔습니다. 하락폭의 약 <b data-draw="num" data-source="facts" data-field="ncp_share" data-row="0">—</b>%는 2025년에 한 번 발생한 강북본부 부지 분양이익이 사라진 결과로, 해킹의 몫은 공시만으로 좁혀지지 않아 <b data-draw="num" data-source="facts" data-field="hack_lo" data-row="0">—</b>~<b data-draw="num" data-source="facts" data-field="hack_hi" data-row="0">—</b>%로 추정됩니다.</p>
+<div class="kp">
+<div class="cd" id="card-roe"><div class="mu">ROE 변화 (최근 4개 분기 합산)</div><div class="big"><span data-draw="num" data-source="facts" data-field="roe_d" data-row="0">—</span>%p</div><div class="mu">2025년 말 대비 2026년 3분기</div></div>
+<div class="cd" id="card-roi"><div class="mu">ROI 변화 (최근 4개 분기 합산)</div><div class="big"><span data-draw="num" data-source="facts" data-field="roi_d" data-row="0">—</span>%p</div><div class="mu"><span data-draw="num" data-source="facts" data-field="roi_a" data-row="0">—</span>% → <span data-draw="num" data-source="facts" data-field="roi_b" data-row="0">—</span>%</div></div>
+<div class="cd" id="card-hack"><div class="mu">ROE 하락 중 해킹 기여 (추정)</div><div class="big"><span data-draw="num" data-source="facts" data-field="hack_pp" data-row="0">—</span>~<span data-draw="num" data-source="facts" data-field="hack_pp_hi" data-row="0">—</span>%p</div><div class="mu">앞은 공시로 확인된 항목, 뒤는 상한</div></div>
+</div>
+</header>
+
+<section>
+<h2 id="h-trend">2025년 4분기에 정점을 찍고 세 분기 연속 하락</h2>
+<p class="mu">ROE = 최근 4개 분기 순이익 ÷ 기말 자본총계. ROI = 최근 4개 분기 세후 영업이익 ÷ (자본총계 + 차입금). 2025년 상반기 수치가 낮은 것은 희망퇴직 비용으로 적자를 낸 2024년 4분기가 포함됐기 때문입니다.</p>
+<div class="cd" id="c-trend"><div class="ch" data-draw="trend" data-source="trend"></div></div>
+</section>
+
+<section>
+<h2 id="h-bridge">하락폭을 원인별로 나누면</h2>
+<p class="mu">단위 %p. 주황 막대는 공시로 확인된 과징금에서 충당부채 환입을 뺀 값이고, 점선은 KT 별도 영업이익 감소 전부를 해킹 탓으로 볼 때의 상한입니다.</p>
+<div class="two">
+<div class="cd" id="c-roe"><h3>ROE</h3><div class="ch" data-draw="wf" data-m="ROE" data-source="bridge"></div></div>
+<div class="cd" id="c-roi"><h3>ROI</h3><div class="ch" data-draw="wf" data-m="ROI" data-source="bridge"></div></div>
+</div>
+<p class="mu" style="margin-top:12px">과징금은 영업외비용이라 ROE에만 잡힙니다. 그래서 ROI에는 확인된 해킹 비용이 없고 환입만 있어 주황 막대가 오히려 플러스이며, 비중은 <span data-draw="num" data-source="facts" data-field="roi_lo" data-row="0">—</span>~<span data-draw="num" data-source="facts" data-field="roi_hi" data-row="0">—</span>%입니다.</p>
+</section>
+
+<section>
+<h2 id="h-oi">분양이익을 빼면 그룹사 개선이 통신 본업 부진을 메웠습니다</h2>
+<p>1~3분기 누적 연결 영업이익은 <b data-draw="num" data-source="facts" data-field="o25" data-row="0">—</b>억원에서 <b data-draw="num" data-source="facts" data-field="o26" data-row="0">—</b>억원으로 줄었습니다. 해킹의 영향은 KT 별도 실적에 나타납니다.</p>
+<div class="cd" id="c-oi"><h3>2026년 분기별 영업이익 증감 (전년 동기 대비, 억원)</h3>
+<div class="lg"><span><i style="background:var(--l0)"></i>분양이익 소멸</span><span><i style="background:var(--l1)"></i>KT 별도 (통신 본업)</span><span><i style="background:var(--l2)"></i>그 외 그룹사·조정</span></div>
+<div class="ch" data-draw="oi" data-source="oi_yoy"></div>
+<p class="mu">분양이익 분기 배분은 추정입니다. 연간 약 6,000억원(회사 발표)에서 2분기 약 3,900억원(언론), 3분기 약 500억원을 빼고 나머지를 1분기에 넣었습니다.</p></div>
+</section>
+
+<section>
+<h2 id="h-hack">해킹은 하락폭보다 수익성 수준에 더 크게 작용했습니다</h2>
+<p>2025년 4분기에 쌓은 1,994억원은 비교 시점 양쪽에 모두 들어 있어 하락폭에는 나타나지 않습니다. 이 비용까지 더하면 해킹은 현재 ROE를 약 <b data-draw="num" data-source="facts" data-field="level_min" data-row="0">—</b>~<b data-draw="num" data-source="facts" data-field="level" data-row="0">—</b>%p 낮추고 있으며, 해킹이 없었다면 ROE는 약 <b data-draw="num" data-source="facts" data-field="clean_min" data-row="0">—</b>~<b data-draw="num" data-source="facts" data-field="clean" data-row="0">—</b>%였을 것으로 추정됩니다. 뒤의 값은 무선 매출 감소까지 해킹 탓으로 본 경우입니다.</p>
+<div class="sc"><table id="t-hack" data-source="hack_items" data-row-key="item"><thead><tr><th data-field="item">항목</th><th data-field="timing">시점</th><th class="n" data-field="amount">세전 영향(억원)</th><th data-field="in_change">ROE 하락에 반영</th><th data-field="basis">근거</th><th data-field="source">출처</th></tr></thead><tbody data-draw="items"></tbody></table></div>
+</section>
+
+<section>
+<h2 id="h-risk">아직 숫자에 없는 보안 리스크</h2>
+<ul>
+<li>개인정보위는 과징금과 별도로 조사 방해 혐의로 KT를 고발했습니다. 추가 제재나 소송 비용은 이 분석에 없습니다.</li>
+<li>위약금 면제 기간에 떠난 가입자의 매출 손실은 이후 분기에도 이어집니다.</li>
+<li>KT는 정보보안에 5년간 1조원을 투자하겠다고 밝혔습니다. 비용과 투하자본을 함께 늘려 ROI에 부담이 됩니다.</li>
+<li>반대로 다음 분기에는 부진했던 2025년 4분기가 합산에서 빠지므로, 새 악재가 없다면 ROE는 반등하기 쉽습니다.</li>
+</ul>
+<details id="method"><summary>계산 가정과 한계</summary>
+<ul>
+<li>분기 재무 수치는 저장소의 DART 연결 시계열입니다. 순이익은 모두 DART 정기보고서로 확인했습니다.</li>
+<li>2026년 12월 28일 수정: 해킹의 몫 아래쪽을 ROE 15%에서 3%로, ROI 7%에서 0%로 낮췄습니다. 해킹 탓인지 추정뿐인 무선 매출 감소를 아래쪽에서 뺐기 때문입니다. 위쪽과 결론은 그대로입니다.</li>
+<li>ROE는 비지배지분을 포함한 전체 자본 기준입니다. 회사는 지배주주 기준으로 2025년 일회성 제외 ROE를 8.3%로 제시했고, 언론 보도 기준 ROE는 9.4%입니다.</li>
+<li>세율은 26.4%로 가정했고 과징금은 세금 공제가 안 된다고 보았습니다. 분양이익에 세금이 붙지 않았다면 ROE 기여는 -2.18%p가 아니라 -2.96%p로 커지고, 그만큼 ‘그 외’가 플러스가 됩니다.</li>
+<li>KT는 해킹의 분기별 손익 영향을 따로 공개하지 않았습니다. 무선 매출 감소는 위쪽 값에만 반영되며, 줄어든 매출을 그대로 이익 감소로 보았습니다. 1분기 무선 영향은 금액을 확인하지 못해 뺐습니다.</li>
+<li>상한은 별도 영업이익 감소 2,076억원 전부를 해킹으로 본 값입니다. 실제로는 대형 구축사업 종료, AX 사업 비용, 임금 협상 영향이 섞여 있습니다.</li>
+<li>4분기 충당부채, 과징금, 환입, 별도 영업이익은 DART 원문과 대조했습니다. 분양이익 6,000억원과 무선 매출은 SEC·KT IR·언론 자료의 검색 결과로만 확인했습니다.</li>
+</ul></details>
+</section>
+</div>
+<script>
+const f0=d3.format(','),f2=d3.format('.2f'),S='http://www.w3.org/2000/svg';
+const C=dash.colors;
+document.querySelectorAll('.k').forEach(e=>{e.style.setProperty('--l0',C[0]);e.style.setProperty('--l1',C[1]);e.style.setProperty('--l2',C[2])});
+dash.draw('num',el=>{const g=dash.data('facts');if(g.status!=='ok'){el.textContent='—';return}
+ const k=el.dataset.field,v=+g.data[0][k];el.textContent=/share|_lo$|_hi$|^o2/.test(k)&&k!=='hack_pp_hi'?f0(v):f2(v).replace('−','-')});
+function start(el,id,h,label){const g=dash.data(id);el.replaceChildren();
+ if(g.status!=='ok'){if(g.status==='error')el.textContent='데이터를 불러오지 못했습니다.';return null}
+ const w=el.clientWidth;const s=d3.select(el).append('svg').attr('height',h).attr('viewBox',`0 0 ${w} ${h}`).attr('role','img').attr('aria-label',label);
+ const t=d3.select(el).append('div').attr('class','tip').style('display','none');
+ const show=(ev,x)=>{t.text(x).style('display',null);const [a,b]=d3.pointer(ev,el),n=t.node();t.style('left',Math.max(0,Math.min(a+12,w-n.offsetWidth))+'px').style('top',Math.max(0,b-n.offsetHeight-10)+'px')};
+ return{w,s,rows:g.data,show,hide:()=>t.style('display','none')}}
+dash.draw('trend',el=>{const h=300,o=start(el,'trend',h,'ROE와 ROI 추이 선 그래프. 2025년 4분기 정점 이후 하락');if(!o)return;
+ const{w,s,rows}=o,x=d3.scalePoint(rows.map(r=>r.period),[44,w-52]),y=d3.scaleLinear([0,10],[h-30,16]);
+ [0,2,4,6,8,10].forEach(v=>{s.append('line').attr('x1',34).attr('x2',w).attr('y1',y(v)).attr('y2',y(v)).style('stroke','var(--cds-chart-grid)');s.append('text').attr('class','t').attr('x',26).attr('y',y(v)+4).attr('text-anchor','end').text(v)});
+ rows.filter((r,i)=>w>420||i%2===0).forEach(r=>s.append('text').attr('class','t').attr('x',x(r.period)).attr('y',h-8).attr('text-anchor','middle').text(r.period));
+ [['roe','ROE',0],['roi','ROI',2]].forEach(([k,n,c])=>{s.append('path').attr('d',d3.line(r=>x(r.period),r=>y(+r[k]))(rows)).style('fill','none').style('stroke',C[c]).style('stroke-width',2);
+  s.append('g').selectAll('circle').data(rows).join('circle').attr('cx',r=>x(r.period)).attr('cy',r=>y(+r[k])).attr('r',4.5).style('fill',C[c]).style('stroke','var(--color-panel)').style('stroke-width',2);
+  const e=rows.at(-1);s.append('text').attr('x',x(e.period)+10).attr('y',y(+e[k])+4).text(n).style('font-weight',600);
+  [rows[3],e].forEach(r=>s.append('text').attr('x',x(r.period)).attr('y',y(+r[k])-11).attr('text-anchor','middle').text(f2(+r[k])+'%'))});
+ const st=x.step();s.append('g').selectAll('rect').data(rows).join('rect').attr('x',r=>x(r.period)-st/2).attr('width',st).attr('y',0).attr('height',h).style('fill','transparent').on('pointermove',(ev,r)=>o.show(ev,`${r.period}\nROE ${f2(+r.roe)}% · ROI ${f2(+r.roi)}%\n분기 순이익 ${f0(r.net_income_eok)}억원\n분기 영업이익 ${f0(r.operating_income_eok)}억원`)).on('pointerleave',o.hide)});
+dash.draw('wf',el=>{const m=el.dataset.m,o=start(el,'bridge',290,m+' 하락 요인 분해 폭포 차트');if(!o)return;
+ const{w,s}=o,rows=o.rows.filter(r=>r.metric===m),L=142,x=d3.scaleLinear([0,rows[0].value],[L,w-52]);let c=0;
+ rows.forEach((r,i)=>{const v=+r.value,y=i*47+10,T=r.kind==='total',a=T?0:c,b=T?v:c+v,l=Math.min(a,b),q=Math.max(a,b);c=b;
+  s.append('text').attr('x',0).attr('y',y+16).text(r.step).style('font-weight',T||r.kind==='hack'?600:400);
+  s.append('rect').attr('x',x(l)).attr('width',Math.max(2,x(q)-x(l))).attr('y',y).attr('height',22).attr('rx',3).style('fill',T?'var(--cds-chart-muted)':r.kind==='hack'?C[1]:C[0]);
+  let lx=x(q)+8;
+  if(r.kind==='hack'){const u=x(a+ +r.max_value);s.append('rect').attr('x',u).attr('width',x(l)-u).attr('y',y+1).attr('height',20).style('fill','none').style('stroke',C[1]).style('stroke-width',1.5).style('stroke-dasharray','4 3');
+   s.append('text').attr('class','t').attr('x',u-6).attr('y',y+16).attr('text-anchor','end').text('상한 '+f2(+r.max_value).replace('−','-'))}
+  s.append('text').attr('x',lx).attr('y',y+16).text(T?f2(v)+'%':(v>0?'+':'')+f2(v).replace('−','-'));
+  if(i<5)s.append('line').attr('x1',x(c)).attr('x2',x(c)).attr('y1',y+22).attr('y2',y+47).style('stroke','var(--cds-chart-axis)');
+  s.append('rect').attr('x',0).attr('width',w).attr('y',y-10).attr('height',46).style('fill','transparent').on('pointermove',ev=>o.show(ev,`${r.step}\n${f2(v).replace('−','-')}${T?'%':'%p'}${r.kind==='hack'?`\n상한 ${f2(+r.max_value).replace('−','-')}%p`:''}`)).on('pointerleave',o.hide)})});
+dash.draw('oi',el=>{const h=320,o=start(el,'oi_yoy',h,'분기별 영업이익 증감 요인 막대 그래프');if(!o)return;
+ const{w,s,rows}=o,K=[['ncp','분양이익 소멸'],['separate','KT 별도'],['group','그 외 그룹사·조정']],x=d3.scaleBand(rows.map(r=>r.quarter),[50,w]).padding(.2),y=d3.scaleLinear([-4500,1500],[h-10,30]),bw=Math.min(44,x.bandwidth()/3-4);
+ [-4000,-3000,-2000,-1000,0,1000].forEach(v=>{s.append('line').attr('x1',50).attr('x2',w).attr('y1',y(v)).attr('y2',y(v)).style('stroke',v?'var(--cds-chart-grid)':'var(--cds-chart-axis)');s.append('text').attr('class','t').attr('x',44).attr('y',y(v)+4).attr('text-anchor','end').text(f0(v).replace('−','-'))});
+ rows.forEach(r=>{const cx=x(r.quarter)+x.bandwidth()/2;s.append('text').attr('x',cx).attr('y',14).attr('text-anchor','middle').text(r.quarter).style('font-weight',600);
+  K.forEach(([k,n],i)=>{const v=+r[k],bx=cx+(i-1.5)*(bw+4)+2;s.append('rect').attr('x',bx).attr('width',bw).attr('y',Math.min(y(0),y(v))).attr('height',Math.abs(y(v)-y(0))).attr('rx',3).style('fill',C[i]);
+   s.append('text').attr('x',bx+bw/2).attr('y',v<0?y(v)+15:y(v)-6).attr('text-anchor','middle').text(f0(v).replace('−','-')).style('font-size',w<480?'11px':null);
+   s.append('rect').attr('x',bx-2).attr('width',bw+4).attr('y',20).attr('height',h-20).style('fill','transparent').on('pointermove',ev=>o.show(ev,`${r.quarter} ${n}\n${f0(v).replace('−','-')}억원\n전체 증감 ${f0(r.total).replace('−','-')}억원`)).on('pointerleave',o.hide)})})});
+dash.draw('items',el=>{const g=dash.data('hack_items');el.replaceChildren();if(g.status!=='ok')return;
+ g.data.forEach(r=>{const tr=el.insertRow();['item','timing','amount','in_change','basis','source'].forEach(k=>{const td=tr.insertCell();
+  if(k==='amount'){td.className='n';td.textContent=f0(r[k]).replace('−','-')}
+  else if(k==='source'&&/^https:\/\//.test(r.url)){const a=document.createElement('a');a.href=r.url;a.target='_blank';a.rel='noopener';a.textContent=r[k];td.append(a)}
+  else td.textContent=r[k]})})});
+</script>
