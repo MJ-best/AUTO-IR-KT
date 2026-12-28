@@ -101,20 +101,20 @@
             {
               "issue_id": "lgu-hellovision-2024",
               "title": "LG헬로비전 자산손상",
-              "low_pp": 0.0,
-              "high_pp": 0.0,
+              "low_pp": 1.307,
+              "high_pp": 1.307,
               "low_share_pct": null,
               "high_share_pct": null,
               "high_method": "bottom_up",
-              "claims_used": [],
-              "claims_unknown": [
+              "claims_used": [
                 "lgu-hellovision-loss"
-              ]
+              ],
+              "claims_unknown": []
             }
           ],
           "residual_pp": [
-            3.3526,
-            3.3526
+            2.0456,
+            2.0456
           ],
           "unexplained": true
         },

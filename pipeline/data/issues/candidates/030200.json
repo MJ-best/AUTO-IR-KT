@@ -475,7 +475,7 @@
     },
     {
       "candidate_id": "030200-security_incident-provision_expense-2025Q4-199448",
-      "status": "upgrade",
+      "status": "registered",
       "registered_claim_id": "kt-breach-provision",
       "type": "security_incident",
       "issue_id": "kt-breach-2025",

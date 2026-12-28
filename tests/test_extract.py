@@ -108,9 +108,10 @@ class Review(unittest.TestCase):
         self.assertIsNone(check_citation(doc["claims"][0], None))
 
     def test_accept_fills_unknown_amount(self):
-        doc = {"issues": [{"issue_id": "i"}], "claims": [{"claim_id": "old", "issue_id": "i", "account": "non_operating_expense", "amount_krw_m": None, "recognized_period": "2024Q4"}]}
+        doc = {"issues": [{"issue_id": "i"}], "claims": [{"claim_id": "old", "issue_id": "i", "account": "non_operating_expense", "amount_krw_m": None, "recognized_period": "2024Q4", "citation": {"source_title": "기사"}}]}
         self.assertEqual(accept(doc, self.CAND), "old")
         self.assertEqual((len(doc["claims"]), doc["claims"][0]["amount_krw_m"]), (1, -500))
+        self.assertEqual(doc["claims"][0]["supporting_sources"], [{"source_title": "기사"}])
 
 
 class ThreeTelcos(unittest.TestCase):

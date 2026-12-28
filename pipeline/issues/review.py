@@ -29,6 +29,9 @@ def accept(doc: Dict[str, Any], cand: Dict[str, Any]) -> str:
     old = next((c for c in doc["claims"] if c["claim_id"] == cand["registered_claim_id"]
                 or (c["issue_id"] == cand["issue_id"] and c["account"] == cand["account"] and c.get("amount_krw_m") is None and c["recognized_period"] == span)), None)
     if old:
+        # 공시 행에는 금액만 있고 용도가 없을 때가 많다. 사안과 이어 준 기존 출처를 함께 남긴다
+        if old.get("citation"):
+            old.setdefault("supporting_sources", []).append(old["citation"])
         old.update(amount_krw_m=cand["amount_krw_m"], recognized_period=span, amount_certainty=cand["amount_certainty"], citation=cit)
         return old["claim_id"]
     doc["claims"].append({

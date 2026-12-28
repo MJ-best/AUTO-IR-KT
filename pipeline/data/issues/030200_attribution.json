@@ -207,12 +207,6 @@
   "ledger_conflicts": [],
   "claim_flags": [
     {
-      "claim_id": "kt-breach-provision",
-      "gate": "citation",
-      "level": "review",
-      "reason": "원문 미대조"
-    },
-    {
       "claim_id": "kt-breach-wireless-2q",
       "gate": "citation",
       "level": "review",

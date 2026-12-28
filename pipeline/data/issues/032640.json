@@ -90,17 +90,29 @@
       "claim_id": "lgu-hellovision-loss",
       "issue_id": "lgu-hellovision-2024",
       "account": "non_operating_expense",
-      "amount_krw_m": null,
+      "amount_krw_m": -164591,
       "recognized_period": "2024Q4",
       "tax_deductible": true,
       "recurrence": "one_off",
-      "amount_certainty": "unknown",
+      "amount_certainty": "disclosed",
       "attribution_certainty": "direct",
       "citation": {
-        "source_title": "테크M 2025년 실적",
-        "source_url": "https://www.techm.kr/news/articleView.html?idxno=149119",
-        "quote": null
-      }
+        "source_type": "filing",
+        "rcept_no": "20260313000442",
+        "quote": "유무형자산손상차손 등 24,597 176,134 24,946",
+        "quote_unit": "백만원",
+        "cumulative_krw_m": 176134,
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000442",
+        "verified_quote": "유무형자산손상차손 등 24,597 176,134 24,946",
+        "verified_at": "2026-12-28"
+      },
+      "supporting_sources": [
+        {
+          "source_title": "테크M 2025년 실적",
+          "source_url": "https://www.techm.kr/news/articleView.html?idxno=149119",
+          "quote": null
+        }
+      ]
     }
   ]
 }

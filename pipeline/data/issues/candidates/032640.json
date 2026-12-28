@@ -5,8 +5,8 @@
   "claims": [
     {
       "candidate_id": "032640-impairment-non_operating_expense-2024Q4-164591",
-      "status": "pending",
-      "registered_claim_id": null,
+      "status": "registered",
+      "registered_claim_id": "lgu-hellovision-loss",
       "type": "impairment",
       "issue_id": "lgu-hellovision-2024",
       "account": "non_operating_expense",

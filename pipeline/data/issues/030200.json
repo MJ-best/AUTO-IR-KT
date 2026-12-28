@@ -80,18 +80,30 @@
       "claim_id": "kt-breach-provision",
       "issue_id": "kt-breach-2025",
       "account": "provision_expense",
-      "amount_krw_m": -200000,
+      "amount_krw_m": -199448,
       "recognized_period": "2025Q4",
       "tax_deductible": true,
       "recurrence": "one_off",
-      "amount_certainty": "company_statement",
+      "amount_certainty": "disclosed",
       "attribution_certainty": "direct",
       "decision_id": "kt-waiver",
       "citation": {
-        "source_title": "KT 밸류업 계획(6-K)",
-        "source_url": "https://www.sec.gov/Archives/edgar/data/892450/000162828026055924/a2026ktcorporatevalueupp.htm",
-        "quote": null
-      }
+        "source_type": "filing",
+        "rcept_no": "20260323001553",
+        "quote": "전입 및 대체 1,255 311 215,950 217,516",
+        "quote_unit": "백만원",
+        "cumulative_krw_m": 215950,
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001553",
+        "verified_quote": "전입 및 대체 1,255 311 215,950 217,516",
+        "verified_at": "2026-12-28"
+      },
+      "supporting_sources": [
+        {
+          "source_title": "KT 밸류업 계획(6-K)",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/892450/000162828026055924/a2026ktcorporatevalueupp.htm",
+          "quote": null
+        }
+      ]
     },
     {
       "claim_id": "kt-breach-fine",
