@@ -236,6 +236,7 @@ tests/fixtures/telco_2025/   # 3사 회귀 사례
 python3 -m pipeline.issues.extract                   # 공시에서 후보 추출
 python3 -m pipeline.issues.review 030200             # 후보 확인, --accept / --reject
 python3 -m pipeline.issues.run                       # 3사 영향 계산
+python3 -m pipeline.issues.dashboard                 # KT IR 이슈 영향 대시보드 데이터 (화면: analysis/ir_dashboard.html)
 python3 -m pipeline.issues.check_sources             # 인용문을 DART 원문과 대조
 python3 -m unittest discover -s tests -t .           # 회귀 테스트
 python3 -m pipeline.fetch_timeseries --latest 2026Q3 # DART 수집 (DART_API_KEY 필요)

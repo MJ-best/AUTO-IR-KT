@@ -49,6 +49,23 @@ def claim_delta(claim: Dict[str, Any], effect: str, metric: str, base: str, targ
     return claim["amount_krw_m"] * (1 - rate) * (int(b) - int(a))
 
 
+def level(series: Dict[str, Any], doc: Dict[str, Any], issue_id: str, metric: str, period: str) -> tuple:
+    """그 시점의 지표가 사안 때문에 얼마나 높거나 낮은가(%p). (확인된 하한, 상한). 규칙은 attribute와 같고, 분기 배분을 모르는 항목은 뺀다."""
+    kind = next(i["type"] for i in doc["issues"] if i["issue_id"] == issue_id)
+    low = high = 0.0
+    for c in active(doc["claims"]):
+        eff = effect_of(kind, c["account"])
+        if (c["issue_id"] != issue_id or c["amount_krw_m"] is None or not in_window(c, period)
+                or eff not in ("operating", "non_operating") or (metric == "ROI" and eff != "operating")):
+            continue
+        d = c["amount_krw_m"] * (1 - (metrics.TAX_RATE if metric == "ROI" or c["tax_deductible"] else 0.0))
+        sure = c["amount_certainty"] in CONFIRMED
+        low += d if d > 0 or (sure and c["attribution_certainty"] == "direct") else 0.0
+        high += d if d < 0 or sure else 0.0
+    den = metrics.compute(series, period)[metric]["denominator"]
+    return low / den * 100, high / den * 100
+
+
 def attribute(series: Dict[str, Any], doc: Dict[str, Any], base: str, target: str) -> Dict[str, Any]:
     mb, mt = metrics.compute(series, base), metrics.compute(series, target)
     issues = {i["issue_id"]: i for i in doc["issues"]}
