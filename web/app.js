@@ -268,7 +268,8 @@ async function loadCompany(stockCode) {
     document.getElementById("singleCompanyMain").style.display = "none";
     document.getElementById("singleNav").style.display = "none";
     document.getElementById("peerCompareMain").style.display = "flex";
-    await renderPeerCompare();
+    Impact.hideBar();
+    await Promise.all([renderPeerCompare(), Impact.peers(["030200", "017670", "032640"])]);
     return;
   }
 
@@ -286,6 +287,8 @@ async function loadCompany(stockCode) {
     const resp = await fetch(`${DATA_FILES[stockCode]}?t=${Date.now()}`);
     peerCache[stockCode] = await resp.json();
   }
+  await Impact.load(stockCode);
+  if (stockCode !== currentStock) return; // 읽는 동안 다른 회사를 눌렀다
   currentDoc = peerCache[stockCode];
   renderAll();
 }
@@ -535,6 +538,7 @@ function renderAll() {
   renderL25(d);
   renderL3(d);
   renderL4(d);
+  Impact.render();
 }
 
 function renderTimeseries(d) {
@@ -1394,16 +1398,19 @@ function renderL1(d) {
       <div class="kpi-label">${termBadge("op_income", "3Q 영업이익")}</div>
       <div class="kpi-value" style="color:var(--blue)">${fmtEok(inc.operating_income_3m)}</div>
       <div class="kpi-sub">누적 ${fmtEok(inc.operating_income_ytd)}</div>
+      ${Impact.why("oi")}
     </div>
     <div class="kpi-card">
       <div class="kpi-label">${termBadge("opm", "영업이익률 (OPM)")}</div>
       <div class="kpi-value">${inc.operating_margin_3m_pct ?? "-"}%</div>
       <div class="kpi-sub">${termBadge("net_income", "분기순이익")} ${fmtEok(inc.net_income_3m)}</div>
+      ${Impact.why("ni", "순이익은 왜 변했나")}
     </div>
     <div class="kpi-card">
       <div class="kpi-label">${termBadge("assets", "자산총계")} / ${termBadge("equity", "자본총계")}</div>
       <div class="kpi-value">${fmtEok(bs.total_assets)}</div>
-      <div class="kpi-sub">자본 ${fmtEok(bs.total_equity)} · ${termBadge("roe", "ROE")} ${d.L1_financials?.dupont_roe?.roe_annualized_pct ?? "-"}%</div>
+      <div class="kpi-sub">자본 ${fmtEok(bs.total_equity)} · ${termBadge("roe", "ROE")} ${Impact.latest() ? `${Impact.latest().roe.toFixed(2)}% (최근 4개 분기)` : `${d.L1_financials?.dupont_roe?.roe_annualized_pct ?? "-"}%`}</div>
+      ${Impact.why("ROE", "ROE는 왜 변했나")}
     </div>
   `;
 
@@ -1490,6 +1497,7 @@ function renderL2(d) {
               <strong>${fmtEok(s.operating_income_3m)}</strong> ${fmtYoY(s.operating_income_3m_yoy_pct)}
             </div>
           </div>
+          <div class="im-strip">${Impact.segmentChips(s.name)}</div>
         </div>
       `;
     })
