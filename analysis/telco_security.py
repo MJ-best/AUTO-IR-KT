@@ -30,8 +30,8 @@ for c, code in CODE.items():
 for t in trend: print(t)
 
 # 확인된 보안 비용. op=영업이익 영향(세전), fine=과징금(영업외)
-SEC = {("SKT", "2025Q4"): (454.143 + 211.998, 134.8), ("KT", "2025Q4"): (200.0, 0.0), ("LGU+", "2025Q4"): (0, 0),
-       ("SKT", "2026Q3"): (0, 0), ("KT", "2026Q3"): (200.0 + 32.1 + 66.8 - 50.3, 54.0), ("LGU+", "2026Q3"): (0, 0)}
+SEC = {("SKT", "2025Q4"): (454.143 + 211.998, 134.8), ("KT", "2025Q4"): (199.448, 0.0), ("LGU+", "2025Q4"): (0, 0),
+       ("SKT", "2026Q3"): (0, 0), ("KT", "2026Q3"): (199.448 + 32.1 + 66.8 - 50.501, 53.979), ("LGU+", "2026Q3"): (0, 0)}
 drag = []
 for (c, p), (op, fine) in SEC.items():
     v = R[c][p]
@@ -56,16 +56,16 @@ for v in verdict: print(v)
 lo, hi = 32 * T / R["LGU+"]["2026Q3"]["e"] * 100, 105.5 * T / R["LGU+"]["2026Q3"]["e"] * 100
 facts = dict(skt_share=sr, skt_roi_share=si, skt_a=r2(R["SKT"]["2025Q1"]["roe"]), skt_low=r2(min(v["roe"] for v in R["SKT"].values())),
              skt_now=r2(R["SKT"]["2026Q3"]["roe"]), skt_ex=sd["roe_ex"], lgu_a=r2(R["LGU+"]["2025Q1"]["roe"]), lgu_b=r2(R["LGU+"]["2026Q3"]["roe"]),
-             lgu_lo=r2(lo), lgu_hi=r2(hi), skt_total=round((454.143 + 211.998 + 134.8) * 10), kt_total=round((200 + 98.9 + 54 - 50.3) * 10))
+             lgu_lo=r2(lo), lgu_hi=r2(hi), lgu_hv=r2(164.591 * T / R["LGU+"]["2026Q3"]["e"] * 100), skt_total=round((454.143 + 211.998 + 134.8) * 10), kt_total=round((199.448 + 98.9 + 53.979 - 50.501) * 10))
 print(facts)
 items = [dict(id=str(n), company=c, item=i, amount=a, status=st, source=so, url=u) for n, (c, i, a, st, so, u) in enumerate([
     ("SKT", "요금 감면·위약금 면제로 줄어든 무선매출(2025년)", -4541, "공시", "SKT 사업보고서", "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000532"),
     ("SKT", "유심 교체 등 대응 비용(2025년)", -2120, "공시", "SKT 사업보고서", "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000532"),
     ("SKT", "개인정보위 과징금(2025년 3분기)", -1348, "공시, 소송 중", "SKT 사업보고서", "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000532"),
-    ("KT", "유심 교체·고객 보답 비용(2025년 4분기)", -2000, "회사 발표, 약", "KT 6-K", "https://www.sec.gov/Archives/edgar/data/892450/000162828026055924/a2026ktcorporatevalueupp.htm"),
+    ("KT", "유심 교체·고객 보답 비용(2025년 4분기)", -1994, "공시, 용도는 회사 발표", "KT 사업보고서", "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001553"),
     ("KT", "무선 매출 감소(2026년 2·3분기)", -989, "해킹 때문인지는 추정", "KT 3Q26 실적자료", "https://corp.kt.com/attach/record/2026/3Q26_KT_ER_PT_KOR_FIN.pdf"),
     ("KT", "개인정보위 과징금(2026년 2분기)", -540, "공시", "KT 반기보고서", "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260814003463"),
-    ("KT", "충당부채 환입(2026년 3분기)", 505, "공시, 해킹 관련인지는 추정", "KT 3분기보고서", "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001593"),
+    ("KT", "충당부채 환입(2026년 1~3분기)", 505, "공시, 해킹 관련인지는 추정", "KT 3분기보고서", "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001593"),
     ("LGU+", "과징금(2026년 7월 심의)", 0, "대상에서 제외, 수사 의뢰", "한국경제", "https://www.hankyung.com/article/202607305101g")])]
 out = HERE / "out3"; out.mkdir(exist_ok=True)
 META = [{"label": "telco_security.py", "type": "code", "lang": "python", "value": Path(__file__).read_text()}]
