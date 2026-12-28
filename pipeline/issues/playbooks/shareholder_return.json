@@ -1,0 +1,18 @@
+{
+  "type": "shareholder_return",
+  "name": "배당·자사주",
+  "channels": [
+    {
+      "account": "equity",
+      "effect": "balance_sheet",
+      "look_for": "자본 감소(이익은 불변)",
+      "expected": true
+    },
+    {
+      "account": "cash_outflow",
+      "effect": "balance_sheet",
+      "look_for": "재무활동 현금 유출",
+      "expected": false
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "type": "large_contract",
+  "name": "대형 수주·투자",
+  "channels": [
+    {
+      "account": "revenue",
+      "effect": "operating",
+      "look_for": "진행률 매출",
+      "expected": true
+    },
+    {
+      "account": "operating_expense",
+      "effect": "operating",
+      "look_for": "원가, 감가상각비",
+      "expected": false
+    },
+    {
+      "account": "capex",
+      "effect": "balance_sheet",
+      "look_for": "설비 투자",
+      "expected": false
+    }
+  ]
+}

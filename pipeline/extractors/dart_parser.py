@@ -31,6 +31,16 @@ def parse_int(val: str) -> Optional[int]:
         return None
 
 
+def find_by_account_id(rows: List[Dict[str, Any]], sj_divs: List[str], account_id: str, field: str) -> Optional[int]:
+    """계정명은 회사·보고서마다 달라(당기/반기/분기순이익, '(손실)') 표준 계정 ID로 찾는다."""
+    for r in rows:
+        if r.get("sj_div") in sj_divs and r.get("account_id") == account_id:
+            amt = parse_int(r.get(field, ""))
+            if amt is not None:
+                return amt
+    return None
+
+
 def parse_float(val: str) -> Optional[float]:
     if not val:
         return None
@@ -116,6 +126,9 @@ def build_l1_financials(cfs_rows: List[Dict[str, Any]]) -> Dict[str, Any]:
     op_3m = find_amt(["IS", "CIS"], ["영업이익"], "thstrm_amount")
     op_ytd = find_amt(["IS", "CIS"], ["영업이익"], "thstrm_add_amount")
     def find_exact_is(keywords: List[str], field: str = "thstrm_amount") -> Optional[int]:
+        by_id = find_by_account_id(cfs_rows, ["IS", "CIS"], "ifrs-full_ProfitLoss", field)
+        if by_id is not None:
+            return by_id
         for kw in keywords:
             for r in cfs_rows:
                 if r.get("sj_div") in ("IS", "CIS") and r.get("account_nm", "").strip() == kw:
@@ -124,8 +137,8 @@ def build_l1_financials(cfs_rows: List[Dict[str, Any]]) -> Dict[str, Any]:
                         return amt
         return find_amt(["IS", "CIS"], keywords, field)
 
-    ni_3m = find_exact_is(["당기순이익", "분기순이익"], "thstrm_amount")
-    ni_ytd = find_exact_is(["당기순이익", "분기순이익"], "thstrm_add_amount")
+    ni_3m = find_exact_is(["당기순이익", "분기순이익", "반기순이익"], "thstrm_amount")
+    ni_ytd = find_exact_is(["당기순이익", "분기순이익", "반기순이익"], "thstrm_add_amount")
     tax_3m = find_amt(["IS", "CIS"], ["법인세비용"], "thstrm_amount")
     fin_cost_3m = find_amt(["IS", "CIS"], ["금융비용"], "thstrm_amount")
 

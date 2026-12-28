@@ -1,0 +1,101 @@
+{
+  "stock_code": "032640",
+  "windows": [
+    {
+      "window_id": "full-range",
+      "base": "2025Q1",
+      "target": "2026Q3",
+      "focus_issue_id": "lgu-breach-2025"
+    }
+  ],
+  "issues": [
+    {
+      "issue_id": "lgu-breach-2025",
+      "type": "security_incident",
+      "title": "서버 침해 의혹·유심 교체",
+      "status": "ongoing",
+      "occurred_period": "2025Q3",
+      "disclosed_at": null
+    },
+    {
+      "issue_id": "lgu-restructure-2025",
+      "type": "restructuring",
+      "title": "희망퇴직",
+      "status": "closed",
+      "occurred_period": "2025Q3",
+      "disclosed_at": null
+    },
+    {
+      "issue_id": "lgu-hellovision-2024",
+      "type": "impairment",
+      "title": "LG헬로비전 자산손상",
+      "status": "closed",
+      "occurred_period": "2024Q4",
+      "disclosed_at": null
+    }
+  ],
+  "decisions": [
+    {
+      "decision_id": "lgu-usim",
+      "issue_id": "lgu-breach-2025",
+      "body": "management",
+      "title": "전 고객 유심 무상 교체",
+      "decided_at": "2026-04",
+      "planned_amount_krw_m": null
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "lgu-breach-usim",
+      "issue_id": "lgu-breach-2025",
+      "account": "operating_expense",
+      "amount_krw_m": null,
+      "recognized_period": [
+        "2026Q2",
+        "2026Q3"
+      ],
+      "tax_deductible": true,
+      "recurrence": "one_off",
+      "amount_certainty": "unknown",
+      "attribution_certainty": "direct",
+      "decision_id": "lgu-usim",
+      "citation": {
+        "source_title": "아이뉴스24(추정 보도만 있음)",
+        "source_url": "https://inews24.com/view/1959158",
+        "quote": null
+      }
+    },
+    {
+      "claim_id": "lgu-restructure-cost",
+      "issue_id": "lgu-restructure-2025",
+      "account": "operating_expense",
+      "amount_krw_m": -150000,
+      "recognized_period": "2025Q3",
+      "tax_deductible": true,
+      "recurrence": "one_off",
+      "amount_certainty": "company_statement",
+      "attribution_certainty": "direct",
+      "citation": {
+        "source_title": "비즈니스포스트 3Q25 실적",
+        "source_url": "https://www.businesspost.co.kr/BP?command=article_view&num=418577",
+        "quote": null
+      }
+    },
+    {
+      "claim_id": "lgu-hellovision-loss",
+      "issue_id": "lgu-hellovision-2024",
+      "account": "non_operating_expense",
+      "amount_krw_m": null,
+      "recognized_period": "2024Q4",
+      "tax_deductible": true,
+      "recurrence": "one_off",
+      "amount_certainty": "unknown",
+      "attribution_certainty": "direct",
+      "citation": {
+        "source_title": "테크M 2025년 실적",
+        "source_url": "https://www.techm.kr/news/articleView.html?idxno=149119",
+        "quote": null
+      }
+    }
+  ]
+}

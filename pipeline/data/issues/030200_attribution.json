@@ -1,0 +1,226 @@
+{
+  "stock_code": "030200",
+  "publish_status": "needs_review",
+  "trend": [
+    {
+      "period": "2025Q1",
+      "ROE": 3.2222,
+      "ROI": 2.4737
+    },
+    {
+      "period": "2025Q2",
+      "ROE": 4.8402,
+      "ROI": 3.7576
+    },
+    {
+      "period": "2025Q3",
+      "ROE": 5.0661,
+      "ROI": 3.9198
+    },
+    {
+      "period": "2025Q4",
+      "ROE": 9.4397,
+      "ROI": 6.0088
+    },
+    {
+      "period": "2026Q1",
+      "ROE": 8.2941,
+      "ROI": 5.4026
+    },
+    {
+      "period": "2026Q2",
+      "ROE": 6.8794,
+      "ROI": 4.4031
+    },
+    {
+      "period": "2026Q3",
+      "ROE": 6.5544,
+      "ROI": 4.3748
+    }
+  ],
+  "windows": [
+    {
+      "base": "2025Q4",
+      "target": "2026Q3",
+      "metrics": {
+        "ROE": {
+          "base": 9.4397,
+          "target": 6.5544,
+          "change": -2.8852,
+          "denominator_effect_pp": -0.3711,
+          "issues": [
+            {
+              "issue_id": "kt-breach-2025",
+              "title": "무단 소액결제·개인정보 유출",
+              "low_pp": -0.0837,
+              "high_pp": -1.0205,
+              "low_share_pct": 2.9019,
+              "high_share_pct": 35.3705,
+              "high_method": "top_down",
+              "claims_used": [
+                "kt-breach-fine",
+                "kt-breach-wireless-2q",
+                "kt-breach-wireless-3q",
+                "kt-breach-reversal"
+              ],
+              "claims_unknown": []
+            },
+            {
+              "issue_id": "kt-ncp-2025",
+              "title": "강북본부 부지 분양이익",
+              "low_pp": -2.1803,
+              "high_pp": -2.1803,
+              "low_share_pct": 75.567,
+              "high_share_pct": 75.567,
+              "high_method": "bottom_up",
+              "claims_used": [
+                "kt-ncp-gain"
+              ],
+              "claims_unknown": []
+            }
+          ],
+          "residual_pp": [
+            -0.2501,
+            0.6867
+          ],
+          "unexplained": false
+        },
+        "ROI": {
+          "base": 6.0088,
+          "target": 4.3748,
+          "change": -1.6341,
+          "denominator_effect_pp": -0.2128,
+          "issues": [
+            {
+              "issue_id": "kt-breach-2025",
+              "title": "무단 소액결제·개인정보 유출",
+              "low_pp": 0.1181,
+              "high_pp": -0.4871,
+              "low_share_pct": 0.0,
+              "high_share_pct": 29.808,
+              "high_method": "top_down",
+              "claims_used": [
+                "kt-breach-wireless-2q",
+                "kt-breach-wireless-3q",
+                "kt-breach-reversal"
+              ],
+              "claims_unknown": []
+            },
+            {
+              "issue_id": "kt-ncp-2025",
+              "title": "강북본부 부지 분양이익",
+              "low_pp": -1.4084,
+              "high_pp": -1.4084,
+              "low_share_pct": 86.1918,
+              "high_share_pct": 86.1918,
+              "high_method": "bottom_up",
+              "claims_used": [
+                "kt-ncp-gain"
+              ],
+              "claims_unknown": []
+            }
+          ],
+          "residual_pp": [
+            -0.1309,
+            0.4743
+          ],
+          "unexplained": false
+        }
+      },
+      "window_id": "peak-to-latest",
+      "focus_issue_id": "kt-breach-2025",
+      "verdict": {
+        "ROE": "부분적",
+        "ROI": "부분적"
+      },
+      "missing_channels": [
+        "operating_expense"
+      ]
+    }
+  ],
+  "ledger_checks": [
+    {
+      "metric": "net_income",
+      "periods": [
+        "2026Q1",
+        "2026Q2",
+        "2026Q3"
+      ],
+      "expected": 1236122,
+      "tolerance": 100,
+      "note": "공시 누적",
+      "actual": 1236122,
+      "ok": true
+    },
+    {
+      "metric": "operating_income",
+      "periods": [
+        "2026Q1",
+        "2026Q2",
+        "2026Q3"
+      ],
+      "expected": 1636317,
+      "tolerance": 100,
+      "note": "공시 누적",
+      "actual": 1636317,
+      "ok": true
+    },
+    {
+      "metric": "revenue",
+      "periods": [
+        "2026Q1",
+        "2026Q2",
+        "2026Q3"
+      ],
+      "expected": 20455818,
+      "tolerance": 100,
+      "note": "공시 누적",
+      "actual": 20455818,
+      "ok": true
+    }
+  ],
+  "ledger_conflicts": [],
+  "claim_flags": [
+    {
+      "claim_id": "kt-breach-provision",
+      "gate": "citation",
+      "level": "review",
+      "reason": "원문 미대조"
+    },
+    {
+      "claim_id": "kt-breach-fine",
+      "gate": "citation",
+      "level": "review",
+      "reason": "원문 미대조"
+    },
+    {
+      "claim_id": "kt-breach-wireless-2q",
+      "gate": "citation",
+      "level": "review",
+      "reason": "원문 미대조"
+    },
+    {
+      "claim_id": "kt-breach-wireless-3q",
+      "gate": "citation",
+      "level": "review",
+      "reason": "원문 미대조"
+    },
+    {
+      "claim_id": "kt-breach-reversal",
+      "gate": "citation",
+      "level": "review",
+      "reason": "원문 미대조"
+    },
+    {
+      "claim_id": "kt-ncp-gain",
+      "gate": "citation",
+      "level": "review",
+      "reason": "원문 미대조"
+    }
+  ],
+  "assumptions": {
+    "tax_rate": 0.264,
+    "roe": "LTM 순이익 / 기말 자본총계",
+    "roi": "LTM 세후 영업이익 / (자본총계 + 차입금)"
+  }
+}

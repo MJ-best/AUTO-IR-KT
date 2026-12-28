@@ -1,0 +1,18 @@
+{
+  "type": "restructuring",
+  "name": "희망퇴직·구조조정",
+  "channels": [
+    {
+      "account": "operating_expense",
+      "effect": "operating",
+      "look_for": "명예퇴직금, 일회성 인건비",
+      "expected": true
+    },
+    {
+      "account": "cost_saving",
+      "effect": "operating",
+      "look_for": "이후 인건비 절감",
+      "expected": true
+    }
+  ]
+}

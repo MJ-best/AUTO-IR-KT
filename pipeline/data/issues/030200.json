@@ -1,0 +1,183 @@
+{
+  "stock_code": "030200",
+  "windows": [
+    {
+      "window_id": "peak-to-latest",
+      "base": "2025Q4",
+      "target": "2026Q3",
+      "focus_issue_id": "kt-breach-2025"
+    }
+  ],
+  "issues": [
+    {
+      "issue_id": "kt-breach-2025",
+      "type": "security_incident",
+      "title": "무단 소액결제·개인정보 유출",
+      "status": "ongoing",
+      "occurred_period": "2025Q3",
+      "disclosed_at": "2025-09",
+      "top_down": {
+        "2025Q4..2026Q3": {
+          "operating_change_krw_m": -207500,
+          "basis": "KT 별도 영업이익 1~3분기 누적 감소 전부",
+          "source_url": "https://corp.kt.com/attach/record/2026/3Q26_KT_ER_PT_KOR_FIN.pdf"
+        }
+      }
+    },
+    {
+      "issue_id": "kt-ncp-2025",
+      "type": "asset_sale",
+      "title": "강북본부 부지 분양이익",
+      "status": "closed",
+      "occurred_period": "2025Q1",
+      "disclosed_at": null
+    }
+  ],
+  "decisions": [
+    {
+      "decision_id": "kt-waiver",
+      "issue_id": "kt-breach-2025",
+      "body": "management",
+      "title": "전 고객 해지 위약금 면제",
+      "decided_at": "2025-12",
+      "planned_amount_krw_m": null
+    },
+    {
+      "decision_id": "kt-pipc",
+      "issue_id": "kt-breach-2025",
+      "body": "regulator",
+      "title": "개인정보위 과징금 의결",
+      "decided_at": "2026-07-29",
+      "planned_amount_krw_m": 53979
+    },
+    {
+      "decision_id": "kt-security-capex",
+      "issue_id": "kt-breach-2025",
+      "body": "management",
+      "title": "정보보안 5년 투자 계획",
+      "decided_at": null,
+      "planned_amount_krw_m": 1000000
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "kt-breach-provision",
+      "issue_id": "kt-breach-2025",
+      "account": "provision_expense",
+      "amount_krw_m": -200000,
+      "recognized_period": "2025Q4",
+      "tax_deductible": true,
+      "recurrence": "one_off",
+      "amount_certainty": "company_statement",
+      "attribution_certainty": "direct",
+      "decision_id": "kt-waiver",
+      "citation": {
+        "source_title": "KT 밸류업 계획(6-K)",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/892450/000162828026055924/a2026ktcorporatevalueupp.htm",
+        "quote": null
+      }
+    },
+    {
+      "claim_id": "kt-breach-fine",
+      "issue_id": "kt-breach-2025",
+      "account": "non_operating_expense",
+      "amount_krw_m": -53979,
+      "recognized_period": "2026Q2",
+      "tax_deductible": false,
+      "recurrence": "one_off",
+      "amount_certainty": "disclosed",
+      "attribution_certainty": "direct",
+      "decision_id": "kt-pipc",
+      "citation": {
+        "source_title": "KT 2Q26 연결재무제표(6-K)",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/892450/000162828026060237/ktconsolidated_2606.htm",
+        "quote": null
+      }
+    },
+    {
+      "claim_id": "kt-breach-wireless-2q",
+      "issue_id": "kt-breach-2025",
+      "account": "revenue",
+      "amount_krw_m": -32100,
+      "recognized_period": "2026Q2",
+      "tax_deductible": true,
+      "recurrence": "recurring",
+      "amount_certainty": "estimated",
+      "attribution_certainty": "inferred",
+      "citation": {
+        "source_title": "디지털타임스, 매출 감소율에서 역산",
+        "source_url": "https://www.dt.co.kr/article/12077847",
+        "quote": null
+      }
+    },
+    {
+      "claim_id": "kt-breach-wireless-3q",
+      "issue_id": "kt-breach-2025",
+      "account": "revenue",
+      "amount_krw_m": -66800,
+      "recognized_period": "2026Q3",
+      "tax_deductible": true,
+      "recurrence": "recurring",
+      "amount_certainty": "company_statement",
+      "attribution_certainty": "inferred",
+      "citation": {
+        "source_title": "KT 3Q26 실적자료",
+        "source_url": "https://corp.kt.com/attach/record/2026/3Q26_KT_ER_PT_KOR_FIN.pdf",
+        "quote": null
+      }
+    },
+    {
+      "claim_id": "kt-breach-reversal",
+      "issue_id": "kt-breach-2025",
+      "account": "provision_reversal",
+      "amount_krw_m": 50300,
+      "recognized_period": "2026Q3",
+      "tax_deductible": true,
+      "recurrence": "one_off",
+      "amount_certainty": "press",
+      "attribution_certainty": "direct",
+      "citation": {
+        "source_title": "청년일보",
+        "source_url": "https://www.youthdaily.co.kr/news/article.html?no=231231",
+        "quote": null
+      }
+    },
+    {
+      "claim_id": "kt-breach-security-capex",
+      "issue_id": "kt-breach-2025",
+      "account": "capex",
+      "amount_krw_m": null,
+      "recognized_period": "2026Q3",
+      "tax_deductible": true,
+      "recurrence": "recurring",
+      "amount_certainty": "unknown",
+      "attribution_certainty": "direct",
+      "decision_id": "kt-security-capex",
+      "citation": {
+        "source_title": "보안 투자 집행액 미확인",
+        "source_url": null,
+        "quote": null
+      }
+    },
+    {
+      "claim_id": "kt-ncp-gain",
+      "issue_id": "kt-ncp-2025",
+      "account": "revenue",
+      "amount_krw_m": 600000,
+      "recognized_period": [
+        "2025Q1",
+        "2025Q2",
+        "2025Q3"
+      ],
+      "tax_deductible": true,
+      "recurrence": "one_off",
+      "amount_certainty": "company_statement",
+      "attribution_certainty": "direct",
+      "citation": {
+        "source_title": "KT 밸류업 계획(6-K)",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/892450/000162828026055924/a2026ktcorporatevalueupp.htm",
+        "quote": null
+      }
+    }
+  ]
+}

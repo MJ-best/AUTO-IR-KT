@@ -1,0 +1,123 @@
+{
+  "stock_code": "017670",
+  "windows": [
+    {
+      "window_id": "breach-fall",
+      "base": "2025Q1",
+      "target": "2025Q4",
+      "focus_issue_id": "skt-breach-2025"
+    }
+  ],
+  "issues": [
+    {
+      "issue_id": "skt-breach-2025",
+      "type": "security_incident",
+      "title": "유심 정보 유출",
+      "status": "litigation",
+      "occurred_period": "2025Q2",
+      "disclosed_at": "2025-04"
+    },
+    {
+      "issue_id": "skt-restructure-2025",
+      "type": "restructuring",
+      "title": "희망퇴직",
+      "status": "closed",
+      "occurred_period": "2025Q4",
+      "disclosed_at": null
+    }
+  ],
+  "decisions": [
+    {
+      "decision_id": "skt-package",
+      "issue_id": "skt-breach-2025",
+      "body": "management",
+      "title": "고객 감사 패키지·위약금 면제",
+      "decided_at": "2025-07",
+      "planned_amount_krw_m": 500000
+    },
+    {
+      "decision_id": "skt-pipc",
+      "issue_id": "skt-breach-2025",
+      "body": "regulator",
+      "title": "개인정보위 과징금 부과",
+      "decided_at": "2025-08",
+      "planned_amount_krw_m": 134791
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "skt-breach-revenue",
+      "issue_id": "skt-breach-2025",
+      "account": "revenue",
+      "amount_krw_m": -454143,
+      "recognized_period": [
+        "2025Q2",
+        "2025Q3",
+        "2025Q4"
+      ],
+      "tax_deductible": true,
+      "recurrence": "one_off",
+      "amount_certainty": "disclosed",
+      "attribution_certainty": "direct",
+      "decision_id": "skt-package",
+      "citation": {
+        "source_title": "SKT 2025 연결재무제표(6-K)",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1015650/000119312526160182/d103525d6k.htm",
+        "quote": null
+      }
+    },
+    {
+      "claim_id": "skt-breach-opex",
+      "issue_id": "skt-breach-2025",
+      "account": "operating_expense",
+      "amount_krw_m": -211998,
+      "recognized_period": [
+        "2025Q2",
+        "2025Q3",
+        "2025Q4"
+      ],
+      "tax_deductible": true,
+      "recurrence": "one_off",
+      "amount_certainty": "disclosed",
+      "attribution_certainty": "direct",
+      "citation": {
+        "source_title": "SKT 2025 연결재무제표(6-K)",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1015650/000119312526160182/d103525d6k.htm",
+        "quote": null
+      }
+    },
+    {
+      "claim_id": "skt-breach-fine",
+      "issue_id": "skt-breach-2025",
+      "account": "non_operating_expense",
+      "amount_krw_m": -134791,
+      "recognized_period": "2025Q3",
+      "tax_deductible": false,
+      "recurrence": "one_off",
+      "amount_certainty": "disclosed",
+      "attribution_certainty": "direct",
+      "decision_id": "skt-pipc",
+      "citation": {
+        "source_title": "SKT 2025 연결재무제표(6-K)",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1015650/000119312526160182/d103525d6k.htm",
+        "quote": null
+      }
+    },
+    {
+      "claim_id": "skt-restructure-cost",
+      "issue_id": "skt-restructure-2025",
+      "account": "operating_expense",
+      "amount_krw_m": -250000,
+      "recognized_period": "2025Q4",
+      "tax_deductible": true,
+      "recurrence": "one_off",
+      "amount_certainty": "estimated",
+      "attribution_certainty": "direct",
+      "citation": {
+        "source_title": "증권사 추정(검색 요약, 약 2,000억원 중반)",
+        "source_url": null,
+        "quote": null
+      }
+    }
+  ]
+}

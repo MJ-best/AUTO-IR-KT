@@ -1,0 +1,24 @@
+{
+  "type": "asset_sale",
+  "name": "부동산·자산 매각",
+  "channels": [
+    {
+      "account": "revenue",
+      "effect": "operating",
+      "look_for": "분양매출·분양이익",
+      "expected": false
+    },
+    {
+      "account": "non_operating_income",
+      "effect": "non_operating",
+      "look_for": "처분이익",
+      "expected": false
+    },
+    {
+      "account": "cash_inflow",
+      "effect": "balance_sheet",
+      "look_for": "매각 대금",
+      "expected": false
+    }
+  ]
+}

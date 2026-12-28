@@ -1,27 +1,36 @@
-"""Fetch 7-quarter (2025Q1 ~ 2026Q3) DART CFS timeseries and attach to *_2026Q3_e2e_enriched.json."""
+"""DART 분기 시계열 수집: 앱용 최근 7개 분기 + 전체 이력 원장(연결·별도, 접수번호별).
+
+실행: python3 -m pipeline.fetch_timeseries --latest 2026Q3 --quarters 12 [--refresh]
+"""
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from pipeline.adapters.dart import DartClient, load_env
-from pipeline.extractors.dart_parser import parse_int
+from pipeline.extractors.dart_parser import find_by_account_id, parse_int
+from pipeline.metrics import shift
 
 
-PERIOD_SPECS = [
-    ("2025Q1", "2025", "11013"),
-    ("2025Q2", "2025", "11012"),
-    ("2025Q3", "2025", "11014"),
-    ("2025FY", "2025", "11011"),  # Used to compute 2025Q4 = 2025FY - 2025Q3_YTD
-    ("2026Q1", "2026", "11013"),
-    ("2026Q2", "2026", "11012"),
-    ("2026Q3", "2026", "11014"),
-]
+REPRT = {"Q1": "11013", "Q2": "11012", "Q3": "11014", "FY": "11011"}
+APP_QUARTERS = 7  # 앱 화면(L1_timeseries)에 붙이는 분기 수. 전체 이력은 pipeline/data/ledger/에 둔다
+
+
+def period_specs(latest: str, quarters: int = 12) -> List[Tuple[str, str, str]]:
+    """latest까지 quarters개 분기를 만드는 데 필요한 보고서. 4분기는 연간 - 3분기 누적으로 구한다."""
+    labels: List[str] = []
+    for i in range(quarters - 1, -1, -1):
+        p = shift(latest, -i)
+        # 4분기에는 3분기 누적이, 분기 현금흐름에는 직전 누적이 필요하다
+        need = [f"{p[:4]}Q3", f"{p[:4]}FY"] if p.endswith("Q4") else ([shift(p, -1)] if p[-1] != "1" else []) + [p]
+        labels += [x for x in need if x not in labels]
+    return [(x, x[:4], REPRT[x[4:]]) for x in labels]
 
 
 def _extract_period_metrics(rows: List[Dict[str, Any]], is_annual: bool = False) -> Dict[str, Optional[int]]:
@@ -58,8 +67,17 @@ def _extract_period_metrics(rows: List[Dict[str, Any]], is_annual: bool = False)
     rev_ytd = rev_q if is_annual else find_exact_or_sub(["IS", "CIS"], ["영업수익", "매출액"], "thstrm_add_amount") or rev_q
     op_q = find_exact_or_sub(["IS", "CIS"], ["영업이익"], "thstrm_amount")
     op_ytd = op_q if is_annual else find_exact_or_sub(["IS", "CIS"], ["영업이익"], "thstrm_add_amount") or op_q
-    ni_q = find_exact_or_sub(["IS", "CIS"], ["당기순이익", "분기순이익"], "thstrm_amount", exact_only=True)
-    ni_ytd = ni_q if is_annual else find_exact_or_sub(["IS", "CIS"], ["당기순이익", "분기순이익"], "thstrm_add_amount", exact_only=True) or ni_q
+    is_div = ["IS", "CIS"]
+    ni_names = ["당기순이익", "분기순이익", "반기순이익", "당기순이익(손실)", "분기순이익(손실)", "반기순이익(손실)"]
+
+    def net_income(field: str) -> Optional[int]:
+        amt = find_by_account_id(rows, is_div, "ifrs-full_ProfitLoss", field)
+        return amt if amt is not None else find_exact_or_sub(is_div, ni_names, field, exact_only=True)
+
+    ni_q = net_income("thstrm_amount")
+    ni_ytd = ni_q if is_annual else net_income("thstrm_add_amount")
+    if ni_ytd is None:
+        ni_ytd = ni_q
 
     assets = find_exact_or_sub(["BS"], ["자산총계"], "thstrm_amount", exact_only=True)
     equity = find_exact_or_sub(["BS"], ["자본총계"], "thstrm_amount", exact_only=True)
@@ -81,82 +99,92 @@ def _extract_period_metrics(rows: List[Dict[str, Any]], is_annual: bool = False)
     }
 
 
-def build_timeseries_for_stock(client: DartClient, stock_code: str) -> List[Dict[str, Any]]:
-    corp = client.get_corp_code(stock_code)
-    corp_code = corp["corp_code"]
+def fetch_reports(client: DartClient, stock_code: str, specs: List[Tuple[str, str, str]], fs_div: str = "CFS", refresh: bool = False) -> Dict[str, Dict[str, Any]]:
+    corp_code = client.get_corp_code(stock_code)["corp_code"]
     raw_dir = ROOT / "pipeline/data/raw"
     raw_dir.mkdir(parents=True, exist_ok=True)
-
-    fetched: Dict[str, Dict[str, Optional[int]]] = {}
-    for label, year, reprt_code in PERIOD_SPECS:
-        cache_f = raw_dir / f"{stock_code}_cfs_{label}.json"
-        if cache_f.exists():
+    fetched: Dict[str, Dict[str, Any]] = {}
+    for label, year, reprt_code in specs:
+        cache_f = raw_dir / f"{stock_code}_{fs_div.lower()}_{label}.json"
+        if cache_f.exists() and not refresh:
             rows = json.loads(cache_f.read_text(encoding="utf-8"))
         else:
-            rows = client.get_financial_statements(corp_code, year, reprt_code, fs_div="CFS")
-            cache_f.write_text(json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf-8")
+            rows = client.get_financial_statements(corp_code, year, reprt_code, fs_div=fs_div)
+            if rows:  # 아직 나오지 않은 보고서의 빈 응답은 캐시하지 않는다
+                cache_f.write_text(json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf-8")
         if rows:
-            fetched[label] = _extract_period_metrics(rows, is_annual=(label.endswith("FY")))
+            fetched[label] = {**_extract_period_metrics(rows, is_annual=label.endswith("FY")), "rcept_no": rows[0].get("rcept_no")}
+    return fetched
 
+
+def build_series(fetched: Dict[str, Dict[str, Any]], latest: str, quarters: int) -> List[Dict[str, Any]]:
+    diff = lambda a, b, k: a[k] - b[k] if a and b and a[k] is not None and b[k] is not None else None
     series: List[Dict[str, Any]] = []
-    ordered_quarters = ["2025Q1", "2025Q2", "2025Q3", "2025Q4", "2026Q1", "2026Q2", "2026Q3"]
-
-    for q in ordered_quarters:
-        if q == "2025Q4":
-            fy = fetched.get("2025FY")
-            q3 = fetched.get("2025Q3")
-            if not fy or not q3:
+    for i in range(quarters - 1, -1, -1):
+        q = shift(latest, -i)
+        year = q[:4]
+        prev = fetched.get(shift(q, -1))
+        if q.endswith("Q4"):
+            cur = fetched.get(f"{year}FY")
+            if not cur or not prev:
                 continue
-            rev = (fy["rev_ytd"] - q3["rev_ytd"]) if (fy["rev_ytd"] is not None and q3["rev_ytd"] is not None) else None
-            op = (fy["op_ytd"] - q3["op_ytd"]) if (fy["op_ytd"] is not None and q3["op_ytd"] is not None) else None
-            ni = (fy["ni_ytd"] - q3["ni_ytd"]) if (fy["ni_ytd"] is not None and q3["ni_ytd"] is not None) else None
-            ocf_q = (fy["ocf_ytd"] - q3["ocf_ytd"]) if (fy["ocf_ytd"] is not None and q3["ocf_ytd"] is not None) else None
-            assets, equity, debt = fy["assets"], fy["equity"], fy["debt"]
+            rev, op, ni = (diff(cur, prev, k) for k in ("rev_ytd", "op_ytd", "ni_ytd"))
         else:
             cur = fetched.get(q)
             if not cur:
                 continue
             rev, op, ni = cur["rev_q"], cur["op_q"], cur["ni_q"]
-            assets, equity, debt = cur["assets"], cur["equity"], cur["debt"]
-            # Standalone quarterly OCF from YTD diff
-            prev_q = {"2025Q2": "2025Q1", "2025Q3": "2025Q2", "2026Q2": "2026Q1", "2026Q3": "2026Q2"}.get(q)
-            if prev_q and prev_q in fetched and cur["ocf_ytd"] is not None and fetched[prev_q]["ocf_ytd"] is not None:
-                ocf_q = cur["ocf_ytd"] - fetched[prev_q]["ocf_ytd"]
-            else:
-                ocf_q = cur["ocf_ytd"]
-
-        opm = round((op / rev) * 100, 2) if (op is not None and rev) else None
+        # 현금흐름표는 누적만 공시한다. 직전 누적이 없으면 누적값을 분기값으로 쓰지 않는다
+        ocf = cur["ocf_ytd"] if q.endswith("Q1") else diff(cur, prev, "ocf_ytd")
         series.append(
             {
                 "period": q,
                 "revenue": rev,
                 "operating_income": op,
-                "operating_margin_pct": opm,
+                "operating_margin_pct": round(op / rev * 100, 2) if op is not None and rev else None,
                 "net_income": ni,
-                "operating_cf": ocf_q,
-                "total_assets": assets,
-                "total_equity": equity,
-                "total_debt": debt,
+                "operating_cf": ocf,
+                "total_assets": cur["assets"],
+                "total_equity": cur["equity"],
+                "total_debt": cur["debt"],
+                "rcept_no": cur["rcept_no"],
             }
         )
     return series
 
 
+def merge_history(old: List[Dict[str, Any]], new: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """정정 공시로 접수번호나 값이 바뀌면 옛 행을 남기고 새 행을 더한다."""
+    return sorted(old + [r for r in new if r not in old], key=lambda r: (r["period"], r.get("rcept_no") or ""))
+
+
 def main() -> None:
+    ap = argparse.ArgumentParser(description="DART 분기 시계열 수집")
+    ap.add_argument("--stocks", nargs="+", default=["030200", "017670", "032640"])
+    ap.add_argument("--latest", default="2026Q3")
+    ap.add_argument("--quarters", type=int, default=12)
+    ap.add_argument("--refresh", action="store_true", help="캐시를 무시하고 다시 받아 정정 공시를 반영")
+    args = ap.parse_args()
+
     load_env(ROOT / ".env")
     client = DartClient(cache_dir=ROOT / "pipeline/data/cache")
+    specs = period_specs(args.latest, args.quarters)
+    ledger_dir = ROOT / "pipeline/data/ledger"
+    ledger_dir.mkdir(parents=True, exist_ok=True)
 
-    for sc in ("030200", "017670", "032640"):
-        ts = build_timeseries_for_stock(client, sc)
-        target = ROOT / f"pipeline/data/{sc}_2026Q3_e2e_enriched.json"
-        doc = json.loads(target.read_text(encoding="utf-8"))
-        doc["L1_timeseries"] = ts
-        target.write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
-        print(f"[{doc['company']['name']} ({sc})] Attached {len(ts)} quarters:")
-        for row in ts:
-            rev_e = f"{row['revenue']/100:,.0f}억" if row["revenue"] is not None else "-"
-            op_e = f"{row['operating_income']/100:,.0f}억" if row["operating_income"] is not None else "-"
-            print(f"  {row['period']}: 매출 {rev_e:>8s} | 영업이익 {op_e:>7s} (OPM {row['operating_margin_pct']}%)")
+    for sc in args.stocks:
+        for fs_div in ("CFS", "OFS"):
+            ts = build_series(fetch_reports(client, sc, specs, fs_div, args.refresh), args.latest, args.quarters)
+            hist = ledger_dir / f"{sc}_{fs_div}.json"
+            old = json.loads(hist.read_text(encoding="utf-8")) if hist.exists() else []
+            hist.write_text(json.dumps(merge_history(old, ts), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            empty = [f"{r['period']}.{k}" for r in ts for k in ("revenue", "operating_income", "net_income", "total_equity") if r[k] is None]
+            print(f"[{sc} {fs_div}] {len(ts)}개 분기, 빈 값 {len(empty)}개 {empty or ''}")
+            if fs_div == "CFS" and ts:
+                target = ROOT / f"pipeline/data/{sc}_{args.latest}_e2e_enriched.json"
+                doc = json.loads(target.read_text(encoding="utf-8"))
+                doc["L1_timeseries"] = [{k: v for k, v in r.items() if k != "rcept_no"} for r in ts[-APP_QUARTERS:]]
+                target.write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 if __name__ == "__main__":

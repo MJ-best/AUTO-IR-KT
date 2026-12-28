@@ -1,0 +1,24 @@
+{
+  "type": "equity_revaluation",
+  "name": "지분 평가",
+  "channels": [
+    {
+      "account": "non_operating_income",
+      "effect": "non_operating",
+      "look_for": "당기손익 인식 평가이익",
+      "expected": false
+    },
+    {
+      "account": "non_operating_expense",
+      "effect": "non_operating",
+      "look_for": "당기손익 인식 평가손실",
+      "expected": false
+    },
+    {
+      "account": "oci",
+      "effect": "balance_sheet",
+      "look_for": "기타포괄손익 인식분(자본만 변동)",
+      "expected": false
+    }
+  ]
+}

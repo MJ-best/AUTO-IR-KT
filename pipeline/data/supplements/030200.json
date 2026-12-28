@@ -1,0 +1,119 @@
+{
+  "entries": [
+    {
+      "period": "2024Q1",
+      "metric": "operating_income",
+      "value_krw_m": 506500,
+      "source": {
+        "type": "unverified",
+        "title": "KT 2024년 분기 실적(1차 분석 입력값, 출처 재확인 필요)",
+        "url": null,
+        "verified_against_original": false
+      }
+    },
+    {
+      "period": "2024Q2",
+      "metric": "operating_income",
+      "value_krw_m": 494000,
+      "source": {
+        "type": "unverified",
+        "title": "KT 2024년 분기 실적(1차 분석 입력값, 출처 재확인 필요)",
+        "url": null,
+        "verified_against_original": false
+      }
+    },
+    {
+      "period": "2024Q3",
+      "metric": "operating_income",
+      "value_krw_m": 464100,
+      "source": {
+        "type": "unverified",
+        "title": "KT 2024년 분기 실적(1차 분석 입력값, 출처 재확인 필요)",
+        "url": null,
+        "verified_against_original": false
+      }
+    },
+    {
+      "period": "2024Q4",
+      "metric": "operating_income",
+      "value_krw_m": -655100,
+      "source": {
+        "type": "unverified",
+        "title": "KT 2024년 분기 실적(1차 분석 입력값, 출처 재확인 필요)",
+        "url": null,
+        "verified_against_original": false
+      }
+    },
+    {
+      "period": "2024Q1",
+      "metric": "net_income",
+      "value_krw_m": 393000,
+      "source": {
+        "type": "unverified",
+        "title": "KT 2024년 분기 실적(1차 분석 입력값, 출처 재확인 필요)",
+        "url": null,
+        "verified_against_original": false,
+        "note": "3분기는 2025년 증가율로 역산, 4분기는 연간에서 차감"
+      }
+    },
+    {
+      "period": "2024Q2",
+      "metric": "net_income",
+      "value_krw_m": 410500,
+      "source": {
+        "type": "unverified",
+        "title": "KT 2024년 분기 실적(1차 분석 입력값, 출처 재확인 필요)",
+        "url": null,
+        "verified_against_original": false,
+        "note": "3분기는 2025년 증가율로 역산, 4분기는 연간에서 차감"
+      }
+    },
+    {
+      "period": "2024Q3",
+      "metric": "net_income",
+      "value_krw_m": 383200,
+      "source": {
+        "type": "unverified",
+        "title": "KT 2024년 분기 실적(1차 분석 입력값, 출처 재확인 필요)",
+        "url": null,
+        "verified_against_original": false,
+        "note": "3분기는 2025년 증가율로 역산, 4분기는 연간에서 차감"
+      }
+    },
+    {
+      "period": "2024Q4",
+      "metric": "net_income",
+      "value_krw_m": -769600,
+      "source": {
+        "type": "unverified",
+        "title": "KT 2024년 분기 실적(1차 분석 입력값, 출처 재확인 필요)",
+        "url": null,
+        "verified_against_original": false,
+        "note": "3분기는 2025년 증가율로 역산, 4분기는 연간에서 차감"
+      }
+    },
+    {
+      "period": "2025Q2",
+      "metric": "net_income",
+      "value_krw_m": 733282,
+      "source": {
+        "type": "company",
+        "title": "KT 2Q26 연결재무제표(SEC 6-K)",
+        "url": "https://www.sec.gov/Archives/edgar/data/892450/000162828026060237/ktconsolidated_2606.htm",
+        "verified_against_original": false
+      }
+    },
+    {
+      "period": "2026Q2",
+      "metric": "net_income",
+      "value_krw_m": 480536,
+      "source": {
+        "type": "company",
+        "title": "KT 2Q26 연결재무제표(SEC 6-K)",
+        "url": "https://www.sec.gov/Archives/edgar/data/892450/000162828026060237/ktconsolidated_2606.htm",
+        "verified_against_original": false
+      }
+    }
+  ],
+  "checks": []
+}

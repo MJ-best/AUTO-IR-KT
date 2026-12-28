@@ -1,0 +1,30 @@
+{
+  "type": "litigation_regulation",
+  "name": "소송·규제",
+  "channels": [
+    {
+      "account": "provision_expense",
+      "effect": "operating",
+      "look_for": "소송충당부채 전입",
+      "expected": false
+    },
+    {
+      "account": "provision_reversal",
+      "effect": "operating",
+      "look_for": "승소·환입",
+      "expected": false
+    },
+    {
+      "account": "non_operating_expense",
+      "effect": "non_operating",
+      "look_for": "과징금, 배상금",
+      "expected": true
+    },
+    {
+      "account": "contingent_liability",
+      "effect": "note",
+      "look_for": "우발부채 주석",
+      "expected": true
+    }
+  ]
+}
