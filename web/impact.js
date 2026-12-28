@@ -66,10 +66,10 @@ const Impact = (() => {
     const A = q(S.base), B = q(S.target), nodes = {}, edges = [];
     const edge = (from, to, issueKey, amount, sure = true) => {
       let e = edges.find((x) => x.from === from && x.to === to && x.sure === sure);
-      if (!e) edges.push((e = { from, to, issues: new Set(), amount: 0, sure }));
+      if (!e) edges.push((e = { from, to, issues: new Set(), own: {}, amount: 0, sure }));
       if (issueKey) e.issues.add(issueKey);
       if (amount == null) e.sure = false;
-      else e.amount += amount;
+      else { e.amount += amount; if (issueKey) e.own[issueKey] = (e.own[issueKey] || 0) + amount; }
     };
     const moved = new Set();
     D.claims.forEach((c) => {
@@ -121,11 +121,11 @@ const Impact = (() => {
     edges.forEach((e) => {
       const a = pos[e.from], b = pos[e.to];
       if (!a || !b) return;
-      const act = on.edge(e), wd = e.from === "equity" ? 2 : 2 + 12 * (Math.abs(e.amount) / max), y1 = cy(e.from), y2 = cy(e.to);
+      const act = on.edge(e), v = act && S.issue && !S.node ? e.own[S.issue] || 0 : e.amount, wd = e.from === "equity" ? 2 : 2 + 12 * (Math.abs(v) / max), y1 = cy(e.from), y2 = cy(e.to);
       const path = a.x === b.x
         ? `M${a.x + a.w},${y1} C${a.x + a.w + 26},${y1} ${b.x + b.w + 26},${y2} ${b.x + b.w},${y2}`
         : `M${a.x + a.w},${y1} C${(a.x + a.w + b.x) / 2},${y1} ${(a.x + a.w + b.x) / 2},${y2} ${b.x},${y2}`;
-      s += `<path d="${path}" fill="none" stroke="${e.from === "equity" ? GREY : tone(e.amount)}" stroke-width="${wd.toFixed(1)}" stroke-opacity="${act ? 0.5 : 0.07}"${e.sure ? "" : ' stroke-dasharray="6 4"'}/>`;
+      s += `<path d="${path}" fill="none" stroke="${e.from === "equity" ? GREY : tone(v)}" stroke-width="${wd.toFixed(1)}" stroke-opacity="${act ? 0.5 : 0.07}"${e.sure ? "" : ' stroke-dasharray="6 4"'}/>`;
     });
     const node = (k, kind, title, sub, o = {}) => {
       const p = pos[k], act = on.node(k), sel = k === S.issue && !S.node || k === S.node;
