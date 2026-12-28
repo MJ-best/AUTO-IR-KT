@@ -24,6 +24,14 @@
       "status": "closed",
       "occurred_period": "2025Q4",
       "disclosed_at": null
+    },
+    {
+      "issue_id": "skt-impairment-2024",
+      "type": "impairment",
+      "title": "2024년 유·무형자산 손상차손",
+      "status": "ongoing",
+      "occurred_period": "2024Q4",
+      "disclosed_at": null
     }
   ],
   "decisions": [
@@ -155,6 +163,27 @@
         "source_title": "증권사 추정(검색 요약, 약 2,000억원 중반)",
         "source_url": null,
         "quote": null
+      }
+    },
+    {
+      "claim_id": "017670-impairment-non_operating_expense-2024Q4-94734",
+      "issue_id": "skt-impairment-2024",
+      "account": "non_operating_expense",
+      "amount_krw_m": -94734,
+      "recognized_period": "2024Q4",
+      "tax_deductible": true,
+      "recurrence": "one_off",
+      "amount_certainty": "disclosed",
+      "attribution_certainty": "direct",
+      "citation": {
+        "source_type": "filing",
+        "rcept_no": "20260318000532",
+        "quote": "기타손실 유무형자산손상차손 94,736",
+        "quote_unit": "백만원",
+        "cumulative_krw_m": 94736,
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000532",
+        "verified_quote": "기타손실 유무형자산손상차손 94,736",
+        "verified_at": "2026-12-28"
       }
     }
   ]

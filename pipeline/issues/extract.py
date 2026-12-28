@@ -236,7 +236,7 @@ def extract(stock: str, filings: List[Dict[str, Any]], registered: Optional[Dict
         if not c["needs_issue"]:
             seen[c["type"]].append(quarter(c["fy"], c["start"]))
     issues = {i["issue_id"]: i for i in registered["issues"]}
-    known_issue = {i["type"]: i for i in registered["issues"]}
+    known_issue = {i["type"]: i for i in reversed(registered["issues"])}  # 같은 유형이 여럿이면 먼저 등록된 사안
     if known_issue.get("security_incident"):
         seen["security_incident"].append(known_issue["security_incident"]["occurred_period"])
     out_claims = []

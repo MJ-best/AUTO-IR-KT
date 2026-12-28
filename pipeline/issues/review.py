@@ -2,6 +2,7 @@
 
   python3 -m pipeline.issues.review 030200                     # 대기 목록
   python3 -m pipeline.issues.review 030200 --accept <후보 id>   # 등록
+  python3 -m pipeline.issues.review 030200 --accept <후보 id> --new-issue <사안 id> --title <제목>   # 별도 사안으로 등록
   python3 -m pipeline.issues.review 030200 --reject <후보 id>   # 기각(다시 추출해도 유지)
 """
 from __future__ import annotations
@@ -9,19 +10,23 @@ from __future__ import annotations
 import argparse
 import json
 from datetime import date
-from typing import Any, Dict
+from typing import Any, Dict, Optional
 
 from pipeline.issues.extract import OUT, PLAYBOOKS
 from pipeline.issues.run import ISSUES
 
 
-def accept(doc: Dict[str, Any], cand: Dict[str, Any]) -> str:
+def accept(doc: Dict[str, Any], cand: Dict[str, Any], new_issue: Optional[str] = None, title: Optional[str] = None) -> str:
     """후보를 사안 문서에 넣고 claim_id를 돌려준다. 처음 보는 사안이면 사안도 만든다."""
     if cand["status"] == "registered":
         raise ValueError(f"이미 등록됨: {cand['registered_claim_id']}")
+    if new_issue:
+        if any(i["issue_id"] == new_issue for i in doc["issues"]):
+            raise ValueError(f"이미 있는 사안: {new_issue}")
+        cand["issue_id"] = new_issue
     span = cand["recognized_period"]
     if not any(i["issue_id"] == cand["issue_id"] for i in doc["issues"]):
-        doc["issues"].append({"issue_id": cand["issue_id"], "type": cand["type"], "title": PLAYBOOKS[cand["type"]]["name"], "status": "ongoing",
+        doc["issues"].append({"issue_id": cand["issue_id"], "type": cand["type"], "title": title or PLAYBOOKS[cand["type"]]["name"], "status": "ongoing",
                               "occurred_period": span if isinstance(span, str) else span[0], "disclosed_at": None})
     cit = {**cand["citation"], "source_url": f"https://dart.fss.or.kr/dsaf001/main.do?rcpNo={cand['citation']['rcept_no']}",
            "verified_quote": cand["citation"]["quote"], "verified_at": date.today().isoformat()}
@@ -47,7 +52,11 @@ def main() -> None:
     ap.add_argument("stock")
     ap.add_argument("--accept", nargs="*", default=[])
     ap.add_argument("--reject", nargs="*", default=[])
+    ap.add_argument("--new-issue", help="후보 하나를 기존 사안에 합치지 않고 이 id의 새 사안으로 등록")
+    ap.add_argument("--title", help="새 사안의 제목")
     args = ap.parse_args()
+    if args.new_issue and len(args.accept) != 1:
+        raise SystemExit("--new-issue는 후보 하나씩만 쓸 수 있음")
     cpath, ipath = OUT / f"{args.stock}.json", ISSUES / f"{args.stock}.json"
     cands = json.loads(cpath.read_text(encoding="utf-8"))
     by_id = {c["candidate_id"]: c for c in cands["claims"]}
@@ -57,7 +66,7 @@ def main() -> None:
     if args.accept:
         doc = json.loads(ipath.read_text(encoding="utf-8")) if ipath.exists() else {"stock_code": args.stock, "issues": [], "decisions": [], "claims": [], "windows": []}
         for i in args.accept:
-            by_id[i].update(registered_claim_id=accept(doc, by_id[i]), status="registered")
+            by_id[i].update(registered_claim_id=accept(doc, by_id[i], args.new_issue, args.title), status="registered")
         ipath.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     for i in args.reject:
         by_id[i]["status"] = "rejected"

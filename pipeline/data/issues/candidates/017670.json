@@ -5,10 +5,10 @@
   "claims": [
     {
       "candidate_id": "017670-impairment-non_operating_expense-2024Q4-94734",
-      "status": "pending",
-      "registered_claim_id": null,
+      "status": "registered",
+      "registered_claim_id": "017670-impairment-non_operating_expense-2024Q4-94734",
       "type": "impairment",
-      "issue_id": "017670-impairment-2024Q1",
+      "issue_id": "skt-impairment-2024",
       "account": "non_operating_expense",
       "amount_krw_m": -94734,
       "recognized_period": "2024Q4",
@@ -28,10 +28,10 @@
     },
     {
       "candidate_id": "017670-impairment-non_operating_expense-2024Q4-49622",
-      "status": "pending",
+      "status": "rejected",
       "registered_claim_id": null,
       "type": "impairment",
-      "issue_id": "017670-impairment-2024Q1",
+      "issue_id": "skt-impairment-2024",
       "account": "non_operating_expense",
       "amount_krw_m": -49622,
       "recognized_period": [
@@ -133,7 +133,7 @@
     },
     {
       "candidate_id": "017670-security_incident-provision_expense-2025Q4-107921",
-      "status": "pending",
+      "status": "rejected",
       "registered_claim_id": null,
       "type": "security_incident",
       "issue_id": "skt-breach-2025",

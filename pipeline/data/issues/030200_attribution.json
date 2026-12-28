@@ -102,11 +102,48 @@
                 "kt-ncp-gain"
               ],
               "claims_unknown": []
+            },
+            {
+              "issue_id": "kt-subsidiary-sale-2025",
+              "title": "종속기업 처분이익",
+              "low_pp": -0.0852,
+              "high_pp": -0.0852,
+              "low_share_pct": 2.9542,
+              "high_share_pct": 2.9542,
+              "high_method": "bottom_up",
+              "claims_used": [
+                "030200-asset_sale-non_operating_income-2025Q3-23456"
+              ],
+              "claims_unknown": []
+            },
+            {
+              "issue_id": "kt-associate-sale-2026",
+              "title": "관계기업 처분이익",
+              "low_pp": 0.0781,
+              "high_pp": 0.0781,
+              "low_share_pct": 0.0,
+              "high_share_pct": 0.0,
+              "high_method": "bottom_up",
+              "claims_used": [
+                "030200-asset_sale-non_operating_income-2026Q1-21501"
+              ],
+              "claims_unknown": []
+            },
+            {
+              "issue_id": "kt-impairment-2025",
+              "title": "2025년 무형자산 손상차손",
+              "low_pp": 0.0,
+              "high_pp": 0.0,
+              "low_share_pct": 0.0,
+              "high_share_pct": 0.0,
+              "high_method": "bottom_up",
+              "claims_used": [],
+              "claims_unknown": []
             }
           ],
           "residual_pp": [
-            -0.2508,
-            0.6869
+            -0.2437,
+            0.694
           ],
           "unexplained": false
         },
@@ -142,6 +179,39 @@
               "claims_used": [
                 "kt-ncp-gain"
               ],
+              "claims_unknown": []
+            },
+            {
+              "issue_id": "kt-subsidiary-sale-2025",
+              "title": "종속기업 처분이익",
+              "low_pp": 0.0,
+              "high_pp": 0.0,
+              "low_share_pct": 0.0,
+              "high_share_pct": 0.0,
+              "high_method": "bottom_up",
+              "claims_used": [],
+              "claims_unknown": []
+            },
+            {
+              "issue_id": "kt-associate-sale-2026",
+              "title": "관계기업 처분이익",
+              "low_pp": 0.0,
+              "high_pp": 0.0,
+              "low_share_pct": 0.0,
+              "high_share_pct": 0.0,
+              "high_method": "bottom_up",
+              "claims_used": [],
+              "claims_unknown": []
+            },
+            {
+              "issue_id": "kt-impairment-2025",
+              "title": "2025년 무형자산 손상차손",
+              "low_pp": 0.0,
+              "high_pp": 0.0,
+              "low_share_pct": 0.0,
+              "high_share_pct": 0.0,
+              "high_method": "bottom_up",
+              "claims_used": [],
               "claims_unknown": []
             }
           ],

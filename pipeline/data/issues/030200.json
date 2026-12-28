@@ -31,6 +31,30 @@
       "status": "closed",
       "occurred_period": "2025Q1",
       "disclosed_at": null
+    },
+    {
+      "issue_id": "kt-subsidiary-sale-2025",
+      "type": "asset_sale",
+      "title": "종속기업 처분이익",
+      "status": "ongoing",
+      "occurred_period": "2025Q3",
+      "disclosed_at": null
+    },
+    {
+      "issue_id": "kt-associate-sale-2026",
+      "type": "asset_sale",
+      "title": "관계기업 처분이익",
+      "status": "ongoing",
+      "occurred_period": "2026Q1",
+      "disclosed_at": null
+    },
+    {
+      "issue_id": "kt-impairment-2025",
+      "type": "impairment",
+      "title": "2025년 무형자산 손상차손",
+      "status": "ongoing",
+      "occurred_period": "2025Q4",
+      "disclosed_at": null
     }
   ],
   "decisions": [
@@ -218,6 +242,69 @@
         "source_title": "KT 밸류업 계획(6-K)",
         "source_url": "https://www.sec.gov/Archives/edgar/data/892450/000162828026055924/a2026ktcorporatevalueupp.htm",
         "quote": null
+      }
+    },
+    {
+      "claim_id": "030200-asset_sale-non_operating_income-2025Q3-23456",
+      "issue_id": "kt-subsidiary-sale-2025",
+      "account": "non_operating_income",
+      "amount_krw_m": 23456,
+      "recognized_period": "2025Q3",
+      "tax_deductible": true,
+      "recurrence": "one_off",
+      "amount_certainty": "disclosed",
+      "attribution_certainty": "direct",
+      "citation": {
+        "source_type": "filing",
+        "rcept_no": "20251114002201",
+        "quote": "종속기업처분이익 23,456 33,612",
+        "quote_unit": "백만원",
+        "cumulative_krw_m": 33612,
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251114002201",
+        "verified_quote": "종속기업처분이익 23,456 33,612",
+        "verified_at": "2026-12-28"
+      }
+    },
+    {
+      "claim_id": "030200-asset_sale-non_operating_income-2026Q1-21501",
+      "issue_id": "kt-associate-sale-2026",
+      "account": "non_operating_income",
+      "amount_krw_m": 21501,
+      "recognized_period": "2026Q1",
+      "tax_deductible": true,
+      "recurrence": "one_off",
+      "amount_certainty": "disclosed",
+      "attribution_certainty": "direct",
+      "citation": {
+        "source_type": "filing",
+        "rcept_no": "20260515002674",
+        "quote": "관계기업투자주식처분이익 21,501",
+        "quote_unit": "백만원",
+        "cumulative_krw_m": 21501,
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260515002674",
+        "verified_quote": "관계기업투자주식처분이익 21,501",
+        "verified_at": "2026-12-28"
+      }
+    },
+    {
+      "claim_id": "030200-impairment-non_operating_expense-2025Q4-42330",
+      "issue_id": "kt-impairment-2025",
+      "account": "non_operating_expense",
+      "amount_krw_m": -42330,
+      "recognized_period": "2025Q4",
+      "tax_deductible": true,
+      "recurrence": "one_off",
+      "amount_certainty": "disclosed",
+      "attribution_certainty": "direct",
+      "citation": {
+        "source_type": "filing",
+        "rcept_no": "20260323001553",
+        "quote": "무형자산손상차손 43,132",
+        "quote_unit": "백만원",
+        "cumulative_krw_m": 43132,
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001553",
+        "verified_quote": "무형자산손상차손 43,132",
+        "verified_at": "2026-12-28"
       }
     }
   ]

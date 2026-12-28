@@ -5,7 +5,7 @@
   "claims": [
     {
       "candidate_id": "030200-asset_sale-revenue-2025Q2-878456",
-      "status": "pending",
+      "status": "rejected",
       "registered_claim_id": null,
       "type": "asset_sale",
       "issue_id": "kt-ncp-2025",
@@ -31,7 +31,7 @@
     },
     {
       "candidate_id": "030200-asset_sale-revenue-2025Q2-151523",
-      "status": "pending",
+      "status": "rejected",
       "registered_claim_id": null,
       "type": "asset_sale",
       "issue_id": "kt-ncp-2025",
@@ -57,7 +57,7 @@
     },
     {
       "candidate_id": "030200-asset_sale-revenue-2026Q1-101656",
-      "status": "pending",
+      "status": "rejected",
       "registered_claim_id": null,
       "type": "asset_sale",
       "issue_id": "kt-ncp-2025",
@@ -80,7 +80,7 @@
     },
     {
       "candidate_id": "030200-asset_sale-revenue-2026Q3-97832",
-      "status": "pending",
+      "status": "rejected",
       "registered_claim_id": null,
       "type": "asset_sale",
       "issue_id": "kt-ncp-2025",
@@ -103,7 +103,7 @@
     },
     {
       "candidate_id": "030200-asset_sale-revenue-2026Q2-97441",
-      "status": "pending",
+      "status": "rejected",
       "registered_claim_id": null,
       "type": "asset_sale",
       "issue_id": "kt-ncp-2025",
@@ -126,7 +126,7 @@
     },
     {
       "candidate_id": "030200-asset_sale-revenue-2025Q3-91956",
-      "status": "pending",
+      "status": "rejected",
       "registered_claim_id": null,
       "type": "asset_sale",
       "issue_id": "kt-ncp-2025",
@@ -149,7 +149,7 @@
     },
     {
       "candidate_id": "030200-asset_sale-revenue-2025Q4-78188",
-      "status": "pending",
+      "status": "rejected",
       "registered_claim_id": null,
       "type": "asset_sale",
       "issue_id": "kt-ncp-2025",
@@ -172,7 +172,7 @@
     },
     {
       "candidate_id": "030200-asset_sale-revenue-2024Q4-78147",
-      "status": "pending",
+      "status": "rejected",
       "registered_claim_id": null,
       "type": "asset_sale",
       "issue_id": "kt-ncp-2025",
@@ -226,7 +226,7 @@
     },
     {
       "candidate_id": "030200-asset_sale-non_operating_income-2024Q3-34421",
-      "status": "pending",
+      "status": "rejected",
       "registered_claim_id": null,
       "type": "asset_sale",
       "issue_id": "kt-ncp-2025",
@@ -249,7 +249,7 @@
     },
     {
       "candidate_id": "030200-asset_sale-non_operating_income-2024Q2-30882",
-      "status": "pending",
+      "status": "rejected",
       "registered_claim_id": null,
       "type": "asset_sale",
       "issue_id": "kt-ncp-2025",
@@ -275,7 +275,7 @@
     },
     {
       "candidate_id": "030200-asset_sale-non_operating_income-2024Q4-28725",
-      "status": "pending",
+      "status": "rejected",
       "registered_claim_id": null,
       "type": "asset_sale",
       "issue_id": "kt-ncp-2025",
@@ -303,7 +303,7 @@
     },
     {
       "candidate_id": "030200-asset_sale-revenue-2025Q2-24655",
-      "status": "pending",
+      "status": "rejected",
       "registered_claim_id": null,
       "type": "asset_sale",
       "issue_id": "kt-ncp-2025",
@@ -326,7 +326,7 @@
     },
     {
       "candidate_id": "030200-asset_sale-revenue-2025Q3-23824",
-      "status": "pending",
+      "status": "rejected",
       "registered_claim_id": null,
       "type": "asset_sale",
       "issue_id": "kt-ncp-2025",
@@ -349,8 +349,8 @@
     },
     {
       "candidate_id": "030200-asset_sale-non_operating_income-2025Q3-23456",
-      "status": "pending",
-      "registered_claim_id": null,
+      "status": "registered",
+      "registered_claim_id": "030200-asset_sale-non_operating_income-2025Q3-23456",
       "type": "asset_sale",
       "issue_id": "kt-ncp-2025",
       "account": "non_operating_income",
@@ -398,7 +398,7 @@
     },
     {
       "candidate_id": "030200-asset_sale-non_operating_income-2024Q2-22279",
-      "status": "pending",
+      "status": "rejected",
       "registered_claim_id": null,
       "type": "asset_sale",
       "issue_id": "kt-ncp-2025",
@@ -424,7 +424,7 @@
     },
     {
       "candidate_id": "030200-asset_sale-non_operating_income-2026Q2-22145",
-      "status": "pending",
+      "status": "rejected",
       "registered_claim_id": null,
       "type": "asset_sale",
       "issue_id": "kt-ncp-2025",
@@ -447,8 +447,8 @@
     },
     {
       "candidate_id": "030200-asset_sale-non_operating_income-2026Q1-21501",
-      "status": "pending",
-      "registered_claim_id": null,
+      "status": "registered",
+      "registered_claim_id": "030200-asset_sale-non_operating_income-2026Q1-21501",
       "type": "asset_sale",
       "issue_id": "kt-ncp-2025",
       "account": "non_operating_income",
@@ -473,7 +473,7 @@
       "status": "pending",
       "registered_claim_id": null,
       "type": "impairment",
-      "issue_id": "030200-impairment-2024Q1",
+      "issue_id": "kt-impairment-2025",
       "account": "non_operating_expense",
       "amount_krw_m": -238455,
       "recognized_period": "2024Q4",
@@ -493,10 +493,10 @@
     },
     {
       "candidate_id": "030200-impairment-non_operating_expense-2024Q4-72048",
-      "status": "pending",
+      "status": "rejected",
       "registered_claim_id": null,
       "type": "impairment",
-      "issue_id": "030200-impairment-2024Q1",
+      "issue_id": "kt-impairment-2025",
       "account": "non_operating_expense",
       "amount_krw_m": -72048,
       "recognized_period": [
@@ -521,10 +521,10 @@
     },
     {
       "candidate_id": "030200-impairment-non_operating_expense-2025Q4-42330",
-      "status": "pending",
-      "registered_claim_id": null,
+      "status": "registered",
+      "registered_claim_id": "030200-impairment-non_operating_expense-2025Q4-42330",
       "type": "impairment",
-      "issue_id": "030200-impairment-2024Q1",
+      "issue_id": "kt-impairment-2025",
       "account": "non_operating_expense",
       "amount_krw_m": -42330,
       "recognized_period": "2025Q4",

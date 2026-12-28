@@ -101,13 +101,26 @@
                 "skt-restructure-cost"
               ],
               "claims_unknown": []
+            },
+            {
+              "issue_id": "skt-impairment-2024",
+              "title": "2024년 유·무형자산 손상차손",
+              "low_pp": 0.5382,
+              "high_pp": 0.5382,
+              "low_share_pct": 0.0,
+              "high_share_pct": 0.0,
+              "high_method": "bottom_up",
+              "claims_used": [
+                "017670-impairment-non_operating_expense-2024Q4-94734"
+              ],
+              "claims_unknown": []
             }
           ],
           "residual_pp": [
-            -2.9839,
-            -1.5636
+            -3.522,
+            -2.1018
           ],
-          "unexplained": false
+          "unexplained": true
         },
         "ROI": {
           "base": 6.6337,
@@ -140,6 +153,17 @@
               "claims_used": [
                 "skt-restructure-cost"
               ],
+              "claims_unknown": []
+            },
+            {
+              "issue_id": "skt-impairment-2024",
+              "title": "2024년 유·무형자산 손상차손",
+              "low_pp": 0.0,
+              "high_pp": 0.0,
+              "low_share_pct": 0.0,
+              "high_share_pct": 0.0,
+              "high_method": "bottom_up",
+              "claims_used": [],
               "claims_unknown": []
             }
           ],

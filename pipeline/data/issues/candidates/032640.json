@@ -28,8 +28,8 @@
     },
     {
       "candidate_id": "032640-impairment-non_operating_expense-2025Q4-10537",
-      "status": "pending",
-      "registered_claim_id": null,
+      "status": "registered",
+      "registered_claim_id": "032640-impairment-non_operating_expense-2025Q4-10537",
       "type": "impairment",
       "issue_id": "lgu-hellovision-2024",
       "account": "non_operating_expense",
@@ -74,8 +74,8 @@
     },
     {
       "candidate_id": "032640-restructuring-operating_expense-2025Q4-9575",
-      "status": "pending",
-      "registered_claim_id": null,
+      "status": "registered",
+      "registered_claim_id": "032640-restructuring-operating_expense-2025Q4-9575",
       "type": "restructuring",
       "issue_id": "lgu-restructure-2025",
       "account": "operating_expense",

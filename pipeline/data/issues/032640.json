@@ -32,6 +32,22 @@
       "status": "closed",
       "occurred_period": "2024Q4",
       "disclosed_at": null
+    },
+    {
+      "issue_id": "lgu-impairment-2025",
+      "type": "impairment",
+      "title": "2025년 유·무형자산 손상차손",
+      "status": "ongoing",
+      "occurred_period": "2025Q4",
+      "disclosed_at": null
+    },
+    {
+      "issue_id": "lgu-restructure-2025q4",
+      "type": "restructuring",
+      "title": "희망퇴직(2025년 4분기)",
+      "status": "ongoing",
+      "occurred_period": "2025Q4",
+      "disclosed_at": null
     }
   ],
   "decisions": [
@@ -113,6 +129,48 @@
           "quote": null
         }
       ]
+    },
+    {
+      "claim_id": "032640-impairment-non_operating_expense-2025Q4-10537",
+      "issue_id": "lgu-impairment-2025",
+      "account": "non_operating_expense",
+      "amount_krw_m": -10537,
+      "recognized_period": "2025Q4",
+      "tax_deductible": true,
+      "recurrence": "one_off",
+      "amount_certainty": "disclosed",
+      "attribution_certainty": "direct",
+      "citation": {
+        "source_type": "filing",
+        "rcept_no": "20260313000442",
+        "quote": "유무형자산손상차손 등 24,597 176,134 24,946",
+        "quote_unit": "백만원",
+        "cumulative_krw_m": 24597,
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000442",
+        "verified_quote": "유무형자산손상차손 등 24,597 176,134 24,946",
+        "verified_at": "2026-12-28"
+      }
+    },
+    {
+      "claim_id": "032640-restructuring-operating_expense-2025Q4-9575",
+      "issue_id": "lgu-restructure-2025q4",
+      "account": "operating_expense",
+      "amount_krw_m": -9575,
+      "recognized_period": "2025Q4",
+      "tax_deductible": true,
+      "recurrence": "one_off",
+      "amount_certainty": "disclosed",
+      "attribution_certainty": "direct",
+      "citation": {
+        "source_type": "filing",
+        "rcept_no": "20260313000442",
+        "quote": "희망퇴직에 따른 퇴직위로금 159,678",
+        "quote_unit": "백만원",
+        "cumulative_krw_m": 159678,
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000442",
+        "verified_quote": "희망퇴직에 따른 퇴직위로금 159,678",
+        "verified_at": "2026-12-28"
+      }
     }
   ]
 }

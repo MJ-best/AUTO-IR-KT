@@ -124,6 +124,20 @@ class Review(unittest.TestCase):
         self.assertEqual((doc["issues"][0]["issue_id"], doc["claims"][0]["amount_krw_m"]), ("i", -500))
         self.assertIsNone(check_citation(doc["claims"][0], None))
 
+    def test_accept_as_separate_issue(self):
+        doc = {"issues": [{"issue_id": "i", "type": "impairment"}], "claims": []}
+        accept(doc, dict(self.CAND), "j", "다른 손상")
+        self.assertEqual([i["issue_id"] for i in doc["issues"]], ["i", "j"])
+        self.assertEqual((doc["issues"][1]["title"], doc["claims"][0]["issue_id"]), ("다른 손상", "j"))
+        with self.assertRaises(ValueError):
+            accept(doc, dict(self.CAND), "i")
+
+    def test_new_candidates_join_the_first_issue_of_a_type(self):
+        xml = EQUITY + table([td("구분"), td("2025년")], [td("부동산분양수익"), td("900,000")])
+        issues = [{"issue_id": n, "type": "asset_sale", "occurred_period": "2025Q1"} for n in ("first", "second")]
+        res = run({(2025, 4): xml}, {"issues": issues, "claims": [], "decisions": []})
+        self.assertEqual(res["claims"][0]["issue_id"], "first")
+
     def test_accept_fills_unknown_amount(self):
         doc = {"issues": [{"issue_id": "i"}], "claims": [{"claim_id": "old", "issue_id": "i", "account": "non_operating_expense", "amount_krw_m": None, "recognized_period": "2024Q4", "citation": {"source_title": "기사"}}]}
         self.assertEqual(accept(doc, self.CAND), "old")
