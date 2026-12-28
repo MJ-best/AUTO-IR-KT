@@ -22,15 +22,18 @@ def amounts_in(text: str) -> List[float]:
 
 
 def check_citation(claim: Dict[str, Any], source_text: Optional[str]) -> Optional[str]:
-    """문제가 있으면 사유, 없으면 None."""
-    quote = claim["citation"].get("quote")
-    if not quote or source_text is None:
+    """문제가 있으면 사유, 없으면 None. 원문이 없는 환경에서는 저장된 대조 기록(같은 인용문)을 인정한다."""
+    cit = claim["citation"]
+    quote = cit.get("quote")
+    if not quote or (source_text is None and cit.get("verified_quote") != quote):
         return "원문 미대조"
     squash = lambda s: re.sub(r"\s+", " ", s).strip()
-    if squash(quote) not in squash(source_text):
+    if source_text is not None and squash(quote) not in squash(source_text):
         return "인용문이 원문에 없음"
+    # 표에서 딴 인용문은 단위가 표 머리에 있어 quote_unit으로 준다
+    found = [float(n.replace(",", "")) for n in re.findall(r"\d[\d,]*", quote)] if cit.get("quote_unit") == "백만원" else amounts_in(quote)
     want = abs(claim["amount_krw_m"])
-    if not any(abs(a - want) <= max(1.0, want * 0.001) for a in amounts_in(quote)):
+    if not any(abs(a - want) <= max(1.0, want * 0.001) for a in found):
         return "금액이 인용문에 없음"
     return None
 

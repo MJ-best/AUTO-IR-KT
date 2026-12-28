@@ -30,7 +30,7 @@ class TelcoRegression(unittest.TestCase):
         return m, r
 
     def test_skt(self):
-        self.check("017670", -9.15, 53, 53, "강함")
+        self.check("017670", -8.72, 55, 55, "강함")
 
     def test_kt(self):
         m, r = self.check("030200", -2.89, 3, 35, "부분적")
@@ -39,7 +39,7 @@ class TelcoRegression(unittest.TestCase):
         self.assertEqual(round(land["low_share_pct"]), 76)
 
     def test_lgu(self):
-        _, r = self.check("032640", 2.70, None, None, "드러나지 않음")
+        _, r = self.check("032640", 3.13, None, None, "드러나지 않음")
         self.assertEqual(r["claims_unknown"], ["lgu-breach-usim"])
 
     def test_parts_add_up_to_change(self):
@@ -49,8 +49,9 @@ class TelcoRegression(unittest.TestCase):
                     rest = m["change"] - m["denominator_effect_pp"] - sum(i[k] for i in m["issues"])
                     self.assertTrue(any(abs(rest - x) < 0.001 for x in m["residual_pp"]))
 
-    def test_unverified_quotes_are_not_publishable(self):
-        self.assertEqual({analyze(c)["publish_status"] for c in ("017670", "030200", "032640")}, {"needs_review"})
+    def test_publish_status_follows_source_check(self):
+        want = {"017670": "needs_review", "030200": "needs_review", "032640": "ready"}
+        self.assertEqual({c: analyze(c)["publish_status"] for c in want}, want)
 
 
 class Attribution(unittest.TestCase):
@@ -99,6 +100,14 @@ class Verification(unittest.TestCase):
         self.assertEqual(vf.check_citation(c, "다른 글"), "인용문이 원문에 없음")
         self.assertEqual(vf.check_citation({**c, "amount_krw_m": -99999}, c["citation"]["quote"]), "금액이 인용문에 없음")
         self.assertEqual(vf.check_citation(claim(), None), "원문 미대조")
+        table = claim(amount_krw_m=-134799, citation={"quote": "과징금 134,799", "quote_unit": "백만원"})
+        self.assertIsNone(vf.check_citation(table, "잡손실 과징금 134,799 전기"))
+
+    def test_stored_check_is_void_when_quote_changes(self):
+        c = claim(amount_krw_m=-53979, citation={"quote": "과징금 53,979백만원", "verified_quote": "과징금 53,979백만원"})
+        self.assertIsNone(vf.check_citation(c, None))
+        c["citation"]["quote"] = "과징금 53,979백만원을"
+        self.assertEqual(vf.check_citation(c, None), "원문 미대조")
 
     def gates(self, mutate):
         d = copy.deepcopy(doc("030200"))

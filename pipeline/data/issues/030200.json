@@ -18,7 +18,7 @@
       "disclosed_at": "2025-09",
       "top_down": {
         "2025Q4..2026Q3": {
-          "operating_change_krw_m": -207500,
+          "operating_change_krw_m": -207563,
           "basis": "KT 별도 영업이익 1~3분기 누적 감소 전부",
           "source_url": "https://corp.kt.com/attach/record/2026/3Q26_KT_ER_PT_KOR_FIN.pdf"
         }
@@ -35,12 +35,28 @@
   ],
   "decisions": [
     {
+      "decision_id": "kt-care",
+      "issue_id": "kt-breach-2025",
+      "body": "board",
+      "title": "소액결제 및 정보유출 피해 관련 고객 케어 추진(안)",
+      "decided_at": "2025-11-04",
+      "result": "원안가결",
+      "planned_amount_krw_m": null,
+      "citation": {
+        "rcept_no": "20260323001553"
+      }
+    },
+    {
       "decision_id": "kt-waiver",
       "issue_id": "kt-breach-2025",
-      "body": "management",
-      "title": "전 고객 해지 위약금 면제",
-      "decided_at": "2025-12",
-      "planned_amount_krw_m": null
+      "body": "board",
+      "title": "소액결제 피해 및 침해사고 관련 고객 보답 패키지(안)",
+      "decided_at": "2025-12-30",
+      "planned_amount_krw_m": null,
+      "result": "수정가결",
+      "citation": {
+        "rcept_no": "20260323001553"
+      }
     },
     {
       "decision_id": "kt-pipc",
@@ -89,9 +105,13 @@
       "attribution_certainty": "direct",
       "decision_id": "kt-pipc",
       "citation": {
-        "source_title": "KT 2Q26 연결재무제표(6-K)",
-        "source_url": "https://www.sec.gov/Archives/edgar/data/892450/000162828026060237/ktconsolidated_2606.htm",
-        "quote": null
+        "source_type": "filing",
+        "source_title": "KT 2026 반기보고서",
+        "rcept_no": "20260814003463",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260814003463",
+        "quote": "개인정보보호위원회가 고객정보 유출 및 무단 소액결제 피해에 대하여 부과한 과징금 53,979백만원",
+        "verified_quote": "개인정보보호위원회가 고객정보 유출 및 무단 소액결제 피해에 대하여 부과한 과징금 53,979백만원",
+        "verified_at": "2026-12-28"
       }
     },
     {
@@ -130,16 +150,25 @@
       "claim_id": "kt-breach-reversal",
       "issue_id": "kt-breach-2025",
       "account": "provision_reversal",
-      "amount_krw_m": 50300,
-      "recognized_period": "2026Q3",
+      "amount_krw_m": 50501,
+      "recognized_period": [
+        "2026Q1",
+        "2026Q2",
+        "2026Q3"
+      ],
       "tax_deductible": true,
       "recurrence": "one_off",
-      "amount_certainty": "press",
-      "attribution_certainty": "direct",
+      "amount_certainty": "disclosed",
+      "attribution_certainty": "inferred",
       "citation": {
-        "source_title": "청년일보",
-        "source_url": "https://www.youthdaily.co.kr/news/article.html?no=231231",
-        "quote": null
+        "source_type": "filing",
+        "source_title": "KT 2026 3분기보고서 기타충당부채",
+        "rcept_no": "20261116001593",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001593",
+        "quote": "환입 0 (660) (50,501) (51,161)",
+        "quote_unit": "백만원",
+        "verified_quote": "환입 0 (660) (50,501) (51,161)",
+        "verified_at": "2026-12-28"
       }
     },
     {

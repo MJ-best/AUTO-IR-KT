@@ -86,7 +86,8 @@
         "title": "메리츠증권 4Q24 리뷰",
         "url": "http://home.imeritz.com/include/resource/research/WorkFlow/20250211202431077K_02.pdf",
         "verified_against_original": false
-      }
+      },
+      "preferred": false
     },
     {
       "period": "2024Q4",
@@ -98,7 +99,7 @@
         "url": "https://www.sktelecom.com/img/kor/qua/20260205/PressRelease4Q25_Kor.pdf",
         "verified_against_original": false
       },
-      "preferred": false
+      "preferred": true
     },
     {
       "period": "2025Q3",

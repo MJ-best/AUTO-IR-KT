@@ -69,16 +69,21 @@
       "claim_id": "lgu-restructure-cost",
       "issue_id": "lgu-restructure-2025",
       "account": "operating_expense",
-      "amount_krw_m": -150000,
+      "amount_krw_m": -150103,
       "recognized_period": "2025Q3",
       "tax_deductible": true,
       "recurrence": "one_off",
-      "amount_certainty": "company_statement",
+      "amount_certainty": "disclosed",
       "attribution_certainty": "direct",
       "citation": {
-        "source_title": "비즈니스포스트 3Q25 실적",
-        "source_url": "https://www.businesspost.co.kr/BP?command=article_view&num=418577",
-        "quote": null
+        "source_type": "filing",
+        "source_title": "LG유플러스 2025 3분기보고서",
+        "rcept_no": "20251114002117",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251114002117",
+        "quote": "희망퇴직에 따른 퇴직위로금 150,103",
+        "quote_unit": "백만원",
+        "verified_quote": "희망퇴직에 따른 퇴직위로금 150,103",
+        "verified_at": "2026-12-28"
       }
     },
     {

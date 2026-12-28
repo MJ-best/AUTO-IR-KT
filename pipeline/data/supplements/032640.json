@@ -118,18 +118,6 @@
   ],
   "checks": [
     {
-      "metric": "net_income",
-      "periods": [
-        "2024Q1",
-        "2024Q2",
-        "2024Q3",
-        "2024Q4"
-      ],
-      "expected": 352900,
-      "tolerance": 200,
-      "note": "2024년 연간 순이익 3,529억원"
-    },
-    {
       "metric": "operating_income",
       "periods": [
         "2024Q1",

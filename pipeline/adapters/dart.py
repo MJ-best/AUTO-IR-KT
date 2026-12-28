@@ -1,9 +1,13 @@
 """Common OpenDART API adapter (multi-company ready)."""
 from __future__ import annotations
 
+import gzip
+import http.client
 import io
 import json
 import os
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -37,9 +41,20 @@ class DartClient:
     def _get_bytes(self, endpoint: str, params: Dict[str, Any]) -> bytes:
         q = {"crtfc_key": self.api_key, **params}
         url = f"{BASE_URL}/{endpoint}?{urllib.parse.urlencode(q)}"
-        req = urllib.request.Request(url, headers={"User-Agent": "AUTO-IR/0.1"})
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            return resp.read()
+        req = urllib.request.Request(url, headers={"User-Agent": "AUTO-IR/0.1", "Accept-Encoding": "gzip"})
+        for attempt in range(4):
+            try:
+                with urllib.request.urlopen(req, timeout=60) as resp:
+                    body = resp.read()
+                    return gzip.decompress(body) if resp.headers.get("Content-Encoding") == "gzip" else body
+            except urllib.error.HTTPError as e:
+                if e.code < 500 or attempt == 3:
+                    raise
+            except (urllib.error.URLError, OSError, http.client.IncompleteRead):
+                if attempt == 3:
+                    raise
+            time.sleep(2 * 2**attempt)
+        raise AssertionError("unreachable")
 
     def _get_json(self, endpoint: str, params: Dict[str, Any]) -> Dict[str, Any]:
         raw = self._get_bytes(endpoint, params)

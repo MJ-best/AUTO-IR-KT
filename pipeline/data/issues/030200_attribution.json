@@ -3,19 +3,44 @@
   "publish_status": "needs_review",
   "trend": [
     {
+      "period": "2023Q4",
+      "ROE": null,
+      "ROI": null
+    },
+    {
+      "period": "2024Q1",
+      "ROE": null,
+      "ROI": null
+    },
+    {
+      "period": "2024Q2",
+      "ROE": null,
+      "ROI": null
+    },
+    {
+      "period": "2024Q3",
+      "ROE": 5.9678,
+      "ROI": 4.398
+    },
+    {
+      "period": "2024Q4",
+      "ROE": 2.3176,
+      "ROI": 2.0892
+    },
+    {
       "period": "2025Q1",
       "ROE": 3.2222,
       "ROI": 2.4737
     },
     {
       "period": "2025Q2",
-      "ROE": 4.8402,
-      "ROI": 3.7576
+      "ROE": 4.8399,
+      "ROI": 3.7575
     },
     {
       "period": "2025Q3",
-      "ROE": 5.0661,
-      "ROI": 3.9198
+      "ROE": 5.066,
+      "ROI": 3.9197
     },
     {
       "period": "2025Q4",
@@ -52,10 +77,10 @@
             {
               "issue_id": "kt-breach-2025",
               "title": "무단 소액결제·개인정보 유출",
-              "low_pp": -0.0837,
-              "high_pp": -1.0205,
-              "low_share_pct": 2.9019,
-              "high_share_pct": 35.3705,
+              "low_pp": -0.083,
+              "high_pp": -1.0207,
+              "low_share_pct": 2.8766,
+              "high_share_pct": 35.3785,
               "high_method": "top_down",
               "claims_used": [
                 "kt-breach-fine",
@@ -80,8 +105,8 @@
             }
           ],
           "residual_pp": [
-            -0.2501,
-            0.6867
+            -0.2508,
+            0.6869
           ],
           "unexplained": false
         },
@@ -94,10 +119,10 @@
             {
               "issue_id": "kt-breach-2025",
               "title": "무단 소액결제·개인정보 유출",
-              "low_pp": 0.1181,
-              "high_pp": -0.4871,
+              "low_pp": 0.1185,
+              "high_pp": -0.4872,
               "low_share_pct": 0.0,
-              "high_share_pct": 29.808,
+              "high_share_pct": 29.8171,
               "high_method": "top_down",
               "claims_used": [
                 "kt-breach-wireless-2q",
@@ -121,8 +146,8 @@
             }
           ],
           "residual_pp": [
-            -0.1309,
-            0.4743
+            -0.1313,
+            0.4744
           ],
           "unexplained": false
         }
@@ -188,12 +213,6 @@
       "reason": "원문 미대조"
     },
     {
-      "claim_id": "kt-breach-fine",
-      "gate": "citation",
-      "level": "review",
-      "reason": "원문 미대조"
-    },
-    {
       "claim_id": "kt-breach-wireless-2q",
       "gate": "citation",
       "level": "review",
@@ -201,12 +220,6 @@
     },
     {
       "claim_id": "kt-breach-wireless-3q",
-      "gate": "citation",
-      "level": "review",
-      "reason": "원문 미대조"
-    },
-    {
-      "claim_id": "kt-breach-reversal",
       "gate": "citation",
       "level": "review",
       "reason": "원문 미대조"

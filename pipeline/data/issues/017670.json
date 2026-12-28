@@ -42,6 +42,30 @@
       "title": "개인정보위 과징금 부과",
       "decided_at": "2025-08",
       "planned_amount_krw_m": 134791
+    },
+    {
+      "decision_id": "skt-board-513",
+      "issue_id": "skt-breach-2025",
+      "body": "board",
+      "title": "SKT 디지털 Trust 정보보호 기금 출연(안)",
+      "decided_at": "2025-06-18",
+      "result": "원안가결",
+      "planned_amount_krw_m": null,
+      "citation": {
+        "rcept_no": "20260318000532"
+      }
+    },
+    {
+      "decision_id": "skt-board-517",
+      "issue_id": "skt-breach-2025",
+      "body": "board",
+      "title": "사이버침해사고 영향에 따른 2025년 3분기 배당(안)에 대한 보고",
+      "decided_at": "2025-10-29",
+      "result": "보고",
+      "planned_amount_krw_m": null,
+      "citation": {
+        "rcept_no": "20260318000532"
+      }
     }
   ],
   "claims": [
@@ -61,9 +85,13 @@
       "attribution_certainty": "direct",
       "decision_id": "skt-package",
       "citation": {
-        "source_title": "SKT 2025 연결재무제표(6-K)",
-        "source_url": "https://www.sec.gov/Archives/edgar/data/1015650/000119312526160182/d103525d6k.htm",
-        "quote": null
+        "source_type": "filing",
+        "source_title": "SKT 2025 사업보고서",
+        "rcept_no": "20260318000532",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000532",
+        "quote": "고객감사 패키지 및 위약금 면제로 인하여 454,143백만원이 차감되어 있습니다",
+        "verified_quote": "고객감사 패키지 및 위약금 면제로 인하여 454,143백만원이 차감되어 있습니다",
+        "verified_at": "2026-12-28"
       }
     },
     {
@@ -81,16 +109,21 @@
       "amount_certainty": "disclosed",
       "attribution_certainty": "direct",
       "citation": {
-        "source_title": "SKT 2025 연결재무제표(6-K)",
-        "source_url": "https://www.sec.gov/Archives/edgar/data/1015650/000119312526160182/d103525d6k.htm",
-        "quote": null
+        "source_type": "filing",
+        "source_title": "SKT 2025 사업보고서",
+        "rcept_no": "20260318000532",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000532",
+        "quote": "사이버 침해 사고에 대한 후속조치로 인한 영업비용 211,998",
+        "quote_unit": "백만원",
+        "verified_quote": "사이버 침해 사고에 대한 후속조치로 인한 영업비용 211,998",
+        "verified_at": "2026-12-28"
       }
     },
     {
       "claim_id": "skt-breach-fine",
       "issue_id": "skt-breach-2025",
       "account": "non_operating_expense",
-      "amount_krw_m": -134791,
+      "amount_krw_m": -134799,
       "recognized_period": "2025Q3",
       "tax_deductible": false,
       "recurrence": "one_off",
@@ -98,9 +131,14 @@
       "attribution_certainty": "direct",
       "decision_id": "skt-pipc",
       "citation": {
-        "source_title": "SKT 2025 연결재무제표(6-K)",
-        "source_url": "https://www.sec.gov/Archives/edgar/data/1015650/000119312526160182/d103525d6k.htm",
-        "quote": null
+        "source_type": "filing",
+        "source_title": "SKT 2025 사업보고서",
+        "rcept_no": "20260318000532",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000532",
+        "quote": "잡손실 과징금 134,799",
+        "quote_unit": "백만원",
+        "verified_quote": "잡손실 과징금 134,799",
+        "verified_at": "2026-12-28"
       }
     },
     {

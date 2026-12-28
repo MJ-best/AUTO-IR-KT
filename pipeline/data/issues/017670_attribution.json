@@ -3,33 +3,58 @@
   "publish_status": "needs_review",
   "trend": [
     {
+      "period": "2023Q4",
+      "ROE": null,
+      "ROI": null
+    },
+    {
+      "period": "2024Q1",
+      "ROE": null,
+      "ROI": null
+    },
+    {
+      "period": "2024Q2",
+      "ROE": null,
+      "ROI": null
+    },
+    {
+      "period": "2024Q3",
+      "ROE": 9.3917,
+      "ROI": 6.474
+    },
+    {
+      "period": "2024Q4",
+      "ROE": 11.7276,
+      "ROI": 6.4045
+    },
+    {
       "period": "2025Q1",
-      "ROE": 12.0457,
+      "ROE": 11.6123,
       "ROI": 6.6337
     },
     {
       "period": "2025Q2",
-      "ROE": 9.786,
+      "ROE": 9.354,
       "ROI": 5.9061
     },
     {
       "period": "2025Q3",
-      "ROE": 6.1362,
-      "ROI": 4.2122
+      "ROE": 5.6982,
+      "ROI": 4.2123
     },
     {
       "period": "2025Q4",
-      "ROE": 2.8955,
+      "ROE": 2.8952,
       "ROI": 3.6229
     },
     {
       "period": "2026Q1",
-      "ROE": 2.472,
+      "ROE": 2.4718,
       "ROI": 3.47
     },
     {
       "period": "2026Q2",
-      "ROE": 4.5994,
+      "ROE": 4.5993,
       "ROI": 3.8553
     },
     {
@@ -44,18 +69,18 @@
       "target": "2025Q4",
       "metrics": {
         "ROE": {
-          "base": 12.0457,
-          "target": 2.8955,
-          "change": -9.1501,
-          "denominator_effect_pp": -0.9423,
+          "base": 11.6123,
+          "target": 2.8952,
+          "change": -8.7171,
+          "denominator_effect_pp": -0.9084,
           "issues": [
             {
               "issue_id": "skt-breach-2025",
               "title": "유심 정보 유출",
-              "low_pp": -4.8248,
-              "high_pp": -4.8248,
-              "low_share_pct": 52.7295,
-              "high_share_pct": 52.7295,
+              "low_pp": -4.8249,
+              "high_pp": -4.8249,
+              "low_share_pct": 55.3495,
+              "high_share_pct": 55.3495,
               "high_method": "bottom_up",
               "claims_used": [
                 "skt-breach-revenue",
@@ -70,7 +95,7 @@
               "low_pp": 0.0,
               "high_pp": -1.4203,
               "low_share_pct": 0.0,
-              "high_share_pct": 15.5218,
+              "high_share_pct": 16.2929,
               "high_method": "bottom_up",
               "claims_used": [
                 "skt-restructure-cost"
@@ -79,15 +104,15 @@
             }
           ],
           "residual_pp": [
-            -3.383,
-            -1.9628
+            -2.9839,
+            -1.5636
           ],
-          "unexplained": true
+          "unexplained": false
         },
         "ROI": {
           "base": 6.6337,
           "target": 3.6229,
-          "change": -3.0107,
+          "change": -3.0108,
           "denominator_effect_pp": -0.2457,
           "issues": [
             {
@@ -95,8 +120,8 @@
               "title": "유심 정보 유출",
               "low_pp": -2.2488,
               "high_pp": -2.2488,
-              "low_share_pct": 74.6911,
-              "high_share_pct": 74.6911,
+              "low_share_pct": 74.6894,
+              "high_share_pct": 74.6894,
               "high_method": "bottom_up",
               "claims_used": [
                 "skt-breach-revenue",
@@ -110,7 +135,7 @@
               "low_pp": 0.0,
               "high_pp": -0.8439,
               "low_share_pct": 0.0,
-              "high_share_pct": 28.0313,
+              "high_share_pct": 28.0306,
               "high_method": "bottom_up",
               "claims_used": [
                 "skt-restructure-cost"
@@ -120,7 +145,7 @@
           ],
           "residual_pp": [
             -0.5163,
-            0.3277
+            0.3276
           ],
           "unexplained": false
         }
@@ -148,7 +173,7 @@
       "expected": 375100,
       "tolerance": 200,
       "note": "2025년 연간 순이익 3,751억원",
-      "actual": 375122,
+      "actual": 375084,
       "ok": true
     },
     {
@@ -175,7 +200,7 @@
       "expected": 1194153,
       "tolerance": 100,
       "note": "공시 누적",
-      "actual": 1194138,
+      "actual": 1194153,
       "ok": true
     },
     {
@@ -211,30 +236,13 @@
       "metric": "net_income",
       "values": [
         394800,
+        394805,
         446500
       ],
-      "used": 446500
+      "used": 394805
     }
   ],
   "claim_flags": [
-    {
-      "claim_id": "skt-breach-revenue",
-      "gate": "citation",
-      "level": "review",
-      "reason": "원문 미대조"
-    },
-    {
-      "claim_id": "skt-breach-opex",
-      "gate": "citation",
-      "level": "review",
-      "reason": "원문 미대조"
-    },
-    {
-      "claim_id": "skt-breach-fine",
-      "gate": "citation",
-      "level": "review",
-      "reason": "원문 미대조"
-    },
     {
       "claim_id": "skt-restructure-cost",
       "gate": "citation",

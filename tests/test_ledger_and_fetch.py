@@ -44,13 +44,13 @@ class Ledger(unittest.TestCase):
             led = ledger.load(code)
             s = led.series()
             for m in ("net_income", "operating_income"):
-                self.assertEqual(len(s[m]), 11, (code, m))
+                self.assertEqual(len(s[m]), 12, (code, m))
             self.assertTrue(led.run_checks())
             self.assertEqual([c for c in led.run_checks() if not c["ok"]], [])
 
     def test_conflict_is_kept(self):
         self.assertEqual(ledger.load("017670").conflicts(),
-                         [{"period": "2024Q4", "metric": "net_income", "values": [394800, 446500], "used": 446500}])
+                         [{"period": "2024Q4", "metric": "net_income", "values": [394800, 394805, 446500], "used": 394805}])
 
     def test_filing_beats_supplement_and_latest_filing_wins(self):
         led = ledger.Ledger("x")
@@ -87,6 +87,16 @@ class Fetch(unittest.TestCase):
     def test_corrected_filing_keeps_history(self):
         a, b = {"period": "2025Q1", "rcept_no": "1", "net_income": 1}, {"period": "2025Q1", "rcept_no": "2", "net_income": 2}
         self.assertEqual(ft.merge_history([a], [a, b]), [a, b])
+
+    def test_dropped_connection_is_retried(self):
+        from pipeline.adapters import dart
+        ok = mock.MagicMock()
+        ok.__enter__.return_value.read.return_value = b"{}"
+        ok.__enter__.return_value.headers = {}
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(dart.time, "sleep"), \
+                mock.patch.object(dart.urllib.request, "urlopen", side_effect=[ConnectionResetError(), ok]) as op:
+            self.assertEqual(dart.DartClient("k", Path(d))._get_bytes("x", {}), b"{}")
+            self.assertEqual(op.call_count, 2)
 
     def test_main_end_to_end_with_fake_dart(self):
         class Fake:

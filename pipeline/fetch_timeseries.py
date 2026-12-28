@@ -99,8 +99,17 @@ def _extract_period_metrics(rows: List[Dict[str, Any]], is_annual: bool = False)
     }
 
 
+def known_corp_code(stock_code: str) -> Optional[str]:
+    """이미 수집한 회사는 전 상장사 목록(수 MB)을 다시 받지 않는다."""
+    for f in sorted((ROOT / "pipeline/data").glob(f"{stock_code}_*_e2e_enriched.json")):
+        code = json.loads(f.read_text(encoding="utf-8")).get("company", {}).get("corp_code")
+        if code:
+            return code
+    return None
+
+
 def fetch_reports(client: DartClient, stock_code: str, specs: List[Tuple[str, str, str]], fs_div: str = "CFS", refresh: bool = False) -> Dict[str, Dict[str, Any]]:
-    corp_code = client.get_corp_code(stock_code)["corp_code"]
+    corp_code = known_corp_code(stock_code) or client.get_corp_code(stock_code)["corp_code"]
     raw_dir = ROOT / "pipeline/data/raw"
     raw_dir.mkdir(parents=True, exist_ok=True)
     fetched: Dict[str, Dict[str, Any]] = {}
