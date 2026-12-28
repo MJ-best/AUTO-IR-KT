@@ -112,6 +112,17 @@ class DartClient:
         data = self._get_json("list.json", params)
         return data.get("list", [])
 
+    def list_all_disclosures(self, corp_code: str, bgn_de: str, end_de: str) -> List[Dict[str, Any]]:
+        """기간 안의 모든 유형 공시(정기·주요사항·거래소 등)를 페이지를 넘기며 모은다."""
+        out: List[Dict[str, Any]] = []
+        page = 1
+        while True:
+            data = self._get_json("list.json", {"corp_code": corp_code, "bgn_de": bgn_de, "end_de": end_de, "page_count": 100, "page_no": page})
+            out += data.get("list", [])
+            if page >= int(data.get("total_page", 1)):
+                return out
+            page += 1
+
     def get_financial_statements(
         self,
         corp_code: str,

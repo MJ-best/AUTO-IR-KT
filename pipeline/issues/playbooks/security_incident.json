@@ -38,5 +38,27 @@
       "look_for": "보안 설비·소프트웨어",
       "expected": true
     }
-  ]
+  ],
+  "detect": {
+    "terms": "침해 ?사고|사이버 ?(?:침해|공격)|해킹|랜섬웨어|정보 ?유출|소액 ?결제 ?(?:피해|사고)",
+    "rows": [
+      {
+        "label": "@terms"
+      },
+      {
+        "label": "전입|기존 충당부채의 증가",
+        "account": "provision_expense",
+        "member": "MiscellaneousOther",
+        "only_with_issue": true
+      },
+      {
+        "label": "환입",
+        "account": "provision_reversal",
+        "member": "MiscellaneousOther",
+        "only_with_issue": true,
+        "exclude": "대손|재고|손실환입"
+      }
+    ],
+    "board_terms": "정보보호|정보보안"
+  }
 }

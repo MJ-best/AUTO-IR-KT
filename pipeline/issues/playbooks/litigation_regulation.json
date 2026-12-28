@@ -26,5 +26,15 @@
       "look_for": "우발부채 주석",
       "expected": true
     }
-  ]
+  ],
+  "detect": {
+    "terms": "과징금|과태료|손해배상|청구금액",
+    "rows": [
+      {
+        "label": "과징금|과태료|소송.{0,6}비용",
+        "account": "non_operating_expense",
+        "exclude": "이전|납부|충당"
+      }
+    ]
+  }
 }

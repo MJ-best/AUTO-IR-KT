@@ -8,15 +8,16 @@ from pipeline import metrics
 from pipeline.issues.attribute import active, effect_of
 
 STRONG_MIN_LOW, PARTIAL_MIN_HIGH = 33.0, 10.0
-_KO = {"조": 1_000_000.0, "억": 100.0, "백만": 1.0, "만": 0.01}
+_KO = {"조": 1_000_000.0, "천억": 100_000.0, "백억": 10_000.0, "억": 100.0, "천만": 10.0, "백만": 1.0, "만": 0.01, "천": 0.001}
+_UNITS = "|".join(_KO)
 
 
 def amounts_in(text: str) -> List[float]:
     """한국어 금액 표현 -> 백만원. '539억7900만원' -> 53979, '1조 732억원' -> 1073200"""
     out = []
-    unit = r"\d[\d,]*(?:\.\d+)?\s*(?:조|억|백만|만)"
+    unit = rf"\d[\d,]*(?:\.\d+)?\s*(?:{_UNITS})"
     for m in re.finditer(rf"{unit}(?:\s*{unit})*\s*원", text):
-        parts = re.findall(r"(\d[\d,]*(?:\.\d+)?)\s*(조|억|백만|만)", m.group())
+        parts = re.findall(rf"(\d[\d,]*(?:\.\d+)?)\s*({_UNITS})", m.group())
         out.append(sum(float(n.replace(",", "")) * _KO[u] for n, u in parts))
     return out
 
@@ -31,8 +32,9 @@ def check_citation(claim: Dict[str, Any], source_text: Optional[str]) -> Optiona
     if source_text is not None and squash(quote) not in squash(source_text):
         return "인용문이 원문에 없음"
     # 표에서 딴 인용문은 단위가 표 머리에 있어 quote_unit으로 준다
-    found = [float(n.replace(",", "")) for n in re.findall(r"\d[\d,]*", quote)] if cit.get("quote_unit") == "백만원" else amounts_in(quote)
-    want = abs(claim["amount_krw_m"])
+    found = [float(n.replace(",", "")) for n in re.findall(r"\d[\d,]*", quote)] if cit.get("quote_unit") else amounts_in(quote)
+    found = [n * {"천원": 0.001, "원": 1e-6, "억원": 100.0}.get(cit.get("quote_unit"), 1.0) for n in found]
+    want = cit.get("cumulative_krw_m") or abs(claim["amount_krw_m"])  # 분기 금액은 누적 공시액의 차이라 인용문에는 누적액이 있다
     if not any(abs(a - want) <= max(1.0, want * 0.001) for a in found):
         return "금액이 인용문에 없음"
     return None
