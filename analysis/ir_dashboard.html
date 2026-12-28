@@ -39,15 +39,17 @@
 
 <section id="s-map">
 <h2>KT 재무 구조와 사안이 잡힌 자리</h2>
-<div class="bar"><div class="seg" role="group" aria-label="도식" style="flex-wrap:wrap"><button type="button" id="t-flow" data-t="flow" aria-pressed="true">손익 흐름</button><button type="button" id="t-dupont" data-t="dupont" aria-pressed="false">ROE 분해</button><button type="button" id="t-funds" data-t="funds" aria-pressed="false">자금 순환</button><button type="button" id="t-tree" data-t="tree" aria-pressed="false">사업 지도</button></div>
-<label data-only="flow">분기 <select class="dash-select" id="sel-q" data-draw="selQ" data-source="quarters" aria-label="손익 흐름 분기"></select></label></div>
+<div class="bar"><div class="seg" role="group" aria-label="도식" style="flex-wrap:wrap"><button type="button" id="t-flow" data-t="flow" aria-pressed="true">손익 흐름</button><button type="button" id="t-dupont" data-t="dupont" aria-pressed="false">ROE 분해</button><button type="button" id="t-funds" data-t="funds" aria-pressed="false">자금 순환</button><button type="button" id="t-bs" data-t="bs" aria-pressed="false">자산·부채</button><button type="button" id="t-cash" data-t="cash" aria-pressed="false">현금 전환·배분</button><button type="button" id="t-tree" data-t="tree" aria-pressed="false">사업 지도</button></div>
+<label data-only="flow bs cash">분기 <select class="dash-select" id="sel-q" data-draw="selQ" data-source="quarters" aria-label="도식 분기"></select></label></div>
 <div class="cd" id="c-map" data-embeddable>
 <p class="mu" data-only="flow">매출이 비용으로 빠지고 이익으로 남는 흐름입니다. 아래 카드는 그 분기에 잡힌 사안이고, 점선이 닿은 이익을 바꿨습니다.</p>
 <p class="mu" data-only="dupont" hidden>ROE = 순이익률 × 총자산회전율 × 자본승수. 아래 ‘비교 시작·끝’에서 고른 두 분기를 비교하며, 카드의 %p는 사안별 ROE 기여입니다.</p>
 <p class="mu" data-only="funds" hidden>조달한 돈이 사업을 거쳐 현금으로 돌아오는 구조입니다. 재무 수치는 2026년 3분기, 카드는 2023년 4분기 이후 잡힌 세전 금액의 합계(억원)입니다.</p>
+<p class="mu" data-only="bs" hidden>왼쪽은 돈을 쓴 곳, 오른쪽은 돈을 구한 곳입니다. 아래 카드는 고른 분기까지 자산이나 부채에 잡힌 사안입니다. 운전자본은 매출채권 + 재고 − 매입채무이며, 늘어난 만큼 현금이 영업에 묶입니다.</p>
+<p class="mu" data-only="cash" hidden>현금전환주기는 재고일수 + 채권 회수일수 − 채무 지급일수로, 짧을수록 현금이 빨리 돌아옵니다. 최근 4개 분기 매출과 영업비용으로 계산했습니다. 오른쪽은 그해 1월부터 고른 분기까지 번 현금을 어디에 썼는지입니다.</p>
 <p class="mu" data-only="tree" hidden>전사에서 부문, 회사, 사안·수주로 이어지는 지도입니다. 색 카드는 사안, 흰 카드는 주요 수주입니다. 회사를 공시에서 확인하지 못한 사안은 전사에 바로 이었습니다.</p>
 <p class="mu hint">그림을 옆으로 밀면 나머지가 보입니다.</p>
-<div class="dg" tabindex="0" role="group" aria-label="재무 구조 도식"><div class="ch" data-draw="map" data-source="quarters segments claims issues impacts funds placed tree"></div></div>
+<div class="dg" tabindex="0" role="group" aria-label="재무 구조 도식"><div class="ch" data-draw="map" data-source="quarters segments claims issues impacts funds placed tree balance"></div></div>
 </div>
 </section>
 
@@ -123,7 +125,7 @@ const link=(el,u,t)=>{if(/^https:\/\//.test(u)){const a=document.createElement('
 const fail=(el,id)=>{if(dash.data(id).status==='error')el.textContent='데이터를 불러오지 못했습니다.'};
 const DR=['lead','selQ','map','selA','selB','wf','iss','time','dtitle','dsum','claims','dec'];
 const sync=()=>{document.querySelectorAll('.k [data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.m));document.querySelectorAll('.k [data-y]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.y===S.y));
- document.querySelectorAll('.k [data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===S.t));document.querySelectorAll('.k [data-only]').forEach(e=>e.hidden=e.dataset.only!==S.t);
+ document.querySelectorAll('.k [data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===S.t));document.querySelectorAll('.k [data-only]').forEach(e=>e.hidden=!e.dataset.only.split(' ').includes(S.t));
  const p=parts();document.querySelectorAll('[data-note=top]').forEach(e=>e.hidden=!(p&&p.some(r=>r.method==='top_down')));document.querySelectorAll('[data-note=warn]').forEach(e=>e.hidden=!(p&&p.some(r=>r.warn)));
  const d=rows('decisions');document.querySelectorAll('[data-box=dec]').forEach(e=>e.hidden=!(d&&d.some(x=>x.key===S.key)))};
 const go=o=>{Object.assign(S,o);sync();DR.forEach(n=>dash.draw(n))};
@@ -150,7 +152,36 @@ const box=(s,x,y,w,h,o)=>{const g=s.append('g');g.append('rect').attr('x',x).att
  const L=o.lines,n=L.length,lh=20;L.forEach((l,i)=>{const t=g.append('text').attr('x',o.left?x+12:x+w/2).attr('y',y+h/2+5+(i-(n-1)/2)*(lh+(o.big?3:0))).attr('text-anchor',o.left?'start':'middle').text(l.t).style('font-weight',l.b?600:400).style('font-size',l.b&&o.big?'20px':null).style('fill',o.dark?'var(--color-bg)':l.m?'var(--cds-text-secondary)':INK);fit(t,w-16)});return g};
 const chip=(o,s,x,y,w,c)=>{const col=c.v==null||c.v===0?LN:C[c.v<0?1:0],on=c.key&&c.key===S.key,g=box(s,x,y,w,46,{left:1,fill:col,fo:on?.3:.12,stroke:col,sw:on?2.5:1.3,dash:c.dash,lines:[{t:c.t,b:1},{t:c.s,m:1}]});g.on('pointermove',ev=>o.show(ev,`${c.t}\n${c.s}`)).on('pointerleave',o.hide);if(c.key)g.style('cursor','pointer').on('click',()=>go({key:c.key}));return g};
 const curve=(s,x1,y1,x2,y2,c)=>s.append('path').attr('d',`M${x1},${y1}C${(x1+x2)/2},${y1} ${(x1+x2)/2},${y2} ${x2},${y2}`).style('fill','none').style('stroke',c||LN).style('stroke-width',1.4);
+const heads=(s,L)=>L.forEach(([t,x])=>s.append('text').attr('class','t').attr('x',x).attr('y',14).attr('text-anchor','middle').text(t));
+const picked=()=>{const d=rows('balance'),q=rows('quarters');if(!d||!q)return;const P=S.q||q.at(-1).period,r=d.find(x=>x.period===P),e=d.find(x=>x.period===`${+P.slice(0,4)-1}Q4`);return r&&e&&{P,r,e}};
 const MAP={
+bs(el){const k=picked(),cs=rows('claims'),is=rows('issues');if(!k||!cs||!is)return;const {P,r,e}=k,L=[],R=[];
+ cs.filter(c=>c.from<=P&&c.amount!=null).forEach(c=>{const n=is.find(i=>i.key===c.key),z={key:c.key,v:c.amount,t:n.title},a=f0(Math.abs(c.amount));if(n.kind==='손상차손')L.push({...z,s:`무형자산 ${a}억 감소 (${c.when})`});else if(c.account.startsWith('충당부채'))R.push({...z,s:`충당부채 ${a}억 ${c.amount<0?'증가':'감소'} (${c.from===c.to?c.when:c.to<=P?'여러 분기 합':'3분기까지 합'})`})});
+ if(P>='2026Q3')R.push({t:'자사주 매입·소각 계획',dash:1,s:'자본 7,500억 감소 예정'});
+ const W=Math.max(1000,el.clientWidth),n=Math.max(L.length,R.length,1),H=322+n*56,o=start(el,H,`${full(P)} 자산과 부채, 운전자본`),{s}=o;s.attr('width',W);const w=W*.26,top=26,ch=250,x2=w+8;
+ heads(s,[['자금운용 (자산)',w/2],['자금조달 (부채·자본)',x2+w/2]]);
+ const pc=v=>` (${fx(v/r.assets*100,0)}%)`,stack=(x,w,P0,H0,tot)=>{let y=top;P0.forEach(p=>{const h=p.v/tot*H0;box(s,x,y,w,h-3,{...p.o,lines:h>46&&p.m?[{t:p.t,b:1},{t:p.m,m:1}]:[{t:p.t,b:1}]});y+=h})};
+ stack(0,w,[{v:r.cur_assets,t:`유동자산 ${jo(r.cur_assets)}${pc(r.cur_assets)}`},{v:r.non_assets,t:`비유동자산 ${jo(r.non_assets)}${pc(r.non_assets)}`,m:`이 중 무형자산 ${jo(r.intangible)}`,o:{fill:LN,fo:.15}}],ch,r.assets);
+ stack(x2,w,[{v:r.cur_liab,t:`유동부채 ${jo(r.cur_liab)}${pc(r.cur_liab)}`},{v:r.non_liab,t:`비유동부채 ${jo(r.non_liab)}${pc(r.non_liab)}`,m:`부채 중 충당부채 ${jo(r.provisions)}`},{v:r.equity,t:`자본 ${jo(r.equity)}${pc(r.equity)}`,o:{fill:C[2],fo:.2,stroke:C[2]}}],ch,r.assets);
+ [[L,0,'자산에 잡힌 사안'],[R,x2,'부채·자본에 잡힌 사안']].forEach(([A,x,h])=>{s.append('text').attr('class','t').attr('x',x+w/2).attr('y',306).attr('text-anchor','middle').text(A.length?h:'이 분기까지 등록된 사안 없음');A.forEach((c,i)=>chip(o,s,x,318+i*56,w,c))});
+ const x0=2*w+48,g=70,tw=(W-x0-g)/2,cw=tw/2-3,nw=b=>b.receivables+b.inventory-b.payables,mx=Math.max(...[r,e].flatMap(b=>[b.receivables+b.inventory,b.payables]));
+ [[e,x0],[r,x0+tw+g]].forEach(([b,x])=>{heads(s,[[`${b.label} 운전자본`,x+tw/2]]);const N=nw(b),Z=v=>v/mx*ch,col=(X,A)=>{let y=top;A.forEach(([t,v,d])=>{const h=Math.max(d?42:24,Z(v));box(s,X,y,cw,h-3,{dash:d,stroke:d?INK:LN,lines:h>40?[{t,m:1},{t:jo(d?N:v),b:1}]:[{t:`${t} ${jo(v)}`,m:1}]});y+=h})};
+  col(x,[['매출채권',b.receivables],['재고',b.inventory],...(N<0?[['운전자본',-N,1]]:[])]);col(x+cw+6,[['매입채무',b.payables],...(N>=0?[['운전자본',N,1]]:[])])});
+ const dl=nw(r)-nw(e),mx0=x0+tw+g/2;s.append('path').attr('d',`M${mx0-24},140h46m-6,-5l6,5l-6,5`).style('fill','none').style('stroke',INK).style('stroke-width',1.6);s.append('text').attr('x',mx0).attr('y',128).attr('text-anchor','middle').text((dl>0?'+':'')+jo(dl)).style('font-weight',600).style('font-size','13px');
+ box(s,x0,318,W-x0-1,46,{lines:[{t:`운전자본 ${jo(Math.abs(dl))} ${dl>0?'증가: 현금이 그만큼 더 묶임':'감소: 현금이 그만큼 풀림'}`,b:1},{t:'운전자본에 잡힌 것으로 확인된 사안은 없습니다.',m:1}]})},
+cash(el){const k=picked(),cs=rows('claims'),is=rows('issues');if(!k||!cs||!is)return;const {P,r,e}=k,W=Math.max(1000,el.clientWidth),hit=[];
+ cs.filter(c=>c.from<=P&&(c.account==='투자'||c.key==='kt-breach-2025'&&c.account==='영업외비용')).forEach(c=>hit.push({key:c.key,v:c.amount,dash:1,t:is.find(i=>i.key===c.key).title,s:c.amount==null?'보안 투자 집행액 미확인':`과징금 ${f0(-c.amount)}억, 납부 시기 미확인`}));
+ if(P>='2026Q3')hit.push({t:'자사주 매입·소각 계획',dash:1,s:`3년 7,500억, 올해 취득 ${f0(-r.treasury)}억`});
+ const lw=W*.44,x0=W*.5,rw=W-x0,per=2,nr=Math.ceil(hit.length/per),H=372+Math.max(1,nr)*56,o=start(el,H,`${full(P)} 현금전환주기와 현금 배분`),{s}=o;s.attr('width',W);
+ const ok=b=>b.dso!=null,cc=b=>b.dio+b.dso-b.dpo,mx=Math.max(...[r,e].filter(ok).flatMap(b=>[b.dio+b.dso,b.dpo]),1);
+ [e,r].forEach((b,i)=>{const y=26+i*132;s.append('text').attr('x',0).attr('y',y-8).text(b.label+(ok(b)?`  현금전환주기 ${fx(cc(b),1)}일`:'')).style('font-weight',600);if(!ok(b)){s.append('text').attr('class','t').attr('x',0).attr('y',y+30).text('앞선 4개 분기 자료가 없어 계산하지 못합니다.');return}
+  const z=v=>v/mx*lw,d=Math.max(z(b.dio),104);box(s,0,y,d-3,40,{fill:LN,fo:.3,lines:[{t:`재고 ${fx(b.dio,1)}일`}]});box(s,d,y,z(b.dio+b.dso)-d,40,{dark:1,lines:[{t:`채권 회수 ${fx(b.dso,1)}일`,b:1}]});box(s,0,y+46,z(b.dpo),40,{fill:C[2],fo:.2,stroke:C[2],lines:[{t:`채무 지급 ${fx(b.dpo,1)}일`,b:1}]})});
+ if(ok(r)&&ok(e)){const d=cc(r)-cc(e);box(s,0,284,lw,60,{lines:[{t:`${e.label}보다 ${fx(Math.abs(d),1)}일 ${d>0?'늘어남: 현금 회수가 늦어짐':'줄어듦: 현금 회수가 빨라짐'}`,b:1},{t:'직접 이어진 것으로 확인된 사안은 없습니다.',m:1}]})}
+ const U=[['유형자산·부동산 투자',r.capex],['무형자산 투자',r.intangibles],['기타 투자(순액)',r.other_investing],['배당',r.dividends],['자사주 취득',r.treasury],['차입 − 상환',r.borrowing],['리스·기타 재무',r.other_financing]],bx=x0+128,big=Math.max(...U.map(u=>Math.abs(u[1])),1),lx=bx+150,bw=W-lx-118;
+ heads(s,[['번 현금',x0+50],['쓴 곳 (연초 이후 누적)',lx+bw/2]]);box(s,x0,26,100,274,{dark:1,big:1,lines:[{t:'영업현금'},{t:jo(r.ocf),b:1},{t:`1~${P.at(-1)}분기`}]});
+ U.forEach(([t,v],i)=>{const y=26+i*40,c=v>0?C[2]:'var(--cds-chart-muted)',h=Math.max(2,Math.abs(v)/big*bw);curve(s,x0+100,163,bx-4,y+15);s.append('text').attr('class','t').attr('x',bx).attr('y',y+20).text(t);s.append('rect').attr('x',lx).attr('y',y+5).attr('width',h).attr('height',20).attr('rx',4).style('fill',c);s.append('text').attr('x',lx+h+8).attr('y',y+20).text(v>0?`+${jo(v)} 유입`:r.ocf>0?`${jo(-v)} (${fx(-v/r.ocf*100,0)}%)`:jo(-v)).style('font-weight',600)});
+ s.append('text').attr('x',x0).attr('y',324).text(`남은 현금 변화 ${r.cash_change>0?'+':''}${jo(r.cash_change)}`).style('font-weight',600);if(r.rd!=null)s.append('text').attr('class','t').attr('x',x0+190).attr('y',324).text(`연구개발비 ${f0(r.rd)}억은 위 금액에 이미 포함`);
+ if(!hit.length)s.append('text').attr('class','t').attr('x',x0).attr('y',362).text('현금이 언제 얼마나 오갔는지 확인된 사안은 없습니다.');const cw=rw/per-6;hit.forEach((c,i)=>chip(o,s,x0+(i%per)*(cw+10),344+Math.floor(i/per)*56,cw,c))},
 flow(el){const q=rows('quarters'),sg0=rows('segments'),cs=rows('claims'),is=rows('issues');if(!q||!sg0||!cs||!is)return;const r=q.find(x=>x.period===(S.q||q.at(-1).period)),P=r.period;
  const hit=cs.filter(c=>c.amount!=null&&c.from<=P&&P<=c.to).map(c=>{const n=is.find(i=>i.key===c.key),part=c.split&&c.split.split(' / ').find(t=>t.startsWith(r.label)),v=part?+part.replace(/.*약 /,'').replace(/,/g,''):c.amount;return{key:c.key,v,op:c.in_roi,t:n.title,dash:!!part||c.link!=='직접',s:`${c.account} ${part?'약 ':''}${won(v)}억${part?' (추정)':c.from!==c.to?` (여러 분기 합)`:''}`}});
  const W=Math.max(860,el.clientWidth),per=Math.max(1,Math.floor(W/250)),nr=Math.ceil(hit.length/per),H=330+(hit.length?nr*56+14:34),o=start(el,H,`${full(P)} 손익 흐름과 사안`),{s}=o,g=W/860,xL=0,wL=150,xC=W*.3,wC=140,xR=W*.6,wR=140,xN=W-140,top=26,ch=250;

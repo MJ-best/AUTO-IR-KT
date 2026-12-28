@@ -64,6 +64,13 @@ class Dashboard(unittest.TestCase):
         self.assertEqual(keys, {r["key"] for r in rows("tree") if r["kind"] == "issue"})
         self.assertEqual(keys, {r["key"] for r in rows("placed") if r["key"]})
 
+    def test_balance_and_cash_uses_add_up(self):
+        uses = ("ocf", "capex", "intangibles", "other_investing", "dividends", "treasury", "borrowing", "other_financing")
+        for b in rows("balance"):
+            self.assertAlmostEqual(b["cur_assets"] + b["non_assets"], b["assets"], delta=2, msg=b["period"])
+            self.assertAlmostEqual(b["cur_liab"] + b["non_liab"] + b["equity"], b["assets"], delta=2, msg=b["period"])
+            self.assertAlmostEqual(sum(b[k] for k in uses), b["cash_change"], delta=5, msg=b["period"])
+
 
 if __name__ == "__main__":
     unittest.main()

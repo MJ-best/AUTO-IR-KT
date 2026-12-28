@@ -98,6 +98,58 @@ def segments(stock: str) -> List[Dict[str, Dict[str, float]]]:
     return three
 
 
+def balance(stock: str, series: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """분기말 재무상태, 운전자본, 현금전환주기, 연초 이후 현금 사용(억원). 합계가 공시와 다르면 멈춘다."""
+    rows = []
+    rd = json.loads((ledger.DATA / f"{stock}_2026Q3_e2e_enriched.json").read_text(encoding="utf-8"))
+    for path in sorted((ledger.DATA / "raw").glob(f"{stock}_cfs_*.json")):
+        tag = path.stem[-6:]
+        p = f"{tag[:4]}Q4" if tag.endswith("FY") else tag
+        if p < "2023Q4":
+            continue
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        doc = doc if isinstance(doc, list) else doc["list"]
+
+        def get(div: str, *keys: str) -> float:
+            """계정코드 또는 띄어쓰기를 뺀 계정명으로 찾는다. 분기마다 계정명의 띄어쓰기가 다르다."""
+            r = next((r for k in keys for r in doc if r["sj_div"] in div.split("|") and k in (r["account_id"], r["account_nm"].replace(" ", ""))), None)
+            if r is None and keys[0] == "ifrs-full_DividendsPaidClassifiedAsFinancingActivities":
+                return 0.0  # 배당이 없던 분기는 공시에 항목 자체가 없다(2026년 1분기: 나머지 항목 합 = 재무활동 합계)
+            if r is None:
+                raise SystemExit(f"{p} 계정 없음: {keys}")
+            return float(r["thstrm_amount"] or 0) / 1e6
+
+        bs = {"assets": get("BS", "ifrs-full_Assets"), "cur_assets": get("BS", "ifrs-full_CurrentAssets"), "non_assets": get("BS", "ifrs-full_NoncurrentAssets"),
+              "cur_liab": get("BS", "ifrs-full_CurrentLiabilities"), "non_liab": get("BS", "ifrs-full_NoncurrentLiabilities"), "equity": get("BS", "ifrs-full_Equity"),
+              "intangible": get("BS", "ifrs-full_IntangibleAssetsAndGoodwill"),
+              "provisions": get("BS", "ifrs-full_CurrentProvisions") + get("BS", "ifrs-full_NoncurrentProvisions"),
+              "receivables": get("BS", "ifrs-full_TradeAndOtherCurrentReceivables"), "inventory": get("BS", "ifrs-full_Inventories"), "payables": get("BS", "ifrs-full_TradeAndOtherCurrentPayables")}
+        if abs(bs["cur_assets"] + bs["non_assets"] - bs["assets"]) > 2 or abs(bs["cur_liab"] + bs["non_liab"] + bs["equity"] - bs["assets"]) > 2:
+            raise SystemExit(f"{p} 재무상태표 합계 불일치")
+        ocf, icf, fcf = (get("CF", f"ifrs-full_CashFlowsFromUsedIn{k}Activities") for k in ("Operating", "Investing", "Financing"))
+        cf = {"ocf": ocf, "capex": -get("CF", "유형자산및투자부동산의취득"), "intangibles": -get("CF", "ifrs-full_PurchaseOfIntangibleAssetsClassifiedAsInvestingActivities"),
+              "dividends": -get("CF", "ifrs-full_DividendsPaidClassifiedAsFinancingActivities"), "treasury": -get("CF", "dart_AcquisitionOfTreasuryShares"),
+              "borrowing": get("CF", "ifrs-full_ProceedsFromBorrowingsClassifiedAsFinancingActivities") - get("CF", "ifrs-full_RepaymentsOfBorrowingsClassifiedAsFinancingActivities")}
+        cf["other_investing"] = icf - cf["capex"] - cf["intangibles"]
+        cf["other_financing"] = fcf - cf["dividends"] - cf["treasury"] - cf["borrowing"]
+        cf["cash_change"] = ocf + icf + fcf
+        fx = get("CF", "ifrs-full_EffectOfExchangeRateChangesOnCashAndCashEquivalents")
+        moved = get("BS", "ifrs-full_CashAndCashEquivalents") - next(float(r["thstrm_amount"]) / 1e6 for r in doc if r["sj_div"] == "CF" and r["account_nm"].replace(" ", "").startswith("기초"))
+        if abs(cf["cash_change"] + fx - moved) > 2:
+            raise SystemExit(f"{p} 현금흐름 합계 불일치: {cf['cash_change'] + fx} != {moved}")
+        # 회전일수는 최근 4개 분기 매출·영업비용 기준. 4분기는 연간 값과 같다.
+        if p.endswith("Q4"):
+            rev, op = get("IS|CIS", "ifrs-full_Revenue"), get("IS|CIS", "dart_OperatingIncomeLoss")
+        else:
+            rev, op = metrics.ltm(series["revenue"], p), metrics.ltm(series["operating_income"], p)
+        days = {"dso": None, "dio": None, "dpo": None}
+        if rev is not None and op is not None:
+            days = {"dso": round(bs["receivables"] / rev * 365, 1), "dio": round(bs["inventory"] / (rev - op) * 365, 1), "dpo": round(bs["payables"] / (rev - op) * 365, 1)}
+        rows.append({"period": p, "label": short(p), **{k: eok(v) for k, v in {**bs, **cf}.items()}, **days,
+                     "rd": eok(rd["L3_rd_expense"]["total_2026_ytd_krw_m"]) if p == rd["period"] else None})
+    return rows
+
+
 def ir_views(stock: str, doc: Dict[str, Any], buyback: Dict[str, Any]) -> Dict[str, List[Dict[str, Any]]]:
     """초기 웹앱(web/)의 자금순환 도식과 사업 맵에 사안을 얹은 자료. 재무 수치는 앱과 같은 파일에서 온다."""
     d = json.loads((ledger.DATA / f"{stock}_2026Q3_e2e_enriched.json").read_text(encoding="utf-8"))
@@ -225,6 +277,7 @@ def build(stock: str) -> Dict[str, List[Dict[str, Any]]]:
                      "effect": r2(effect), "status": w["status"], "quote": w["quote"], "url": dart_url(w["rcept_no"]), "amount_url": w.get("amount_url", "")})
     out["watch"] = rows
 
+    out["balance"] = balance(stock, series)
     out.update(ir_views(stock, doc, next(w for w in watch["items"] if w["id"] == "buyback")))
 
     prev = metrics.shift(last, -4)
