@@ -15,6 +15,7 @@
       "amount_certainty": "disclosed",
       "attribution_certainty": "direct",
       "scope": "CFS",
+      "entity": null,
       "note": null,
       "mentions": 1,
       "citation": {
@@ -42,6 +43,7 @@
       "amount_certainty": "disclosed",
       "attribution_certainty": "direct",
       "scope": "OFS",
+      "entity": null,
       "note": "별도 재무제표에만 있음. 연결에서는 지워졌을 수 있음",
       "mentions": 1,
       "citation": {
@@ -68,6 +70,7 @@
       "amount_certainty": "disclosed",
       "attribution_certainty": "direct",
       "scope": "CFS",
+      "entity": null,
       "note": "사업보고서에 연간 금액만 있어 사고 분기부터 고르게 나눔",
       "mentions": 2,
       "citation": {
@@ -94,6 +97,7 @@
       "amount_certainty": "disclosed",
       "attribution_certainty": "direct",
       "scope": "CFS",
+      "entity": null,
       "note": "사업보고서에 연간 금액만 있어 사고 분기부터 고르게 나눔",
       "mentions": 2,
       "citation": {
@@ -116,6 +120,7 @@
       "amount_certainty": "disclosed",
       "attribution_certainty": "direct",
       "scope": "CFS",
+      "entity": null,
       "note": "처분일 2025-08-27 기준",
       "mentions": 2,
       "citation": {
@@ -138,6 +143,7 @@
       "amount_certainty": "disclosed",
       "attribution_certainty": "inferred",
       "scope": "CFS",
+      "entity": null,
       "note": "사안과의 연결은 추정. 같은 사안의 다른 비용과 겹치는지 확인 필요",
       "mentions": 2,
       "citation": {

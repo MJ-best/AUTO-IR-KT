@@ -15,6 +15,7 @@
       "amount_certainty": "disclosed",
       "attribution_certainty": "direct",
       "scope": "CFS",
+      "entity": null,
       "note": null,
       "mentions": 2,
       "citation": {
@@ -37,6 +38,7 @@
       "amount_certainty": "disclosed",
       "attribution_certainty": "direct",
       "scope": "CFS",
+      "entity": null,
       "note": null,
       "mentions": 2,
       "citation": {
@@ -59,6 +61,7 @@
       "amount_certainty": "disclosed",
       "attribution_certainty": "direct",
       "scope": "CFS",
+      "entity": null,
       "note": null,
       "mentions": 1,
       "citation": {
@@ -81,6 +84,7 @@
       "amount_certainty": "disclosed",
       "attribution_certainty": "direct",
       "scope": "CFS",
+      "entity": null,
       "note": null,
       "mentions": 1,
       "citation": {

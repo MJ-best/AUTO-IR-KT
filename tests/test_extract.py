@@ -70,6 +70,23 @@ class Extraction(unittest.TestCase):
         self.assertEqual(res["claims"][0]["recognized_period"], ["2025Q2", "2025Q3", "2025Q4"])
         self.assertIn("보고서가 없어", res["claims"][0]["note"])
 
+    def test_same_row_name_in_two_subsidiaries(self):
+        def sales(year, *parts):
+            return EQUITY + "".join(f"<P>{head}</P>" + table([td("구분"), td(year)], [td("부동산분양수익"), td(n)]) for head, n in parts)
+        estate, pfv = "[3] 부동산사업 : ㈜가나에스테이트가. 최근 3사업연도 매출", "○ 다라피에프브이㈜"
+        res = run({(2025, 1): sales("2025년 1분기", (estate, "15,000")),
+                   (2025, 2): sales("2025년 반기", (estate, "40,000"), (pfv, "878,000")),
+                   (2025, 3): sales("2025년 3분기", (estate, "64,000"), (pfv, "970,000"))})
+        got = {(c["entity"], str(c["recognized_period"])): c["amount_krw_m"] for c in res["claims"]}
+        self.assertEqual(got, {
+            ("가나에스테이트", "2025Q1"): 15000, ("가나에스테이트", "2025Q2"): 25000, ("가나에스테이트", "2025Q3"): 24000,
+            ("다라피에프브이", "['2025Q1', '2025Q2']"): 878000, ("다라피에프브이", "2025Q3"): 92000})
+
+    def test_unnamed_duplicates_are_flagged(self):
+        xml = EQUITY + 2 * "{}"
+        res = run({(2025, 4): xml.format(*(table([td("구분"), td("2025년")], [td("부동산분양수익"), td(n)]) for n in ("40,000", "900,000")))})
+        self.assertIn("섞였을 수", res["claims"][0]["note"])
+
     def test_duplicates_and_prior_year_collapse(self):
         text = "<P>당기 중 고객정보 유출에 대하여 부과한 과징금 53,979백만원이 포함되어 있습니다.</P>"
         tbl = table([td("잡손실"), td("과징금"), td("53,979", "CFY2025dFY")]) + table([td("잡손실"), td("과징금"), td("53,979", "CFY2025dFY", "Separate")])

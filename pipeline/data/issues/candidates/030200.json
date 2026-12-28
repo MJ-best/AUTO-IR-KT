@@ -4,18 +4,22 @@
   "materiality_krw_m": 20254,
   "claims": [
     {
-      "candidate_id": "030200-asset_sale-revenue-2025Q2-863144",
+      "candidate_id": "030200-asset_sale-revenue-2025Q2-878456",
       "status": "pending",
       "registered_claim_id": null,
       "type": "asset_sale",
       "issue_id": "kt-ncp-2025",
       "account": "revenue",
-      "amount_krw_m": 863144,
-      "recognized_period": "2025Q2",
+      "amount_krw_m": 878456,
+      "recognized_period": [
+        "2025Q1",
+        "2025Q2"
+      ],
       "amount_certainty": "disclosed",
       "attribution_certainty": "direct",
       "scope": "CFS",
-      "note": null,
+      "entity": "넥스트커넥트피에프브이",
+      "note": "2025Q1~2025Q2 사이 금액이 적힌 보고서가 없어 기간을 나누지 못함",
       "mentions": 1,
       "citation": {
         "source_type": "filing",
@@ -33,11 +37,15 @@
       "issue_id": "kt-ncp-2025",
       "account": "revenue",
       "amount_krw_m": 151523,
-      "recognized_period": "2025Q2",
+      "recognized_period": [
+        "2025Q1",
+        "2025Q2"
+      ],
       "amount_certainty": "disclosed",
       "attribution_certainty": "direct",
       "scope": "CFS",
-      "note": null,
+      "entity": "넥스트커넥트피에프브이",
+      "note": "2025Q1~2025Q2 사이 금액이 적힌 보고서가 없어 기간을 나누지 못함",
       "mentions": 1,
       "citation": {
         "source_type": "filing",
@@ -59,6 +67,7 @@
       "amount_certainty": "disclosed",
       "attribution_certainty": "direct",
       "scope": "CFS",
+      "entity": "케이티에스테이트",
       "note": null,
       "mentions": 1,
       "citation": {
@@ -81,6 +90,7 @@
       "amount_certainty": "disclosed",
       "attribution_certainty": "direct",
       "scope": "CFS",
+      "entity": "케이티에스테이트",
       "note": null,
       "mentions": 1,
       "citation": {
@@ -103,6 +113,7 @@
       "amount_certainty": "disclosed",
       "attribution_certainty": "direct",
       "scope": "CFS",
+      "entity": "케이티에스테이트",
       "note": null,
       "mentions": 1,
       "citation": {
@@ -125,6 +136,7 @@
       "amount_certainty": "disclosed",
       "attribution_certainty": "direct",
       "scope": "CFS",
+      "entity": "넥스트커넥트피에프브이",
       "note": null,
       "mentions": 1,
       "citation": {
@@ -133,6 +145,29 @@
         "quote": "부동산분양수익 970,412 84.6 - - - -",
         "quote_unit": "백만원",
         "cumulative_krw_m": 970412
+      }
+    },
+    {
+      "candidate_id": "030200-asset_sale-revenue-2025Q4-78188",
+      "status": "pending",
+      "registered_claim_id": null,
+      "type": "asset_sale",
+      "issue_id": "kt-ncp-2025",
+      "account": "revenue",
+      "amount_krw_m": 78188,
+      "recognized_period": "2025Q4",
+      "amount_certainty": "disclosed",
+      "attribution_certainty": "direct",
+      "scope": "CFS",
+      "entity": "케이티에스테이트",
+      "note": null,
+      "mentions": 1,
+      "citation": {
+        "source_type": "filing",
+        "rcept_no": "20261116001593",
+        "quote": "부동산분양수익 296,929 40.0 141,979 20.1 78,147 12.8",
+        "quote_unit": "백만원",
+        "cumulative_krw_m": 141979
       }
     },
     {
@@ -152,7 +187,8 @@
       "amount_certainty": "disclosed",
       "attribution_certainty": "direct",
       "scope": "CFS",
-      "note": "2024Q1~2024Q4 사이 보고서가 없어 기간을 나누지 못함",
+      "entity": "케이티에스테이트",
+      "note": "2024Q1~2024Q4 사이 금액이 적힌 보고서가 없어 기간을 나누지 못함",
       "mentions": 1,
       "citation": {
         "source_type": "filing",
@@ -177,7 +213,8 @@
       "amount_certainty": "disclosed",
       "attribution_certainty": "direct",
       "scope": "CFS",
-      "note": "2024Q1~2024Q2 사이 보고서가 없어 기간을 나누지 못함",
+      "entity": null,
+      "note": "2024Q1~2024Q2 사이 금액이 적힌 보고서가 없어 기간을 나누지 못함",
       "mentions": 2,
       "citation": {
         "source_type": "filing",
@@ -199,6 +236,7 @@
       "amount_certainty": "disclosed",
       "attribution_certainty": "direct",
       "scope": "OFS",
+      "entity": null,
       "note": "별도 재무제표에만 있음. 연결에서는 지워졌을 수 있음",
       "mentions": 2,
       "citation": {
@@ -224,6 +262,7 @@
       "amount_certainty": "disclosed",
       "attribution_certainty": "direct",
       "scope": "OFS",
+      "entity": null,
       "note": "별도 재무제표에만 있음. 연결에서는 지워졌을 수 있음",
       "mentions": 1,
       "citation": {
@@ -251,7 +290,8 @@
       "amount_certainty": "disclosed",
       "attribution_certainty": "direct",
       "scope": "CFS",
-      "note": "2024Q1~2024Q4 사이 보고서가 없어 기간을 나누지 못함",
+      "entity": null,
+      "note": "2024Q1~2024Q4 사이 금액이 적힌 보고서가 없어 기간을 나누지 못함",
       "mentions": 1,
       "citation": {
         "source_type": "filing",
@@ -259,6 +299,52 @@
         "quote": "투자부동산처분이익 28,725",
         "quote_unit": "백만원",
         "cumulative_krw_m": 28725
+      }
+    },
+    {
+      "candidate_id": "030200-asset_sale-revenue-2025Q2-24655",
+      "status": "pending",
+      "registered_claim_id": null,
+      "type": "asset_sale",
+      "issue_id": "kt-ncp-2025",
+      "account": "revenue",
+      "amount_krw_m": 24655,
+      "recognized_period": "2025Q2",
+      "amount_certainty": "disclosed",
+      "attribution_certainty": "direct",
+      "scope": "CFS",
+      "entity": "케이티에스테이트",
+      "note": null,
+      "mentions": 1,
+      "citation": {
+        "source_type": "filing",
+        "rcept_no": "20250814003695",
+        "quote": "부동산분양수익 39,967 13.6 78,147 12.8 89,073 15.0",
+        "quote_unit": "백만원",
+        "cumulative_krw_m": 39967
+      }
+    },
+    {
+      "candidate_id": "030200-asset_sale-revenue-2025Q3-23824",
+      "status": "pending",
+      "registered_claim_id": null,
+      "type": "asset_sale",
+      "issue_id": "kt-ncp-2025",
+      "account": "revenue",
+      "amount_krw_m": 23824,
+      "recognized_period": "2025Q3",
+      "amount_certainty": "disclosed",
+      "attribution_certainty": "direct",
+      "scope": "CFS",
+      "entity": "케이티에스테이트",
+      "note": null,
+      "mentions": 1,
+      "citation": {
+        "source_type": "filing",
+        "rcept_no": "20251114002201",
+        "quote": "부동산분양수익 63,791 13.3 78,147 12.8 89,073 15.0",
+        "quote_unit": "백만원",
+        "cumulative_krw_m": 63791
       }
     },
     {
@@ -273,6 +359,7 @@
       "amount_certainty": "disclosed",
       "attribution_certainty": "direct",
       "scope": "CFS",
+      "entity": null,
       "note": null,
       "mentions": 2,
       "citation": {
@@ -298,7 +385,8 @@
       "amount_certainty": "disclosed",
       "attribution_certainty": "direct",
       "scope": "CFS",
-      "note": "2024Q1~2024Q2 사이 보고서가 없어 기간을 나누지 못함",
+      "entity": null,
+      "note": "2024Q1~2024Q2 사이 금액이 적힌 보고서가 없어 기간을 나누지 못함",
       "mentions": 1,
       "citation": {
         "source_type": "filing",
@@ -323,6 +411,7 @@
       "amount_certainty": "disclosed",
       "attribution_certainty": "direct",
       "scope": "OFS",
+      "entity": null,
       "note": "별도 재무제표에만 있음. 연결에서는 지워졌을 수 있음",
       "mentions": 1,
       "citation": {
@@ -345,6 +434,7 @@
       "amount_certainty": "disclosed",
       "attribution_certainty": "direct",
       "scope": "CFS",
+      "entity": null,
       "note": null,
       "mentions": 1,
       "citation": {
@@ -367,6 +457,7 @@
       "amount_certainty": "disclosed",
       "attribution_certainty": "direct",
       "scope": "CFS",
+      "entity": null,
       "note": null,
       "mentions": 1,
       "citation": {
@@ -389,6 +480,7 @@
       "amount_certainty": "disclosed",
       "attribution_certainty": "direct",
       "scope": "CFS",
+      "entity": null,
       "note": null,
       "mentions": 1,
       "citation": {
@@ -416,6 +508,7 @@
       "amount_certainty": "disclosed",
       "attribution_certainty": "direct",
       "scope": "OFS",
+      "entity": null,
       "note": "별도 재무제표에만 있음. 연결에서는 지워졌을 수 있음",
       "mentions": 1,
       "citation": {
@@ -438,6 +531,7 @@
       "amount_certainty": "disclosed",
       "attribution_certainty": "direct",
       "scope": "CFS",
+      "entity": null,
       "note": null,
       "mentions": 1,
       "citation": {
@@ -465,7 +559,8 @@
       "amount_certainty": "disclosed",
       "attribution_certainty": "inferred",
       "scope": "CFS",
-      "note": "2024Q1~2024Q4 사이 보고서가 없어 기간을 나누지 못함",
+      "entity": null,
+      "note": "2024Q1~2024Q4 사이 금액이 적힌 보고서가 없어 기간을 나누지 못함",
       "mentions": 1,
       "citation": {
         "source_type": "filing",
@@ -485,6 +580,7 @@
       "amount_certainty": "disclosed",
       "attribution_certainty": "inferred",
       "scope": "CFS",
+      "entity": null,
       "note": "사안과의 연결은 추정. 같은 사안의 다른 비용과 겹치는지 확인 필요",
       "mentions": 2,
       "citation": {
@@ -507,6 +603,7 @@
       "amount_certainty": "disclosed",
       "attribution_certainty": "direct",
       "scope": "CFS",
+      "entity": null,
       "note": null,
       "mentions": 1,
       "citation": {
@@ -527,6 +624,7 @@
       "amount_certainty": "disclosed",
       "attribution_certainty": "inferred",
       "scope": "CFS",
+      "entity": null,
       "note": "사안과의 연결은 추정. 같은 사안의 다른 비용과 겹치는지 확인 필요",
       "mentions": 2,
       "citation": {

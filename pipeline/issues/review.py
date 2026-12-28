@@ -65,7 +65,7 @@ def main() -> None:
         cpath.write_text(json.dumps(cands, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     for c in cands["claims"]:
         if c["status"] in ("pending", "upgrade"):
-            print(f"{c['candidate_id']}" + (f" ← {c['registered_claim_id']}의 근거 보강" if c["status"] == "upgrade" else "") + f"\n  {c['amount_krw_m']:,}백만원 {c['recognized_period']} {c['account']} (공시 {c['citation']['rcept_no']})\n  “{c['citation']['quote'][:160]}”" + (f"\n  주의: {c['note']}" if c["note"] else ""))
+            print(f"{c['candidate_id']}" + (f" ← {c['registered_claim_id']}의 근거 보강" if c["status"] == "upgrade" else "") + f"\n  {c['amount_krw_m']:,}백만원 {c['recognized_period']} {c['account']} {c['entity'] or ''} (공시 {c['citation']['rcept_no']})\n  “{c['citation']['quote'][:160]}”" + (f"\n  주의: {c['note']}" if c["note"] else ""))
 
 
 if __name__ == "__main__":

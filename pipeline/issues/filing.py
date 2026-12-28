@@ -33,6 +33,7 @@ class Row:
     label: str
     quote: str
     unit: str
+    entity: Optional[str] = None  # 표 앞 제목에 적힌 회사. 태그 없는 표에만 붙인다
     values: List[Value] = field(default_factory=list)
 
 
@@ -72,15 +73,31 @@ def _header_periods(cells: List[str]) -> List[Tuple[int, int]]:
     return out
 
 
+def _heading_entity(gap: str, current: Optional[str]) -> Optional[str]:
+    """표 사이의 짧은 제목에서 회사 이름을 읽는다. '○ 넥스트커넥트㈜', '[3] 부동산사업 : ㈜케이티에스테이트가. 최근 …'"""
+    parts = re.split(r"</TITLE>", gap, flags=re.I)
+    if len(parts) > 1:
+        current = None  # 장이 바뀌면 앞 회사는 이어지지 않는다
+    for block in re.split(r"</?P[^>]*>|<BR[^>]*>", parts[-1], flags=re.I):
+        block = re.split(r"[가-하]\.\s", strip_tags(block))[0]
+        m = re.search(r"(?:㈜|\(주\)|주식회사)\s*([가-힣A-Za-z0-9&]+)|([가-힣A-Za-z0-9&]+)\s*(?:㈜|\(주\))", block)
+        if m and len(block) <= 60 and not block.endswith("다."):
+            current = m[1] or m[2]
+    return current
+
+
 def rows(raw: str) -> Iterator[Row]:
-    unit, headers = None, []
-    token = re.compile(r"\(\s*단위\s*[::]\s*([^)<]*)\)|<TABLE[^>]*>|<TR[^>]*>(.*?)</TR>", re.S | re.I)
+    unit, headers, entity, table_end = None, [], None, 0
+    token = re.compile(r"\(\s*단위\s*[::]\s*([^)<]*)\)|</?TABLE[^>]*>|<TR[^>]*>(.*?)</TR>", re.S | re.I)
     for m in token.finditer(raw):
         if m[1] is not None:
             unit = next((u for u in ("백만원", "천원", "억원", "원") if u in m[1].replace(" ", "")), None)
             continue
         if m[2] is None:
-            headers = []
+            if m[0].startswith("</"):
+                table_end = m.end()
+            else:
+                headers, entity = [], _heading_entity(raw[table_end:m.start()], entity)
             continue
         inner = re.search(r"\(\s*단위\s*[::]\s*([^)<]*)\)", m[2])
         if inner:
@@ -95,6 +112,7 @@ def rows(raw: str) -> Iterator[Row]:
             continue
         row, body = Row(label, strip_tags(m[2]), unit), cells[first:]
         tagged = any("ACONTEXT" in a for _, a in body)
+        row.entity = None if tagged else entity
         step = len(body) // len(headers) if headers and not tagged and len(body) % len(headers) == 0 else 0
         for i, (text, attrs) in enumerate(body):
             n = number(text)

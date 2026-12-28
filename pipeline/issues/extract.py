@@ -53,8 +53,9 @@ def cost_amounts(sentence: str) -> List[float]:
 
 def scan(raw: str, report: Tuple[int, int]) -> Dict[str, Any]:
     """정기보고서 1건 -> 관측값, 안건, 금액을 알 수 없는 의무, 자본총계."""
-    obs, unknown, sanctions, contingent, equity = [], [], [], [], None
+    obs, unknown, sanctions, contingent, equity, entities = [], [], [], [], None, set()
     for row in filing.rows(raw):
+        entities.add(row.entity)
         if equity is None and re.fullmatch(r"자본 ?총계|자본", row.label):
             equity = next((v.amount for v in row.values if v.scope == "CFS" and not v.member), None)
         for kind, pb in PLAYBOOKS.items():
@@ -70,7 +71,7 @@ def scan(raw: str, report: Tuple[int, int]) -> Dict[str, Any]:
                     totals = {(v.period, v.scope) for v in values if not v.member}
                     values = [v for v in values if not v.member or (not rule.get("total") and (v.period, v.scope) not in totals)]
                 for v in values:
-                    obs.append({"type": kind, "account": account, "label": re.sub(r"\s", "", row.label), "fy": v.period[0], "q": v.period[1],
+                    obs.append({"type": kind, "account": account, "label": re.sub(r"\s", "", row.label), "entity": row.entity, "fy": v.period[0], "q": v.period[1],
                                 "scope": v.scope, "amount": abs(v.amount), "quote": row.quote, "unit": row.unit,
                                 "needs_issue": rule.get("only_with_issue", False), "one_per_period": rule.get("one_per_period", False)})
                 break
@@ -92,11 +93,11 @@ def scan(raw: str, report: Tuple[int, int]) -> Dict[str, Any]:
                 continue  # 기간이 적히지 않은 금액은 어느 재무제표에 잡혔는지 알 수 없다
             for amount in cost_amounts(s):
                 fy, q = report if re.search(NOW, s) else (report[0] - 1, report[1])
-                obs.append({"type": kind, "account": account_of(s), "label": f"문장:{amount:.0f}", "fy": fy, "q": q, "scope": None,
+                obs.append({"type": kind, "account": account_of(s), "label": f"문장:{amount:.0f}", "entity": None, "fy": fy, "q": q, "scope": None,
                             "amount": amount, "quote": s, "unit": None, "needs_issue": False, "one_per_period": False})
     board = [{"date": d, "title": t, "result": r, "type": k} for d, t, r in dict.fromkeys(filing.agenda(raw))
              for k, pb in PLAYBOOKS.items() if re.search(pb.get("detect", {}).get("terms", r"$^") + "|" + pb.get("detect", {}).get("board_terms", r"$^"), t)]
-    return {"observations": obs, "unknown": unknown, "board": board, "sanctions": sanctions, "contingent": contingent, "equity": equity}
+    return {"observations": obs, "unknown": unknown, "board": board, "sanctions": sanctions, "contingent": contingent, "equity": equity, "entities": entities}
 
 
 def scan_event(raw: str, name: str, date: str) -> Optional[Dict[str, Any]]:
@@ -115,14 +116,20 @@ def scan_event(raw: str, name: str, date: str) -> Optional[Dict[str, Any]]:
     return {**extra, "date": date, "name": re.sub(r"\s+", " ", name), "types": types, "kind": "cause" if cause else "event", "quote": body[:400]}
 
 
-def build_claims(observations: List[Dict[str, Any]], collected: set) -> List[Dict[str, Any]]:
+def build_claims(observations: List[Dict[str, Any]], collected: set, entity_reports: Dict[str, set]) -> List[Dict[str, Any]]:
     """같은 항목의 누적 관측값을 이어 분기별 금액으로 나눈다."""
     groups: Dict[tuple, List[Dict[str, Any]]] = defaultdict(list)
     for o in observations:
-        groups[(o["type"], o["account"], "" if o["one_per_period"] else o["label"], o["scope"] or "CFS")].append(o)
+        groups[(o["type"], o["account"], "" if o["one_per_period"] else o["label"], o["scope"] or "CFS", o["entity"])].append(o)
     first_year = min(collected)[0]  # 그 전 연도는 비교 열로만 나온 값이라 계산 구간 밖이다
     claims = []
-    for (kind, account, _, scope), items in groups.items():
+    for (kind, account, _, scope, entity), items in groups.items():
+        reports = entity_reports.get(entity, set()) if entity else collected  # 자회사가 아직 안 나온 보고서는 0이 아니라 모름
+        values = defaultdict(set)
+        for o in items:
+            if o["unit"] and o["scope"] is None:
+                values[(o["report"], o["fy"], o["q"])].add(round(o["amount"]))
+        mixed = any(len(v) > 1 for v in values.values())
         for fy in sorted({o["fy"] for o in items if o["fy"] >= first_year}):
             at: Dict[int, Dict[str, Any]] = {}
             for o in sorted((o for o in items if o["fy"] == fy), key=lambda o: o["report"]):
@@ -133,11 +140,13 @@ def build_claims(observations: List[Dict[str, Any]], collected: set) -> List[Dic
             before, last = 0.0, 0
             for q in sorted(at):
                 o, delta = at[q], at[q]["amount"] - before
-                known = max([last] + [x for x in range(1, q) if (fy, x) in collected])  # 여기까지는 보고서에 없던 금액
+                known = max([last] + [x for x in range(1, q) if (fy, x) in reports])  # 여기까지는 보고서에 없던 금액
                 gap, start = known + 1 < q, known + 1
-                note = f"{quarter(fy, start)}~{quarter(fy, q)} 사이 보고서가 없어 기간을 나누지 못함" if gap else None
+                note = f"{quarter(fy, start)}~{quarter(fy, q)} 사이 금액이 적힌 보고서가 없어 기간을 나누지 못함" if gap else None
+                if mixed:
+                    note = "이름이 같은 행이 여러 개라 금액이 섞였을 수 있음"
                 if delta:
-                    claims.append({"type": kind, "account": account, "scope": scope, "fy": fy, "q": q, "start": start, "amount": delta,
+                    claims.append({"type": kind, "account": account, "scope": scope, "entity": entity, "fy": fy, "q": q, "start": start, "amount": delta,
                                    "cumulative": o["amount"], "first_seen": last == 0, "needs_issue": o["needs_issue"], "label": o["label"],
                                    "quote": o["quote"], "unit": o["unit"], "rcept_no": o["rcept_no"], "note": note})
                 before, last = o["amount"], q
@@ -188,6 +197,7 @@ def matches(claim: Dict[str, Any], known: Dict[str, Any], issues: Dict[str, Any]
 
 def extract(stock: str, filings: List[Dict[str, Any]], registered: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     registered = registered or {"issues": [], "claims": [], "decisions": []}
+    entity_reports: Dict[str, set] = defaultdict(set)
     observations, board, unknown, sanctions, contingent, events, equity = [], {}, {}, {}, {}, [], None
     for f in filings:
         raw = filing.read_raw(RAW / f["rcept_no"])
@@ -198,6 +208,8 @@ def extract(stock: str, filings: List[Dict[str, Any]], registered: Optional[Dict
             continue
         found = scan(raw, tuple(f["period"]))
         equity = found["equity"] or equity
+        for name in found["entities"]:
+            entity_reports[name].add(tuple(f["period"]))
         observations += [{**o, "rcept_no": f["rcept_no"], "report": tuple(f["period"])} for o in found["observations"]]
         for b in found["board"]:
             board.setdefault((b["date"], re.sub(r"\s", "", b["title"])), {**b, "rcept_no": f["rcept_no"]})
@@ -207,7 +219,7 @@ def extract(stock: str, filings: List[Dict[str, Any]], registered: Optional[Dict
         for u in found["unknown"]:
             unknown.setdefault(u["type"], {**u, "rcept_no": f["rcept_no"], "period": quarter(*f["period"])})
     collected = {tuple(f["period"]) for f in filings if f["period"]}
-    claims = link_fines(merge(build_claims(observations, collected)))
+    claims = link_fines(merge(build_claims(observations, collected, entity_reports)))
     floor = (equity or 0) * MATERIAL
     for c in claims:  # 처분일이 적힌 과징금은 그 분기로 좁힌다
         day = next((d for d, a in sanctions if abs(a - c["cumulative"]) <= 0.002 * c["cumulative"] and d[:4] == str(c["fy"])), None)
@@ -251,7 +263,7 @@ def extract(stock: str, filings: List[Dict[str, Any]], registered: Optional[Dict
             "type": c["type"], "issue_id": known_issue.get(c["type"], {}).get("issue_id") or f"{stock}-{c['type']}-{first}",
             "account": c["account"], "amount_krw_m": round(sign * c["amount"]), "recognized_period": period[0] if len(period) == 1 else period,
             "amount_certainty": "disclosed", "attribution_certainty": "inferred" if c["needs_issue"] or c["type"] == "litigation_regulation" else "direct",
-            "scope": c["scope"], "note": note, "mentions": len(set(c["evidence"])),
+            "scope": c["scope"], "entity": c["entity"], "note": note, "mentions": len(set(c["evidence"])),
             "citation": {"source_type": "filing", "rcept_no": c["rcept_no"], "quote": c["quote"], **({"quote_unit": c["unit"], "cumulative_krw_m": round(c["cumulative"])} if c["unit"] else {})},
         })
     return {
@@ -295,7 +307,7 @@ def report(res: Dict[str, Any]) -> None:
     print(f"\n[{res['stock_code']}] 공시 {res['filings_read']}건 → 금액 후보 {len(res['claims'])}, 안건 {len(res['decisions'])}, 회사 설명 {len(res['events'])}, 기준({res['materiality_krw_m']:,}백만원) 미만 {res['below_materiality']}")
     for c in res["claims"]:
         mark = {"registered": "등록됨", "upgrade": "근거 보강", "rejected": "기각"}.get(c["status"], "검토")
-        print(f"  [{mark}] {c['type']} {c['account']} {c['amount_krw_m']:,} {c['recognized_period']} | {c['citation']['quote'][:90]}")
+        print(f"  [{mark}] {c['type']} {c['account']} {c['amount_krw_m']:,} {c['recognized_period']} {c['entity'] or ''} | {c['citation']['quote'][:90]}")
     for d in res["decisions"]:
         print(f"  안건 {d['date']} {d['type']} {d['result']} {d['title'][:70]}")
     for s in res["sanctions"]:
