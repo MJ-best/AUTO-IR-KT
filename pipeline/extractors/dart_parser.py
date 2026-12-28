@@ -162,7 +162,8 @@ def build_l1_financials(cfs_rows: List[Dict[str, Any]]) -> Dict[str, Any]:
 
     # BS core accounts
     assets = find_amt(["BS"], ["자산총계"], "thstrm_amount")
-    liabilities = find_amt(["BS"], ["부채총계"], "thstrm_amount")
+    # "자본과부채총계"도 "부채총계"를 포함하므로 계정코드로 먼저 찾는다
+    liabilities = find_by_account_id(cfs_rows, ["BS"], "ifrs-full_Liabilities", "thstrm_amount") or find_amt(["BS"], ["부채총계"], "thstrm_amount")
     equity = find_amt(["BS"], ["자본총계"], "thstrm_amount")
     controlling_equity = find_amt(["BS"], ["지배기업의 소유주지분", "지배기업의 소유주에게 귀속되는 자본"], "thstrm_amount")
     non_controlling_equity = find_amt(["BS"], ["비지배지분"], "thstrm_amount") or 0
@@ -188,10 +189,15 @@ def build_l1_financials(cfs_rows: List[Dict[str, Any]]) -> Dict[str, Any]:
                         return amt
         return None if exact_only else find_amt(["BS"], keywords, field)
 
-    cur_assets = find_exact_or_first(["유동자산"], "thstrm_amount", exact_only=True)
-    non_cur_assets = find_exact_or_first(["비유동자산"], "thstrm_amount", exact_only=True)
-    cur_liab = find_exact_or_first(["유동부채"], "thstrm_amount", exact_only=True)
-    non_cur_liab = find_exact_or_first(["비유동부채"], "thstrm_amount", exact_only=True)
+    def subtotal(account_id: str, name: str) -> Optional[int]:
+        """계정명은 분기마다 띄어쓰기가 달라('유동 자산') 계정코드로 먼저 찾는다. 없으면 추정하지 않고 비워 둔다."""
+        by_id = find_by_account_id(cfs_rows, ["BS"], account_id, "thstrm_amount")
+        return by_id if by_id is not None else find_exact_or_first([name], exact_only=True)
+
+    cur_assets = subtotal("ifrs-full_CurrentAssets", "유동자산")
+    non_cur_assets = subtotal("ifrs-full_NoncurrentAssets", "비유동자산")
+    cur_liab = subtotal("ifrs-full_CurrentLiabilities", "유동부채")
+    non_cur_liab = subtotal("ifrs-full_NoncurrentLiabilities", "비유동부채")
     capital_stock = find_exact_or_first(["자본금"], "thstrm_amount") or 0
     retained_earnings = find_exact_or_first(["이익잉여금"], "thstrm_amount") or 0
 
@@ -202,18 +208,6 @@ def build_l1_financials(cfs_rows: List[Dict[str, Any]]) -> Dict[str, Any]:
     inv_prev = find_exact_or_first(["재고자산"], "frmtrm_amount") or 0
     ap_cur = find_exact_or_first(["매입채무", "매입채무및기타채무"], "thstrm_amount") or 0
     ap_prev = find_exact_or_first(["매입채무", "매입채무및기타채무"], "frmtrm_amount") or 0
-
-    # Fallback for companies (like KT) where 유동자산/유동부채 subtotal rows omit explicit label
-    if cur_assets is None and assets is not None:
-        non_cur_est = ppe + intangible + inv_prop + rou_asset
-        cur_assets = max(cash + ar_cur + inv_cur, assets - non_cur_est)
-        non_cur_assets = assets - cur_assets
-    if cur_liab is None and liabilities is not None:
-        # Approximate current liabilities from current trade payables + short-term debt (first 차입금 row)
-        st_debt = find_exact_or_first(["단기차입금", "차입금"], "thstrm_amount") or 0
-        other_cur_liab = find_exact_or_first(["기타유동부채"], "thstrm_amount") or 0
-        cur_liab = min(liabilities, ap_cur + st_debt + other_cur_liab)
-        non_cur_liab = liabilities - cur_liab
 
     nwc_cur = ar_cur + inv_cur - ap_cur
     nwc_prev = ar_prev + inv_prev - ap_prev
