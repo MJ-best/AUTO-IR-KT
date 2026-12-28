@@ -71,6 +71,14 @@
       "status": "ongoing",
       "occurred_period": "2024Q4",
       "disclosed_at": null
+    },
+    {
+      "issue_id": "kt-impairment-2023",
+      "type": "impairment",
+      "title": "2023년 무형자산 손상차손",
+      "status": "closed",
+      "occurred_period": "2023Q4",
+      "disclosed_at": null
     }
   ],
   "decisions": [
@@ -389,6 +397,34 @@
         "verified_quote": "무형자산손상차손 239,312",
         "verified_at": "2026-12-28"
       }
+    },
+    {
+      "claim_id": "030200-impairment-non_operating_expense-2023Q4-235511",
+      "issue_id": "kt-impairment-2023",
+      "account": "non_operating_expense",
+      "amount_krw_m": -235511,
+      "recognized_period": "2023Q4",
+      "tax_deductible": true,
+      "recurrence": "recurring",
+      "amount_certainty": "disclosed",
+      "attribution_certainty": "direct",
+      "citation": {
+        "source_type": "filing",
+        "rcept_no": "20250321001834",
+        "quote": "무형자산손상차손 236,206",
+        "quote_unit": "백만원",
+        "cumulative_krw_m": 236206,
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250321001834",
+        "verified_quote": "무형자산손상차손 236,206",
+        "verified_at": "2026-12-28"
+      },
+      "supporting_sources": [
+        {
+          "source_title": "KT 2024년 3분기보고서, 2023년 3분기 누적 무형자산손상차손 695백만원",
+          "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241114001752"
+        }
+      ],
+      "entered_by": "manual"
     }
   ]
 }

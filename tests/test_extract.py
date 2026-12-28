@@ -165,7 +165,9 @@ class Review(unittest.TestCase):
 class ThreeTelcos(unittest.TestCase):
     def test_finds_every_registered_claim_backed_by_a_filing(self):
         for code in ("017670", "030200", "032640"):
-            want = {c["claim_id"] for c in json.loads((ISSUES / f"{code}.json").read_text())["claims"] if c["amount_certainty"] == "disclosed"}
+            # 수집은 2025년 접수분부터라 2024년 이전에 인식된 항목은 사람이 넣는다(entered_by: manual). 그 뒤 항목은 예외 없이 찾아야 한다
+            before = lambda c: c.get("entered_by") == "manual" and max([c["recognized_period"]] if isinstance(c["recognized_period"], str) else c["recognized_period"]) < "2024Q1"
+            want = {c["claim_id"] for c in json.loads((ISSUES / f"{code}.json").read_text())["claims"] if c["amount_certainty"] == "disclosed" and not before(c)}
             got = {c["registered_claim_id"] for c in json.loads((ex.OUT / f"{code}.json").read_text())["claims"]}
             self.assertLessEqual(want, got, code)
 

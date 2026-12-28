@@ -138,7 +138,7 @@ dash.draw('time',el=>{const q=rows('quarters'),cs=rows('claims'),is=rows('issues
  let yy0=top+30;lanes.forEach(({r,items,hh:lh})=>{const y0=yy0,on=r.key===S.key;yy0+=lh;const g=s.append('g').style('cursor','pointer').on('click',()=>go({key:r.key}));
   g.append('rect').attr('x',0).attr('width',w).attr('y',y0).attr('height',lh-4).attr('rx',6).style('fill','var(--color-fg)').style('opacity',on?.07:0);
   g.append('text').attr('x',4).attr('y',y0+15).text(r.title).style('font-weight',on?600:400);
-  items.forEach(({c,k})=>{if(x(c.from)==null)return;const a=x(c.from),b=x(c.to)+x.bandwidth(),neg=c.amount<0,col=C[neg?1:0],es=c.link!=='직접';
+  items.forEach(({c,k})=>{if(x(c.from)==null){g.append('text').attr('class','t').attr('x',L).attr('y',y0+34+k*rh).text(`◀ ${c.when} ${won(c.amount)} (그래프 이전)`).style('font-size','12px');return}const a=x(c.from),b=x(c.to)+x.bandwidth(),neg=c.amount<0,col=C[neg?1:0],es=c.link!=='직접';
    const hh=9,yy=y0+21+k*rh;g.append('rect').attr('x',a).attr('width',b-a).attr('y',yy).attr('height',hh).attr('rx',3).style('fill',es?'none':col).style('stroke',col).style('stroke-width',1.5).style('stroke-dasharray',es?'4 3':null)
     .on('pointermove',ev=>o.show(ev,`${r.title}\n${c.account} ${won(c.amount)}억원\n${c.when} · ${c.certainty} · 연결 ${c.link}`)).on('pointerleave',o.hide);
    if(w>560)g.append('text').attr('x',(a+b)/2).attr('y',yy+20).attr('text-anchor','middle').text(won(c.amount)).style('font-size','12px').attr('class','t')})})});
