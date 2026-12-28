@@ -53,7 +53,7 @@
 <div class="two">
 <div class="cd" id="c-wf"><h3>원인별 변화 (%p)</h3><p class="mu">막대는 확인된 값, 점선은 추정까지 넣은 상한입니다.</p><div class="ch" data-draw="wf" data-source="impacts"></div>
 <p class="mu" data-note="top" hidden>이 구간의 보안사고 상한은 KT 별도 영업이익 감소를 전부 해킹 탓으로 본 값입니다.</p>
-<p class="mu" data-note="warn" hidden><b>설명되지 않은 변화가 큽니다.</b> 아직 등록하지 않은 사안이 있거나, 사안의 분기별 금액을 모르는 구간입니다. 2025년 3분기 이전에서 시작하면 2024년 4분기 인력구조 개선 비용(약 1조원, 등록 대기)이 여기에 들어 있습니다.</p></div>
+<p class="mu" data-note="warn" hidden><b>설명되지 않은 변화가 큽니다.</b> 아직 등록하지 않은 사안이 있거나, 사안의 분기별 금액을 모르는 구간입니다. 예를 들어 2024년 4분기 무형자산 손상차손 후보(2,385억원)는 아직 승인되지 않아 계산에 없습니다.</p></div>
 <div class="cd" id="c-iss"><h3>사안별 영향</h3><p class="mu">‘현재 수준’은 최근 분기의 지표가 그 사안 때문에 얼마나 높거나 낮은지입니다.</p>
 <div class="sc"><table><thead><tr><th>사안</th><th class="n">변화 기여(%p)</th><th class="n">현재 수준(%p)</th></tr></thead><tbody data-draw="iss" data-source="issues impacts"></tbody></table></div></div>
 </div>
@@ -90,6 +90,7 @@
 <li>영업외비용은 ROE에만, 영업비용과 매출은 ROE와 ROI에 모두 반영합니다. 줄어든 매출은 그대로 이익 감소로 보았습니다.</li>
 <li>확인된 값은 공시나 회사 발표로 금액이 확인되고 사안과 직접 이어지는 비용입니다. 이익을 늘린 항목은 연결이 추정이어도 확인된 값에서 함께 뺍니다.</li>
 <li>강북본부 분양이익은 2025년 1~3분기 합계만 알려져 있어, 이 기간의 일부만 걸치는 비교에서는 ‘계산 불가’로 표시합니다. 충당부채 환입도 같습니다.</li>
+<li>인력구조 개선 비용은 회사 발표 금액을 언론 보도로 확인한 것이며, 이후 줄어든 인건비는 금액이 확인되지 않아 넣지 않았습니다.</li>
 <li>사안은 사람이 승인한 것만 계산에 넣습니다. 자본총계의 0.1%(약 200억원)보다 작은 항목은 다루지 않습니다.</li>
 <li>분기 실적과 부문 실적은 DART 정기보고서 값이며, 부문 합계가 전사 영업이익과 맞는지 매번 확인합니다. KT IR 홈페이지의 실적 자료 원본은 직접 대조하지 못했습니다.</li>
 </ul></details>
@@ -127,7 +128,7 @@ dash.draw('selA',sel('a'));dash.draw('selB',sel('b'));
 function start(el,h,label){el.replaceChildren();const w=el.clientWidth,s=d3.select(el).append('svg').attr('height',h).attr('viewBox',`0 0 ${w} ${h}`).attr('role','img').attr('aria-label',label),t=d3.select(el).append('div').attr('class','tip').style('display','none');
  return{w,s,show:(ev,x)=>{t.text(x).style('display',null);const[a,b]=d3.pointer(ev,el),n=t.node();t.style('left',Math.max(0,Math.min(a+12,w-n.offsetWidth))+'px').style('top',Math.max(0,b-n.offsetHeight-10)+'px')},hide:()=>t.style('display','none')}}
 dash.draw('time',el=>{const q=rows('quarters'),cs=rows('claims'),is=rows('issues'),p=pair();if(!q||!cs||!is||!p){el.replaceChildren();fail(el,'quarters');return}
- const N=w0=>w0>560?28:18,top=210,rh=N(el.clientWidth),lanes=is.map(r=>{const ends=[];const items=cs.filter(c=>c.key===r.key&&c.amount!=null).sort((a,b)=>d3.ascending(a.from,b.from)||d3.ascending(a.to,b.to)).map(c=>{let k=ends.findIndex(e=>e<c.from);if(k<0)k=ends.length;ends[k]=c.to;return{c,k}});return{r,items,hh:24+Math.max(1,ends.length)*rh}}),h=top+34+d3.sum(lanes,l=>l.hh),o=start(el,h,`분기별 ${Y[S.y]}과 사안별 반영 시기`),{w,s}=o,L=w<560?42:56,x=d3.scaleBand(q.map(r=>r.period),[L,w]).padding(.22),v=q.map(r=>+r[S.y]),y=d3.scaleLinear([Math.min(0,...v),Math.max(...v)],[top-14,24]).nice(4),st=x.step(),[pa,pb]=p.split('|');
+ const N=w0=>w0>560?28:18,top=210,rh=N(el.clientWidth),lanes=d3.sort(is,r=>r.since).map(r=>{const ends=[];const items=cs.filter(c=>c.key===r.key&&c.amount!=null).sort((a,b)=>d3.ascending(a.from,b.from)||d3.ascending(a.to,b.to)).map(c=>{let k=ends.findIndex(e=>e<c.from);if(k<0)k=ends.length;ends[k]=c.to;return{c,k}});return{r,items,hh:24+Math.max(1,ends.length)*rh}}),h=top+34+d3.sum(lanes,l=>l.hh),o=start(el,h,`분기별 ${Y[S.y]}과 사안별 반영 시기`),{w,s}=o,L=w<560?42:56,x=d3.scaleBand(q.map(r=>r.period),[L,w]).padding(.22),v=q.map(r=>+r[S.y]),y=d3.scaleLinear([Math.min(0,...v),Math.max(...v)],[top-14,24]).nice(4),st=x.step(),[pa,pb]=p.split('|');
  [[pa,'시작'],[pb,'끝']].forEach(([k,n])=>{s.append('rect').attr('x',x(k)-st*.11).attr('width',st).attr('y',0).attr('height',h).style('fill','var(--color-fg)').style('opacity',.05);s.append('text').attr('class','t').attr('x',x(k)+x.bandwidth()/2).attr('y',12).attr('text-anchor','middle').text(n)});
  y.ticks(4).forEach(t=>{s.append('line').attr('x1',L).attr('x2',w).attr('y1',y(t)).attr('y2',y(t)).style('stroke',t?'var(--cds-chart-grid)':'var(--cds-chart-axis)');s.append('text').attr('class','t').attr('x',L-6).attr('y',y(t)+4).attr('text-anchor','end').text(f0(t).replace('−','-')).style('font-size',w<560?'11px':null)});
  q.forEach((r,i)=>{const b=+r[S.y],cx=x(r.period)+x.bandwidth()/2;s.append('rect').attr('x',x(r.period)).attr('width',x.bandwidth()).attr('y',Math.min(y(0),y(b))).attr('height',Math.abs(y(b)-y(0))).attr('rx',3).style('fill',C[2]);

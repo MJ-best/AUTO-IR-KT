@@ -55,6 +55,14 @@
       "status": "ongoing",
       "occurred_period": "2025Q4",
       "disclosed_at": null
+    },
+    {
+      "issue_id": "kt-restructuring-2024",
+      "type": "restructuring",
+      "title": "2024년 4분기 인력구조 개선",
+      "status": "closed",
+      "occurred_period": "2024Q4",
+      "disclosed_at": "2024-10-15"
     }
   ],
   "decisions": [
@@ -97,6 +105,18 @@
       "title": "정보보안 5년 투자 계획",
       "decided_at": null,
       "planned_amount_krw_m": 1000000
+    },
+    {
+      "decision_id": "kt-restructuring-board",
+      "issue_id": "kt-restructuring-2024",
+      "body": "board",
+      "title": "법인 설립 및 인력구조 혁신(안)",
+      "decided_at": "2024-10-15",
+      "planned_amount_krw_m": null,
+      "result": "원안가결",
+      "citation": {
+        "rcept_no": "20250321001834"
+      }
     }
   ],
   "claims": [
@@ -305,6 +325,40 @@
         "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001553",
         "verified_quote": "무형자산손상차손 43,132",
         "verified_at": "2026-12-28"
+      }
+    },
+    {
+      "claim_id": "kt-restructuring-kt",
+      "issue_id": "kt-restructuring-2024",
+      "account": "operating_expense",
+      "amount_krw_m": -986300,
+      "recognized_period": "2024Q4",
+      "tax_deductible": true,
+      "recurrence": "one_off",
+      "amount_certainty": "company_statement",
+      "attribution_certainty": "direct",
+      "decision_id": "kt-restructuring-board",
+      "citation": {
+        "source_title": "2025-02-13 실적발표 관련 보도, KT 9,863억원",
+        "source_url": "https://www.etnews.com/20250213000300",
+        "quote": null
+      }
+    },
+    {
+      "claim_id": "kt-restructuring-group",
+      "issue_id": "kt-restructuring-2024",
+      "account": "operating_expense",
+      "amount_krw_m": -16000,
+      "recognized_period": "2024Q4",
+      "tax_deductible": true,
+      "recurrence": "one_off",
+      "amount_certainty": "company_statement",
+      "attribution_certainty": "direct",
+      "decision_id": "kt-restructuring-board",
+      "citation": {
+        "source_title": "2025-02-13 실적발표 관련 보도, 그룹사 160억원",
+        "source_url": "https://www.etnews.com/20250213000300",
+        "quote": null
       }
     }
   ]
