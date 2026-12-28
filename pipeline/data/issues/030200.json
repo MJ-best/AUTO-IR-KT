@@ -63,6 +63,14 @@
       "status": "closed",
       "occurred_period": "2024Q4",
       "disclosed_at": "2024-10-15"
+    },
+    {
+      "issue_id": "kt-impairment-2024",
+      "type": "impairment",
+      "title": "2024년 무형자산 손상차손",
+      "status": "ongoing",
+      "occurred_period": "2024Q4",
+      "disclosed_at": null
     }
   ],
   "decisions": [
@@ -359,6 +367,27 @@
         "source_title": "2025-02-13 실적발표 관련 보도, 그룹사 160억원",
         "source_url": "https://www.etnews.com/20250213000300",
         "quote": null
+      }
+    },
+    {
+      "claim_id": "030200-impairment-non_operating_expense-2024Q4-238455",
+      "issue_id": "kt-impairment-2024",
+      "account": "non_operating_expense",
+      "amount_krw_m": -238455,
+      "recognized_period": "2024Q4",
+      "tax_deductible": true,
+      "recurrence": "recurring",
+      "amount_certainty": "disclosed",
+      "attribution_certainty": "direct",
+      "citation": {
+        "source_type": "filing",
+        "rcept_no": "20260323001553",
+        "quote": "무형자산손상차손 239,312",
+        "quote_unit": "백만원",
+        "cumulative_krw_m": 239312,
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001553",
+        "verified_quote": "무형자산손상차손 239,312",
+        "verified_at": "2026-12-28"
       }
     }
   ]

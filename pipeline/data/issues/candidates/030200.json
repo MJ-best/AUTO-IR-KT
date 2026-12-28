@@ -389,10 +389,10 @@
     },
     {
       "candidate_id": "030200-impairment-non_operating_expense-2024Q4-238455",
-      "status": "pending",
-      "registered_claim_id": null,
+      "status": "registered",
+      "registered_claim_id": "030200-impairment-non_operating_expense-2024Q4-238455",
       "type": "impairment",
-      "issue_id": "kt-impairment-2025",
+      "issue_id": "kt-impairment-2024",
       "account": "non_operating_expense",
       "amount_krw_m": -238455,
       "recognized_period": "2024Q4",

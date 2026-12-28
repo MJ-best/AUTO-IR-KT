@@ -150,6 +150,17 @@
               "high_method": "bottom_up",
               "claims_used": [],
               "claims_unknown": []
+            },
+            {
+              "issue_id": "kt-impairment-2024",
+              "title": "2024년 무형자산 손상차손",
+              "low_pp": 0.0,
+              "high_pp": 0.0,
+              "low_share_pct": 0.0,
+              "high_share_pct": 0.0,
+              "high_method": "bottom_up",
+              "claims_used": [],
+              "claims_unknown": []
             }
           ],
           "residual_pp": [
@@ -228,6 +239,17 @@
             {
               "issue_id": "kt-restructuring-2024",
               "title": "2024년 4분기 인력구조 개선",
+              "low_pp": 0.0,
+              "high_pp": 0.0,
+              "low_share_pct": 0.0,
+              "high_share_pct": 0.0,
+              "high_method": "bottom_up",
+              "claims_used": [],
+              "claims_unknown": []
+            },
+            {
+              "issue_id": "kt-impairment-2024",
+              "title": "2024년 무형자산 손상차손",
               "low_pp": 0.0,
               "high_pp": 0.0,
               "low_share_pct": 0.0,
