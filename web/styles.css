@@ -830,6 +830,15 @@ button.im-row:hover { background: var(--blue-soft); }
 .im-bar.open { display: flex; }
 .im-bar small { display: block; color: #CBD5E1; }
 .im-bar button { flex-shrink: 0; border: 0; border-radius: 9px; background: #fff; color: #1E293B; font: inherit; font-weight: 700; padding: 9px 12px; cursor: pointer; }
+@media (min-width: 901px) { .im-cols.sv-cols { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } }
+.mode-iphone .im-cols.sv-cols, .mode-ipad .im-cols.sv-cols { grid-template-columns: minmax(0, 1fr); }
+.im-b.sv-b { background: none; }
+.sv-gap { margin-top: 22px; }
+.sv-table small { display: block; font-weight: 400; color: var(--text-tertiary); font-size: 11.5px; line-height: 1.45; }
+.sv-table td small:not(.sv-sub):not(td:first-child small) { display: inline; }
+#peerService td:first-child, #peerService th:first-child { white-space: normal; min-width: 96px; }
+#serviceDetail .sv-table { margin-top: 10px; min-width: 520px; }
+#serviceDetail .sv-table td:first-child { min-width: 150px; white-space: normal; }
 .im-hint { display: none; }
 .mode-iphone .im-hint, .mode-ipad .im-hint { display: block; }
 #singleCompanyMain > section, #peerCompareMain > section { scroll-margin-top: 66px; }

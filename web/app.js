@@ -269,7 +269,7 @@ async function loadCompany(stockCode) {
     document.getElementById("singleNav").style.display = "none";
     document.getElementById("peerCompareMain").style.display = "flex";
     Impact.hideBar();
-    await Promise.all([renderPeerCompare(), Impact.peers(["030200", "017670", "032640"])]);
+    await Promise.all([renderPeerCompare(), Impact.peers(["030200", "017670", "032640"]), Service.load().then(Service.peers)]);
     return;
   }
 
@@ -287,7 +287,7 @@ async function loadCompany(stockCode) {
     const resp = await fetch(`${DATA_FILES[stockCode]}?t=${Date.now()}`);
     peerCache[stockCode] = await resp.json();
   }
-  await Impact.load(stockCode);
+  await Promise.all([Impact.load(stockCode), Service.load()]);
   if (stockCode !== currentStock) return; // 읽는 동안 다른 회사를 눌렀다
   currentDoc = peerCache[stockCode];
   renderAll();
@@ -539,6 +539,8 @@ function renderAll() {
   renderL3(d);
   renderL4(d);
   Impact.render();
+  Service.render();
+  Service.arrive();
 }
 
 function renderTimeseries(d) {

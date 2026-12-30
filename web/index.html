@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>AUTO-IR · E2E 기업 재무·사업·프로젝트 인텔리전스</title>
   <link rel="manifest" href="manifest.json" />
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="styles.css?v=9" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 </head>
 <body>
@@ -66,6 +66,7 @@
         <button class="e2e-pill" onclick="scrollToSec('sec-l1')">L1 전사 재무제표</button>
         <button class="e2e-pill" onclick="scrollToSec('sec-l2')">L2 사업부문</button>
         <button class="e2e-pill" onclick="scrollToSec('sec-l25')">L2.5 자회사 매출</button>
+        <button class="e2e-pill" onclick="scrollToSec('sec-service')">계열사 용역비</button>
         <button class="e2e-pill" onclick="scrollToSec('sec-l3')">L3 조직·R&D</button>
         <button class="e2e-pill" onclick="scrollToSec('sec-l4')">L4 수주·프로젝트</button>
       </nav>
@@ -78,6 +79,15 @@
             <span class="section-sub">회사마다 비교 구간이 다릅니다</span>
           </div>
           <div class="table-scroll"><table class="peer-table" id="peerImpact"></table></div>
+        </section>
+
+        <section class="card" id="peerServiceCard" style="display:none;">
+          <div class="section-header">
+            <h2 class="section-title"><span class="level-tag">용역비</span> 3사가 계열사에 준 돈과 대리점 수수료</h2>
+            <span class="section-sub">2025년 별도재무제표 · 인건비는 추정</span>
+          </div>
+          <div class="table-scroll"><table class="peer-table sv-table" id="peerService"></table></div>
+          <p class="im-note">SK는 SKT와 SK브로드밴드를 합치고 서로 간 거래, 단말 할부채권 매입, 배당금을 뺐습니다. 비중은 단말기 등 상품 매입을 뺀 영업비용으로 계산했습니다. LGU+의 비계열 외주는 내역이 공시되지 않아 빠져 있습니다.</p>
         </section>
 
         <section class="card">
@@ -256,6 +266,7 @@
               <div id="svgSankey" class="svg-wrap"></div>
             </div>
             <div class="im-strip" id="strip-sankey"></div>
+            <button class="im-link" data-svc="">비용 가운데 계열사에 준 돈 보기</button>
           </div>
 
           <!-- Tab 3: CCC Timeline & Capital Allocation Pipe -->
@@ -366,6 +377,24 @@
           <div class="sub-grid" id="l25Grid"></div>
         </section>
 
+        <!-- 계열사 용역비 -->
+        <section id="sec-service" class="card" style="display:none;">
+          <div class="section-header">
+            <h2 class="section-title"><span class="level-tag">용역비</span> 계열사에 준 돈의 구조</h2>
+            <span class="section-sub">2025년 별도재무제표 · 단위 억원</span>
+          </div>
+          <p class="im-lead" id="serviceLead"></p>
+          <p class="im-note">맡긴 일을 누르면 그 돈의 흐름과 3사 비교가 아래에 나옵니다. 선 굵기는 금액입니다.</p>
+          <p class="im-note im-hint">그림을 옆으로 밀면 나머지가 보입니다.</p>
+          <div class="svg-wrap im-map" id="serviceMap"></div>
+          <div class="im-cols sv-cols">
+            <div class="diagram-box" id="serviceDetail"></div>
+            <div class="diagram-box" id="serviceSide"></div>
+          </div>
+          <p class="im-note">인건비는 공시되지 않아, 계열사 감사보고서의 매출 대비 인건비 비율을 통신사가 준 금액에 곱해 추정했습니다. 통신사 일과 다른 일의 인건비 비율이 같다고 본 값이고, 유통 자회사만 인건비 전액을 넣은 상한입니다. SK는 유선 사업이 SK브로드밴드에 있어 두 회사를 합치고 서로 간 거래, 단말 할부채권 매입, 배당금을 뺐습니다. 비중은 단말기 등 상품 매입을 뺀 영업비용으로 계산했습니다.</p>
+          <p class="im-note" id="serviceSource"></p>
+        </section>
+
         <!-- L3 Org & R&D -->
         <section id="sec-l3" class="card">
           <div class="section-header">
@@ -445,7 +474,8 @@
 
   <div class="im-bar" id="impactBar" role="status"></div>
 
-  <script src="impact.js?v=1"></script>
-  <script src="app.js?v=9"></script>
+  <script src="impact.js?v=2"></script>
+  <script src="service.js?v=1"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>
