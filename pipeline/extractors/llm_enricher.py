@@ -5,82 +5,40 @@ import json
 import os
 import urllib.error
 import urllib.request
-from collections import Counter
 from typing import Any, Dict, List
 
 
 GEMINI_MODEL = "gemini-2.5-flash"
 
 
-def _build_deterministic_fallback(e2e_doc: Dict[str, Any]) -> Dict[str, Any]:
-    """Structured baseline insights generated purely from verified numbers when GEMINI_API_KEY is not set."""
+def build_numeric_brief(e2e_doc: Dict[str, Any]) -> Dict[str, Any]:
+    """AI 없이 공시 숫자만으로 쓰는 요약. 부문은 전년 같은 분기 대비 영업이익 증감액으로 고른다."""
+    eok = lambda m: f"{m / 100:,.0f}억원"
     inc = e2e_doc["L1_financials"]["income_statement"]
-    segs = e2e_doc["L2_segments"]["segments"]
-    subs = e2e_doc["L25_subsidiaries"]
+    segs = [s for s in e2e_doc["L2_segments"]["segments"] if s.get("operating_income_3m_prior") is not None]
+    change = lambda s: s["operating_income_3m"] - s["operating_income_3m_prior"]
     orders = e2e_doc["L4_order_projects"]
-    rds = e2e_doc["L4_rd_projects"]
 
-    # Top growing & declining segments by OP YoY
-    segs_with_yoy = [s for s in segs if s.get("operating_income_3m_yoy_pct") is not None]
-    best_seg = max(segs_with_yoy, key=lambda x: x["operating_income_3m_yoy_pct"]) if segs_with_yoy else None
-    worst_seg = min(segs_with_yoy, key=lambda x: x["operating_income_3m_yoy_pct"]) if segs_with_yoy else None
-
-    # High-pace subsidiaries (3Q YTD already >= 75% of prior full year)
-    fast_subs = [
-        s for s in subs if s.get("ytd_vs_prev_fy_pct") is not None and s["ytd_vs_prev_fy_pct"] >= 75.0
+    lines = [
+        f"3분기 연결 매출 {eok(inc['revenue_3m'])}, 영업이익 {eok(inc['operating_income_3m'])}(영업이익률 {inc['operating_margin_3m_pct']}%). "
+        f"1~3분기 누적 매출 {eok(inc['revenue_ytd'])}, 영업이익 {eok(inc['operating_income_ytd'])}."
     ]
-    fast_subs.sort(key=lambda x: x["ytd_vs_prev_fy_pct"], reverse=True)
-
-    # Cluster R&D projects by mapped_segment
-    rd_counts = Counter(p["mapped_segment"] for p in rds)
-    clusters = [
-        {
-            "theme": seg_name,
-            "project_count": cnt,
-            "sample_projects": [p["title"] for p in rds if p["mapped_segment"] == seg_name][:4],
-        }
-        for seg_name, cnt in rd_counts.most_common()
-    ]
-
-    summary_lines = [
-        f"전사 3Q 연결 매출 {inc['revenue_3m'] / 100:,.0f}억원, 영업이익 {inc['operating_income_3m'] / 100:,.0f}억원 (OPM {inc['operating_margin_3m_pct']}%) 달성.",
-    ]
-    if best_seg:
-        summary_lines.append(
-            f"핵심 성장 견인: '{best_seg['name']}' 부문 영업이익 {best_seg['operating_income_3m'] / 100:,.0f}억원 ({best_seg['operating_income_3m_yoy_pct']:+.1f}% YoY, OPM {best_seg['operating_margin_3m_pct']}%)."
+    for s in sorted(segs, key=change, reverse=True):
+        note = f", {s['operating_income_3m_yoy_label']}" if s.get("operating_income_3m_yoy_label") else ""
+        lines.append(
+            f"{s['name']}: 3분기 매출 {eok(s['revenue_3m'])}(전년 동기 대비 {s['revenue_3m_yoy_pct']:+.1f}%), "
+            f"영업이익 {eok(s['operating_income_3m'])}(전년 동기 {eok(s['operating_income_3m_prior'])}{note})."
         )
-    if worst_seg:
-        summary_lines.append(
-            f"수익성 점검 필요: '{worst_seg['name']}' 부문 영업이익 {worst_seg['operating_income_3m_yoy_pct']:+.1f}% YoY 변동."
-        )
-
-    total_backlog = sum(o.get("backlog_krw_m") or 0 for o in orders)
-    if total_backlog:
-        summary_lines.append(
-            f"공시된 주요 수주 프로젝트 {len(orders)}건 중 잔여 수주잔고 합계 약 {total_backlog / 100:,.0f}억원 확보."
-        )
-
-    return {
-        "mode": "deterministic_baseline",
-        "note": "GEMINI_API_KEY가 .env에 설정되면 Gemini LLM 기반 심층 원인 분석 및 테마 클러스터링으로 자동 업그레이드됩니다.",
-        "executive_brief": summary_lines,
-        "high_pace_subsidiaries": [
-            {
-                "entity": s["entity"],
-                "parent_segment": s["parent_segment"],
-                "revenue_2026_ytd_eok": round(s["revenue_2026_ytd"] / 100, 1),
-                "ytd_vs_prev_fy_pct": s["ytd_vs_prev_fy_pct"],
-            }
-            for s in fast_subs[:5]
-        ],
-        "rd_theme_clusters": clusters,
-    }
+    backlog = sum(o.get("backlog_krw_m") or 0 for o in orders)
+    if backlog:
+        lines.append(f"공시된 주요 수주 {len(orders)}건의 남은 수주잔고 합계 {eok(backlog)}.")
+    return {"mode": "공시 숫자 자동 요약", "executive_brief": lines, "segment_drivers": [], "strategic_themes": []}
 
 
 def enrich_with_gemini(e2e_doc: Dict[str, Any], api_key: str | None = None) -> Dict[str, Any]:
     key = api_key or os.environ.get("GEMINI_API_KEY")
     if not key or key == "your_gemini_api_key_here":
-        return _build_deterministic_fallback(e2e_doc)
+        return build_numeric_brief(e2e_doc)
 
     # Pre-format amounts in 억원 (100M KRW) in Python so LLM never does unit-conversion math
     to_eok = lambda m: round(m / 100, 1) if m is not None else None
@@ -172,7 +130,7 @@ def enrich_with_gemini(e2e_doc: Dict[str, Any], api_key: str | None = None) -> D
         parsed["mode"] = f"gemini_llm ({GEMINI_MODEL})"
         return parsed
     except (urllib.error.URLError, KeyError, json.JSONDecodeError) as e:
-        fb = _build_deterministic_fallback(e2e_doc)
+        fb = build_numeric_brief(e2e_doc)
         fb["llm_error"] = str(e)
         return fb
 
@@ -186,7 +144,7 @@ def extract_l2_segments_with_gemini(section_text: str, l1_inc: Dict[str, Any], a
     prompt = (
         "아래는 한국 상장사 분기/사업보고서의 '부문별 보고(부문정보)' 주석 원문입니다.\n"
         "당기(최신 분기 3개월 및 누적) 영업부문별 매출액(영업수익)과 영업이익을 **백만원 단위 정수**로 추출하세요.\n"
-        "만약 보고서에 3개월 구분 없이 누적(YTD) 금액만 공시되어 있다면, 누적 금액을 revenue_3m/operating_income_3m에도 동일하게 채워 넣으세요 (절대 0으로 비워두지 마세요).\n"
+        "보고서에 3개월 구분 없이 누적(YTD) 금액만 있으면 revenue_3m/operating_income_3m은 null로 두세요. 누적 금액이나 0을 대신 넣지 마세요.\n"
         "단위가 '천원'이면 1,000으로 나누어 백만원 단위 정수로 변환하고, '백만원'이면 그대로 사용하세요.\n"
         "합계/조정/제거 행은 제외하고 실제 영업부문만 배열로 반환하세요.\n"
         f"(참고용 당기 연결 매출 3Q={l1_inc.get('revenue_3m')}백만원 / 누적={l1_inc.get('revenue_ytd')}백만원, 영업이익 3Q={l1_inc.get('operating_income_3m')}백만원 / 누적={l1_inc.get('operating_income_ytd')}백만원)\n\n"

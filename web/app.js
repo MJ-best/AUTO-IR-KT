@@ -88,7 +88,7 @@ const FINANCIAL_GLOSSARY = {
   ccc: {
     cat: "현금효율 (CCC)",
     title: "현금전환주기 (CCC · Cash Conversion Cycle)",
-    plain: "사업에 돈을 투입해 재고(DIO)와 외상매출(DSO)을 거쳐 현금으로 돌아오기까지의 순 일수입니다. (DIO + DSO - DPO)",
+    plain: "사업에 돈을 투입해 재고(DIO)와 외상매출(DSO)을 거쳐 현금으로 돌아오기까지의 순 일수입니다. (DIO + DSO - DPO) 3사 모두 유동 매출채권·매입채무만 넣고 미수금·미지급금은 뺐습니다. 전기말 값은 전기말 잔액을 당기 1~3분기 매출·비용으로 나눈 것입니다.",
     tip: "CCC가 짧거나 마이너스일수록 거래처 신용(매입채무)을 잘 활용해 현금 회전력이 뛰어남을 의미합니다.",
   },
   ocf: {
@@ -106,8 +106,8 @@ const FINANCIAL_GLOSSARY = {
   fcf: {
     cat: "현금흐름표 (CF)",
     title: "잉여현금흐름 (FCF · Free Cash Flow)",
-    plain: "영업으로 번 현금(OCF)에서 필수 설비·투자 지출(ICF)을 빼고, 회사가 배당·자사주·부채상환에 자유롭게 쓸 수 있는 현금입니다.",
-    tip: "장기적으로 주주환원(배당) 여력을 판단하는 가장 중요한 현금 지표입니다.",
+    plain: "영업으로 번 현금(OCF)에 투자활동현금흐름(ICF)을 더한 추정치로, 회사가 배당·자사주·부채상환에 자유롭게 쓸 수 있는 현금입니다.",
+    tip: "투자활동에는 설비투자뿐 아니라 금융상품 매매와 지분 거래도 들어 있어, OCF에서 설비투자만 뺀 값과는 다릅니다.",
   },
   fin_cf: {
     cat: "현금흐름표 (CF)",
@@ -232,7 +232,8 @@ const fmtEok = (krwMillion) => {
   return `${eok.toLocaleString("ko-KR", { maximumFractionDigits: 0 })}억`;
 };
 
-const fmtYoY = (val) => {
+const fmtYoY = (val, label) => {
+  if (label) return `<span class="${label === "흑자전환" || label === "적자축소" ? "yoy-up" : "yoy-down"}">${label}</span>`;
   if (val === null || val === undefined) return "";
   const cls = val >= 0 ? "yoy-up" : "yoy-down";
   return `<span class="${cls}">${val >= 0 ? "+" : ""}${val.toFixed(1)}% YoY</span>`;
@@ -311,7 +312,7 @@ async function renderPeerCompare() {
   document.getElementById("periodLabel").textContent = "2026Q3 연결 기준";
   document.getElementById("reportNm").textContent = "DART 공식 분기보고서 3사 비교";
   document.getElementById("aiModeBadge").textContent = "Peer Benchmark";
-  document.getElementById("reconcileBadge").textContent = "✓ 3사 동일 기준 정규화";
+  document.getElementById("reconcileBadge").textContent = "✓ DART 연결 분기보고서 기준";
 
   // 1. Comparison Table (with interactive glossary terms)
   const metrics = [
@@ -527,7 +528,7 @@ function renderAll() {
 
   const rec = d.L2_segments?.reconciled_with_l1;
   const badge = document.getElementById("reconcileBadge");
-  badge.textContent = rec ? "✓ L1↔L2 숫자 100% 대사 일치" : "✓ DART + AI 하이브리드 추출";
+  badge.textContent = rec ? "✓ 부문 합계 = 전사 실적 일치" : "부문 합계 대조 안 됨";
 
   renderAI(d);
   renderTimeseries(d);
@@ -685,7 +686,7 @@ function renderDiagrams(d) {
     {
       step: "05 현금회수·배분",
       main: `OCF ${fmtJo(cf.operating_cf)}`,
-      lines: [`투자(CAPEX) ${fmtJo(cf.investing_cf)}`, `배당 ${fmtJo(cf.dividends_paid)} · 순현금 ${fmtJo(cf.net_cash_change)}`],
+      lines: [`투자 ${fmtJo(cf.investing_cf)} (설비 ${fmtJo(cf.capex_ppe)})`, `배당 ${fmtJo(cf.dividends_paid)} · 순현금 ${fmtJo(cf.net_cash_change)}`],
       accent: "#111827",
     },
   ];
@@ -1036,7 +1037,7 @@ function renderCccTimeline(d) {
     <text x="${x0 + 16}" y="195" font-size="11.5" font-weight="700" fill="#64748B">순 현금전환주기 (CCC = DIO + DSO - DPO)</text>
     <text x="${x0 + 16}" y="220" font-size="20" font-weight="800" fill="#111827">${ccc.ccc_days}일</text>
     <text x="${x0 + 120}" y="218" font-size="12" font-weight="700" fill="${deltaColor}">
-      (전기 ${ccc.prior_ccc_days}일 대비 ${delta >= 0 ? "+" : ""}${delta}일 ${delta > 0 ? "· 현금회수 지연" : "· 현금회수 단축"})
+      (전기말 ${ccc.prior_ccc_days}일 대비 ${delta >= 0 ? "+" : ""}${delta}일 ${delta > 0 ? "· 현금회수 지연" : "· 현금회수 단축"})
     </text>
   </svg>`;
   document.getElementById("svgCccTimeline").innerHTML = svg;
@@ -1048,13 +1049,13 @@ function renderCapAlloc(d) {
   const ocf = Math.max(1, cf.operating_cf || 1);
   const invest = Math.abs(cf.investing_cf || 0);
   const divPaid = Math.abs(cf.dividends_paid || 0);
-  const otherFin = Math.max(0, Math.abs(cf.financing_cf || 0) - divPaid);
+  const otherFin = (cf.financing_cf || 0) + divPaid; // 배당을 뺀 재무활동: 음수면 순상환, 양수면 순유입
   const rdYtd = rd.total_2026_ytd_krw_m || 0;
 
   const pipes = [
     { label: "투자활동 (CAPEX · M&A 등)", val: invest, pct: Math.round((invest / ocf) * 100), color: "#334155" },
     { label: "주주환원 (배당금 지급)", val: divPaid, pct: Math.round((divPaid / ocf) * 100), color: "#0F766E" },
-    { label: "차입 상환 및 기타 재무", val: otherFin, pct: Math.round((otherFin / ocf) * 100), color: "#64748B" },
+    { label: otherFin > 0 ? "차입 등 순유입 (들어온 돈)" : "차입 상환 및 기타 재무", val: Math.abs(otherFin), pct: Math.round((Math.abs(otherFin) / ocf) * 100), color: "#64748B" },
     { label: "미래 R&D 투자 (비용·자산화 포함)", val: rdYtd, pct: Math.round((rdYtd / ocf) * 100), color: "#94A3B8" },
   ];
 
@@ -1287,7 +1288,7 @@ function renderWaterfalls(d) {
     <span class="wf-chip">${termBadge("ppe", "유형자산")} <strong>${fmtEok(bs.ppe)}</strong></span>
     <span class="wf-chip">${termBadge("inv_prop", "투자부동산")} <strong>${fmtEok(bs.investment_property)}</strong></span>
     <span class="wf-chip">${termBadge("intangible", "무형자산")} <strong>${fmtEok(bs.intangible_assets)}</strong></span>
-    <span class="wf-chip">${termBadge("net_debt", "총차입금")} <strong>${fmtEok(bs.total_debt)}</strong></span>
+    <span class="wf-chip">${termBadge("net_debt", "총차입금(리스부채 제외)")} <strong>${fmtEok(bs.total_debt)}</strong></span>
     <span class="wf-chip">${termBadge("nwc", "순운전자본")} <strong>${fmtEok(d.L1_financials?.working_capital?.current?.nwc)}</strong></span>
   `;
 
@@ -1306,7 +1307,8 @@ function renderWaterfalls(d) {
     { label: ["= 영업현금", "(OCF)"], range: [0, ocf], val: ocf, total: true, color: "#1E293B" },
     { label: ["투자활동", "(CAPEX 등)"], range: [ocf, fcf], val: icf, total: false, color: icf >= 0 ? "#0F766E" : "#BE123C" },
     { label: ["= 잉여현금", "(FCF 추정)"], range: [0, fcf], val: fcf, total: true, color: "#334155" },
-    { label: ["재무활동", "(배당·차입)"], range: [fcf, netCash], val: finCf, total: false, color: finCf >= 0 ? "#0F766E" : "#BE123C" },
+    { label: ["재무활동", "(배당·차입)"], range: [fcf, fcf + finCf], val: finCf, total: false, color: finCf >= 0 ? "#0F766E" : "#BE123C" },
+    { label: ["환율 등", "(환산·재분류)"], range: [fcf + finCf, netCash], val: toEokInt(cf.fx_and_other), total: false, minor: true, color: netCash >= fcf + finCf ? "#0F766E" : "#BE123C" },
     { label: ["= 순현금증감", "(3Q 누적)"], range: [0, netCash], val: netCash, total: true, color: "#111827" },
   ];
 
@@ -1328,7 +1330,7 @@ function renderWaterfalls(d) {
           backgroundColor: cfSteps.map((s) => s.color),
           borderRadius: 6,
           borderSkipped: false,
-          _displayLabels: cfSteps.map((s) => fmtCompact(s.val, s.total)),
+          _displayLabels: cfSteps.map((s) => (s.minor && cfCtx.canvas.clientWidth < 420 ? "" : fmtCompact(s.val, s.total))),
           _isTotal: cfSteps.map((s) => s.total),
           _labelColors: cfSteps.map((s) => (s.total ? "#1C1C1E" : s.color)),
         },
@@ -1456,7 +1458,7 @@ function renderL1(d) {
         {
           label: "영업이익 (억원)",
           data: segs.map((s) => Math.round((s.operating_income_3m || 0) / 100)),
-          backgroundColor: segs.map((s) => (s.operating_income_3m_yoy_pct > 0 ? "#0F766E" : "#64748B")),
+          backgroundColor: segs.map((s) => (segOpChange(s) > 0 ? "#0F766E" : "#64748B")),
           borderRadius: 6,
         },
       ],
@@ -1471,15 +1473,20 @@ function renderL1(d) {
   });
 }
 
+// 전년 같은 분기보다 영업이익이 늘었는지(비율). 흑자·적자 전환도 부호로 가린다
+const segOpChange = (s) => (s.operating_income_3m_prior ? (s.operating_income_3m - s.operating_income_3m_prior) / Math.abs(s.operating_income_3m_prior) : 0);
+
 function renderL2(d) {
   const segs = d.L2_segments?.segments || [];
+  document.getElementById("l2Basis").textContent = `3분기(3개월) 기준. ${d.L2_segments?.basis_note || "매출은 부문간 거래 제거 전입니다."}`;
   const drivers = Object.fromEntries((d.AI_insights?.segment_drivers || []).map((x) => [x.segment, x]));
   const grid = document.getElementById("l2SegmentGrid");
 
   grid.innerHTML = segs
     .map((s) => {
       const drv = drivers[s.name];
-      const sig = drv?.signal || (s.operating_income_3m_yoy_pct > 0 ? "positive" : s.operating_income_3m_yoy_pct < -10 ? "caution" : "neutral");
+      const opChange = segOpChange(s);
+      const sig = drv?.signal || (opChange > 0 && s.operating_income_3m > 0 ? "positive" : s.operating_income_3m < 0 || opChange < -0.1 ? "caution" : "neutral");
       const sigLabel = sig === "positive" ? "성장 견인" : sig === "caution" ? "수익성 점검" : "안정/보합";
       const isSel = selectedSegment === s.name;
       return `
@@ -1496,7 +1503,7 @@ function renderL2(d) {
             </div>
             <div style="text-align:right;">
               <div style="color:var(--text-tertiary);font-size:11px;">영업이익 (OPM ${s.operating_margin_3m_pct ?? "-"}%)</div>
-              <strong>${fmtEok(s.operating_income_3m)}</strong> ${fmtYoY(s.operating_income_3m_yoy_pct)}
+              <strong>${fmtEok(s.operating_income_3m)}</strong> ${fmtYoY(s.operating_income_3m_yoy_pct, s.operating_income_3m_yoy_label)}
             </div>
           </div>
           <div class="im-strip">${Impact.segmentChips(s.name)}</div>

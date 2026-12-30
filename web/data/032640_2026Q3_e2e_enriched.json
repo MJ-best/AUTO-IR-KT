@@ -58,7 +58,7 @@
       "ppe": 10410458,
       "intangible_assets": 1350421,
       "investment_property": 45788,
-      "right_of_use_assets": 0,
+      "right_of_use_assets": null,
       "current_assets": 6711495,
       "non_current_assets": 13927725,
       "current_liabilities": 5988191,
@@ -81,7 +81,8 @@
         "payables": 713894,
         "nwc": 1538714
       },
-      "nwc_delta": -132664
+      "nwc_delta": -132664,
+      "basis_note": null
     },
     "cash_flow_ytd": {
       "operating_income_ytd": 914378,
@@ -90,7 +91,8 @@
       "investing_cf": -1640425,
       "free_cf_est": 957802,
       "financing_cf": -412734,
-      "net_cash_change": 545068,
+      "fx_and_other": -692,
+      "net_cash_change": 544376,
       "dividends_paid": 288610,
       "capex_ppe": 1278968,
       "capex_intangible": 337050
@@ -107,39 +109,79 @@
       "net_margin_pct": 5.02,
       "asset_turnover": 0.74,
       "equity_multiplier": 2.23,
-      "roe_annualized_pct": 8.28,
-      "roa_annualized_pct": 3.71
+      "roe_annualized_pct": 8.3,
+      "roa_annualized_pct": 3.73
     }
   },
   "L2_segments": {
     "unit": "KRW_MILLION",
-    "source_section": "4. 부문별 정보 (연결)",
-    "reconciled_with_l1": false,
+    "source_section": "연결 주석 부문정보",
+    "basis_note": "회사는 부문 실적을 누적으로만 공시합니다. 3개월 값은 누적에서 직전 보고서 누적을 뺀 계산값입니다. 매출은 부문간 거래 제거 전입니다.",
+    "reconciled_with_l1": true,
     "segments": [
       {
         "segment_id": "lguplus",
         "name": "㈜LG유플러스",
-        "description": "통신 및 기타매출, 단말기 판매 등",
-        "revenue_3m": 10854070,
+        "description": "통신 서비스, 단말기 판매 등",
+        "revenue_3m": 3789223,
         "revenue_ytd": 10854070,
-        "operating_income_3m": 911923,
+        "revenue_3m_prior": 3749130,
+        "revenue_3m_yoy_pct": 1.07,
+        "operating_income_3m": 301336,
         "operating_income_ytd": 911923,
-        "operating_margin_3m_pct": 8.4,
-        "extraction_mode": "gemini_fallback"
+        "operating_income_3m_prior": 155042,
+        "operating_income_3m_yoy_pct": 94.36,
+        "operating_income_3m_yoy_label": null,
+        "operating_margin_3m_pct": 7.95
       },
       {
-        "segment_id": "lghellovision",
+        "segment_id": "hellovision",
         "name": "엘지헬로비전",
-        "description": "통신 및 기타매출, 단말기 판매 등",
-        "revenue_3m": 726937,
+        "description": "통신·방송 서비스, 단말기 판매 등",
+        "revenue_3m": 226962,
         "revenue_ytd": 726937,
-        "operating_income_3m": 1128,
+        "revenue_3m_prior": 298881,
+        "revenue_3m_yoy_pct": -24.06,
+        "operating_income_3m": -1812,
         "operating_income_ytd": 1128,
-        "operating_margin_3m_pct": 0.16,
-        "extraction_mode": "gemini_fallback"
+        "operating_income_3m_prior": 7328,
+        "operating_income_3m_yoy_pct": null,
+        "operating_income_3m_yoy_label": "적자전환",
+        "operating_margin_3m_pct": -0.8
       }
     ],
-    "reconciliation": {}
+    "reconciliation": {
+      "부문간 제거(조정)": {
+        "segment_id": "adjustment",
+        "name": "부문간 제거(조정)",
+        "description": "",
+        "revenue_3m": -34886,
+        "revenue_ytd": -101046,
+        "revenue_3m_prior": -37173,
+        "revenue_3m_yoy_pct": null,
+        "operating_income_3m": -1891,
+        "operating_income_ytd": 1327,
+        "operating_income_3m_prior": -700,
+        "operating_income_3m_yoy_pct": null,
+        "operating_income_3m_yoy_label": null,
+        "operating_margin_3m_pct": null
+      },
+      "부문의 합계 합계": {
+        "segment_id": "total",
+        "name": "부문의 합계 합계",
+        "description": "",
+        "revenue_3m": 3981299,
+        "revenue_ytd": 11479961,
+        "revenue_3m_prior": 4010838,
+        "revenue_3m_yoy_pct": -0.74,
+        "operating_income_3m": 297633,
+        "operating_income_ytd": 914378,
+        "operating_income_3m_prior": 161670,
+        "operating_income_3m_yoy_pct": 84.1,
+        "operating_income_3m_yoy_label": null,
+        "operating_margin_3m_pct": 7.48
+      }
+    }
   },
   "L25_subsidiaries": [],
   "L3_org_units": [],
@@ -148,43 +190,14 @@
   "L4_order_projects": [],
   "L4_rd_projects": [],
   "AI_insights": {
+    "mode": "공시 숫자 자동 요약",
     "executive_brief": [
-      "2026년 3분기 LG유플러스 전사 실적은 매출액 39,813.0억원, 영업이익 2,976.3억원을 기록하며 영업이익률 7.48%를 나타냈습니다.",
-      "핵심 성장 부문으로 ㈜LG유플러스가 매출액 108,540.7억원 및 영업이익 9,119.2억원을 시현하며 견조한 실적을 견인했습니다.",
-      "수익성 점검 부문인 엘지헬로비전은 매출액 7,269.4억원, 영업이익 11.3억원으로 낮은 영업이익률(0.16%)을 기록하여 효율성 개선이 요구됩니다.",
-      "미래 성장동력과 관련하여 제공된 데이터 내 상세 AI/AX 및 R&D 프로젝트 항목이 부재하여 추가적인 정량 모니터링이 필요합니다."
+      "3분기 연결 매출 39,813억원, 영업이익 2,976억원(영업이익률 7.48%). 1~3분기 누적 매출 114,800억원, 영업이익 9,144억원.",
+      "㈜LG유플러스: 3분기 매출 37,892억원(전년 동기 대비 +1.1%), 영업이익 3,013억원(전년 동기 1,550억원).",
+      "엘지헬로비전: 3분기 매출 2,270억원(전년 동기 대비 -24.1%), 영업이익 -18억원(전년 동기 73억원, 적자전환)."
     ],
-    "segment_drivers": [
-      {
-        "segment": "㈜LG유플러스",
-        "signal": "positive",
-        "headline": "대규모 매출 및 안정적 영업이익 창출",
-        "linked_evidence": [
-          "㈜LG유플러스"
-        ]
-      },
-      {
-        "segment": "엘지헬로비전",
-        "signal": "caution",
-        "headline": "매출 대비 저조한 영업이익률 기록",
-        "linked_evidence": [
-          "엘지헬로비전"
-        ]
-      }
-    ],
-    "strategic_themes": [
-      {
-        "theme": "통신 및 케이블 방송 서비스",
-        "financial_impact": "revenue_driver",
-        "project_count_estimate": 2,
-        "summary": "핵심 통신 사업과 케이블 방송 서비스를 통한 안정적인 현금 창출원 확보",
-        "key_projects": [
-          "㈜LG유플러스",
-          "엘지헬로비전"
-        ]
-      }
-    ],
-    "mode": "gemini_llm (gemini-2.5-flash)"
+    "segment_drivers": [],
+    "strategic_themes": []
   },
   "L1_timeseries": [
     {

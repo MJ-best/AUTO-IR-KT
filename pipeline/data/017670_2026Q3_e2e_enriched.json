@@ -78,7 +78,7 @@
       "ppe": 11057856,
       "intangible_assets": 1387551,
       "investment_property": 28780,
-      "right_of_use_assets": 0,
+      "right_of_use_assets": null,
       "current_assets": 8519820,
       "non_current_assets": 24164899,
       "current_liabilities": 7127436,
@@ -101,7 +101,8 @@
         "payables": 230001,
         "nwc": 2069036
       },
-      "nwc_delta": 93761
+      "nwc_delta": 93761,
+      "basis_note": null
     },
     "cash_flow_ytd": {
       "operating_income_ytd": 1655946,
@@ -110,7 +111,8 @@
       "investing_cf": -2271554,
       "free_cf_est": 1436687,
       "financing_cf": -1312208,
-      "net_cash_change": 124479,
+      "fx_and_other": -42872,
+      "net_cash_change": 81607,
       "dividends_paid": 353660,
       "capex_ppe": 1376188,
       "capex_intangible": 102055
@@ -133,44 +135,88 @@
   },
   "L2_segments": {
     "unit": "KRW_MILLION",
-    "source_section": "4. 부문정보 (연결)",
-    "reconciled_with_l1": false,
+    "source_section": "연결 주석 부문정보",
+    "basis_note": "회사는 부문 실적을 누적으로만 공시합니다. 3개월 값은 누적에서 직전 보고서 누적을 뺀 계산값입니다. 매출은 외부 고객 매출입니다.",
+    "reconciled_with_l1": true,
     "segments": [
       {
         "segment_id": "wireless",
         "name": "무선통신사업",
         "description": "이동전화, 무선데이터, 정보통신사업 등",
-        "revenue_3m": 0,
+        "revenue_3m": 3361153,
         "revenue_ytd": 9858618,
-        "operating_income_3m": 0,
+        "revenue_3m_prior": 2841399,
+        "revenue_3m_yoy_pct": 18.29,
+        "operating_income_3m": 418813,
         "operating_income_ytd": 1266597,
-        "operating_margin_3m_pct": null,
-        "extraction_mode": "gemini_fallback"
+        "operating_income_3m_prior": -40219,
+        "operating_income_3m_yoy_pct": null,
+        "operating_income_3m_yoy_label": "흑자전환",
+        "operating_margin_3m_pct": 12.46
       },
       {
-        "segment_id": "wired",
+        "segment_id": "fixed_line",
         "name": "유선통신사업",
-        "description": "전화, 초고속인터넷, 데이터 및 통신망 임대서비스 등",
-        "revenue_3m": 0,
+        "description": "전화, 초고속인터넷, 데이터 및 통신망 임대 서비스 등",
+        "revenue_3m": 1066341,
         "revenue_ytd": 3173333,
-        "operating_income_3m": 0,
+        "revenue_3m_prior": 1059609,
+        "revenue_3m_yoy_pct": 0.64,
+        "operating_income_3m": 127996,
         "operating_income_ytd": 381682,
-        "operating_margin_3m_pct": null,
-        "extraction_mode": "gemini_fallback"
+        "operating_income_3m_prior": 99964,
+        "operating_income_3m_yoy_pct": 28.04,
+        "operating_income_3m_yoy_label": null,
+        "operating_margin_3m_pct": 12.0
       },
       {
         "segment_id": "other",
         "name": "기타사업부문",
-        "description": "상품판매형 데이터 방송채널 사용사업 등",
-        "revenue_3m": 0,
+        "description": "상품판매형 데이터방송채널 사용사업 등",
+        "revenue_3m": 69786,
         "revenue_ytd": 216698,
-        "operating_income_3m": 0,
+        "revenue_3m_prior": 77056,
+        "revenue_3m_yoy_pct": -9.43,
+        "operating_income_3m": -1049,
         "operating_income_ytd": 4139,
-        "operating_margin_3m_pct": null,
-        "extraction_mode": "gemini_fallback"
+        "operating_income_3m_prior": -3378,
+        "operating_income_3m_yoy_pct": null,
+        "operating_income_3m_yoy_label": "적자축소",
+        "operating_margin_3m_pct": -1.5
       }
     ],
-    "reconciliation": {}
+    "reconciliation": {
+      "부문간 제거(조정)": {
+        "segment_id": "adjustment",
+        "name": "부문간 제거(조정)",
+        "description": "",
+        "revenue_3m": 0,
+        "revenue_ytd": 0,
+        "revenue_3m_prior": 0,
+        "revenue_3m_yoy_pct": null,
+        "operating_income_3m": 6552,
+        "operating_income_ytd": 3528,
+        "operating_income_3m_prior": -7929,
+        "operating_income_3m_yoy_pct": null,
+        "operating_income_3m_yoy_label": null,
+        "operating_margin_3m_pct": null
+      },
+      "부문의 합계 합계": {
+        "segment_id": "total",
+        "name": "부문의 합계 합계",
+        "description": "",
+        "revenue_3m": 4497280,
+        "revenue_ytd": 13248649,
+        "revenue_3m_prior": 3978064,
+        "revenue_3m_yoy_pct": 13.05,
+        "operating_income_3m": 552312,
+        "operating_income_ytd": 1655946,
+        "operating_income_3m_prior": 48438,
+        "operating_income_3m_yoy_pct": 1040.25,
+        "operating_income_3m_yoy_label": null,
+        "operating_margin_3m_pct": 12.28
+      }
+    }
   },
   "L25_subsidiaries": [],
   "L3_org_units": [],
@@ -179,34 +225,15 @@
   "L4_order_projects": [],
   "L4_rd_projects": [],
   "AI_insights": {
+    "mode": "공시 숫자 자동 요약",
     "executive_brief": [
-      "전사 실적: 2026년 3분기 매출액 44,972.8억원, 영업이익 5,523.1억원(영업이익률 12.28%)을 기록하였으며 누적 매출액은 132,486.5억원, 누적 영업이익은 16,559.5억원(영업이익률 12.5%)을 시현함.",
-      "핵심 성장 부문: 제공된 데이터 상 세부 사업부문별 실적 수치가 별도 집계되지 않아 전사 기준 3분기 44,972.8억원의 매출과 5,523.1억원의 영업이익을 중심으로 실적을 확인함.",
-      "수익성 점검 부문: 3분기 영업비용은 39,449.7억원으로 집계되었으며 안정적인 두 자릿수 영업이익률(12.28%)을 유지함.",
-      "미래 성장동력(AI/AX 등): 제공된 데이터 내 수주 프로젝트 및 R&D 타이틀(143건) 항목이 비어 있어 관련 세부 프로젝트명이나 자회사 연계 내역은 확인되지 않음."
+      "3분기 연결 매출 44,973억원, 영업이익 5,523억원(영업이익률 12.28%). 1~3분기 누적 매출 132,486억원, 영업이익 16,559억원.",
+      "무선통신사업: 3분기 매출 33,612억원(전년 동기 대비 +18.3%), 영업이익 4,188억원(전년 동기 -402억원, 흑자전환).",
+      "유선통신사업: 3분기 매출 10,663억원(전년 동기 대비 +0.6%), 영업이익 1,280억원(전년 동기 1,000억원).",
+      "기타사업부문: 3분기 매출 698억원(전년 동기 대비 -9.4%), 영업이익 -10억원(전년 동기 -34억원, 적자축소)."
     ],
-    "segment_drivers": [
-      {
-        "segment": "무선통신사업",
-        "signal": "neutral",
-        "headline": "무선통신사업 부문 3분기 실적 데이터 미집계",
-        "linked_evidence": []
-      },
-      {
-        "segment": "유선통신사업",
-        "signal": "neutral",
-        "headline": "유선통신사업 부문 3분기 실적 데이터 미집계",
-        "linked_evidence": []
-      },
-      {
-        "segment": "기타사업부문",
-        "signal": "neutral",
-        "headline": "기타사업부문 3분기 실적 데이터 미집계",
-        "linked_evidence": []
-      }
-    ],
-    "strategic_themes": [],
-    "mode": "gemini_llm (gemini-2.5-flash)"
+    "segment_drivers": [],
+    "strategic_themes": []
   },
   "L1_timeseries": [
     {

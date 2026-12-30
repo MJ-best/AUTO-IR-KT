@@ -53,18 +53,19 @@
       "prior_label": "전기말 (2025.12)",
       "current_label": "당기말 (2026.09)",
       "prior": {
-        "receivables": 5845149,
+        "receivables": 2938017,
         "inventory": 416135,
-        "payables": 6868707,
-        "nwc": -607423
+        "payables": 1144279,
+        "nwc": 2209873
       },
       "current": {
-        "receivables": 7074596,
+        "receivables": 3569262,
         "inventory": 870084,
-        "payables": 7070999,
-        "nwc": 873681
+        "payables": 1515696,
+        "nwc": 2923650
       },
-      "nwc_delta": 1481104
+      "nwc_delta": 713777,
+      "basis_note": "주석의 매출채권·매입채무(기타채권·미지급금 제외)"
     },
     "cash_flow_ytd": {
       "operating_income_ytd": 1636317,
@@ -73,25 +74,26 @@
       "investing_cf": -2795484,
       "free_cf_est": -89439,
       "financing_cf": -370647,
-      "net_cash_change": -460086,
+      "fx_and_other": -4485,
+      "net_cash_change": -464571,
       "dividends_paid": 457325,
-      "capex_ppe": null,
+      "capex_ppe": 1935551,
       "capex_intangible": 549311
     },
     "ccc_metrics": {
       "dio_days": 12.5,
-      "dso_days": 93.4,
-      "dpo_days": 101.4,
-      "ccc_days": 4.5,
-      "prior_ccc_days": -15.3,
-      "ccc_delta_days": 19.8
+      "dso_days": 47.1,
+      "dpo_days": 21.7,
+      "ccc_days": 37.9,
+      "prior_ccc_days": 28.4,
+      "ccc_delta_days": 9.5
     },
     "dupont_roe": {
       "net_margin_pct": 6.04,
       "asset_turnover": 0.61,
       "equity_multiplier": 2.2,
-      "roe_annualized_pct": 8.11,
-      "roa_annualized_pct": 3.68
+      "roe_annualized_pct": 8.14,
+      "roa_annualized_pct": 3.7
     }
   },
   "L2_segments": {
@@ -105,10 +107,13 @@
         "description": "유무선 통신/컨버전스 사업, B2B영업 등",
         "revenue_3m": 4987894,
         "revenue_ytd": 14345944,
+        "revenue_3m_prior": 5108964,
         "revenue_3m_yoy_pct": -2.37,
         "operating_income_3m": 299276,
         "operating_income_ytd": 1002154,
+        "operating_income_3m_prior": 340867,
         "operating_income_3m_yoy_pct": -12.2,
+        "operating_income_3m_yoy_label": null,
         "operating_margin_3m_pct": 6.0
       },
       {
@@ -117,10 +122,13 @@
         "description": "신용카드사업",
         "revenue_3m": 818743,
         "revenue_ytd": 2465858,
+        "revenue_3m_prior": 840939,
         "revenue_3m_yoy_pct": -2.64,
         "operating_income_3m": 23698,
         "operating_income_ytd": 116663,
+        "operating_income_3m_prior": 39512,
         "operating_income_3m_yoy_pct": -40.02,
+        "operating_income_3m_yoy_label": null,
         "operating_margin_3m_pct": 2.89
       },
       {
@@ -129,10 +137,13 @@
         "description": "위성방송사업",
         "revenue_3m": 178312,
         "revenue_ytd": 527612,
+        "revenue_3m_prior": 172221,
         "revenue_3m_yoy_pct": 3.54,
         "operating_income_3m": 11719,
         "operating_income_ytd": 26918,
+        "operating_income_3m_prior": 16405,
         "operating_income_3m_yoy_pct": -28.56,
+        "operating_income_3m_yoy_label": null,
         "operating_margin_3m_pct": 6.57
       },
       {
@@ -141,10 +152,13 @@
         "description": "부동산 개발 및 공급업",
         "revenue_3m": 249565,
         "revenue_ytd": 732312,
+        "revenue_3m_prior": 182573,
         "revenue_3m_yoy_pct": 36.69,
         "operating_income_3m": 53521,
         "operating_income_ytd": 164364,
+        "operating_income_3m_prior": 33139,
         "operating_income_3m_yoy_pct": 61.5,
+        "operating_income_3m_yoy_label": null,
         "operating_margin_3m_pct": 21.45
       },
       {
@@ -153,10 +167,13 @@
         "description": "정보기술, 시설경비, 글로벌사업 및 자회사가 영위하는 기타사업부문",
         "revenue_3m": 2461394,
         "revenue_ytd": 7028085,
+        "revenue_3m_prior": 2441654,
         "revenue_3m_yoy_pct": 0.81,
         "operating_income_3m": 124720,
         "operating_income_ytd": 351247,
+        "operating_income_3m_prior": 99463,
         "operating_income_3m_yoy_pct": 25.39,
+        "operating_income_3m_yoy_label": null,
         "operating_margin_3m_pct": 5.07
       }
     ],
@@ -167,10 +184,13 @@
         "description": "",
         "revenue_3m": 8695908,
         "revenue_ytd": 25099811,
+        "revenue_3m_prior": 8746351,
         "revenue_3m_yoy_pct": -0.58,
         "operating_income_3m": 512934,
         "operating_income_ytd": 1661346,
+        "operating_income_3m_prior": 529386,
         "operating_income_3m_yoy_pct": -3.11,
+        "operating_income_3m_yoy_label": null,
         "operating_margin_3m_pct": 5.9
       },
       "부문간 제거(조정)": {
@@ -179,10 +199,13 @@
         "description": "",
         "revenue_3m": -1698404,
         "revenue_ytd": -4643993,
-        "revenue_3m_yoy_pct": -4.86,
+        "revenue_3m_prior": -1619617,
+        "revenue_3m_yoy_pct": null,
         "operating_income_3m": -7633,
         "operating_income_ytd": -25029,
-        "operating_income_3m_yoy_pct": -186.79,
+        "operating_income_3m_prior": 8795,
+        "operating_income_3m_yoy_pct": null,
+        "operating_income_3m_yoy_label": "적자전환",
         "operating_margin_3m_pct": 0.45
       },
       "부문의 합계 합계": {
@@ -191,10 +214,13 @@
         "description": "",
         "revenue_3m": 6997504,
         "revenue_ytd": 20455818,
+        "revenue_3m_prior": 7126734,
         "revenue_3m_yoy_pct": -1.81,
         "operating_income_3m": 505301,
         "operating_income_ytd": 1636317,
+        "operating_income_3m_prior": 538181,
         "operating_income_3m_yoy_pct": -6.11,
+        "operating_income_3m_yoy_label": null,
         "operating_margin_3m_pct": 7.22
       }
     }
@@ -411,13 +437,6 @@
           "rev_2026_ytd": 0,
           "rev_2025_fy": 0,
           "rev_2024_fy": 0,
-          "share_pct": null
-        },
-        {
-          "category": "해외매출",
-          "rev_2026_ytd": 32120,
-          "rev_2025_fy": 33859,
-          "rev_2024_fy": 30055,
           "share_pct": null
         }
       ],

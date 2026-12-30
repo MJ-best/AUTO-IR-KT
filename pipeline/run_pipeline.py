@@ -15,12 +15,13 @@ sys.path.insert(0, str(ROOT))
 from pipeline.adapters.dart import DartClient, load_env
 from pipeline.extractors.dart_parser import (
     build_l1_financials,
-    build_l2_segments,
+    extract_trade_balances,
     build_l25_subsidiaries_and_orders,
     build_l3_l4_rd,
     extract_section_any,
     strip_tags,
 )
+from pipeline.refresh_numbers import segments_for
 from pipeline.extractors.llm_enricher import enrich_with_gemini, extract_l2_segments_with_gemini
 
 
@@ -87,8 +88,8 @@ def run_for_company(stock_code: str, skip_llm: bool = False) -> Path:
     main_xml = max(xml_files, key=lambda p: p.stat().st_size)
     raw_xml = main_xml.read_text(encoding="utf-8", errors="ignore")
 
-    l1 = build_l1_financials(cfs_rows)
-    l2 = build_l2_segments(raw_xml, l1["income_statement"])
+    l1 = build_l1_financials(cfs_rows, extract_trade_balances(raw_xml))
+    l2 = segments_for(client, stock_code, period, raw_xml, l1["income_statement"])
     if not l2["segments"] and not skip_llm:
         _, seg_sec = extract_section_any(
             raw_xml,
